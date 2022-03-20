@@ -17,6 +17,18 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::middleware(['auth:sanctum', 'verified'])->get('/dashboard', function () {
+Route::middleware(['verified'])->get('/dashboard', function () {
     return view('dashboard');
 })->name('dashboard');
+
+Route::get('/merchants', function(){
+    return view('merchants');
+})->name('merchants.index');
+
+Route::get('/employees', function(){
+    return view('employees');
+})->name('employees.index');
+
+Route::get('/product-groups', function(){
+    return view('product-groups');
+})->name('product-groups.index');

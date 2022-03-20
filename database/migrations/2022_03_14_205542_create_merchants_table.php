@@ -16,6 +16,11 @@ return new class extends Migration
         Schema::create('merchants', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
+            $table->string('name');
+            $table->string('email')->nullable(true)->default(null);;
+            $table->ipAddress('ip')->nullable(true)->default(null);
+            $table->decimal('credit', 16, 2)->default(0);
+            $table->boolean('is_active')->default(false);
         });
     }
 

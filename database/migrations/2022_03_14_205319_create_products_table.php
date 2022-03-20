@@ -16,6 +16,11 @@ return new class extends Migration
         Schema::create('products', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
+            $table->string('code')->unique();
+            $table->string('name');
+            $table->boolean('is_active')->default(false);
+            $table->decimal('cost', 16, 2);
+            $table->decimal('price', 16, 2);
         });
     }
 

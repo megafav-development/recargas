@@ -14,8 +14,12 @@ return new class extends Migration
     public function up()
     {
         Schema::create('employee_merchant', function (Blueprint $table) {
-            $table->id();
             $table->timestamps();
+            $table->unsignedBigInteger('employee_id');
+            $table->foreign('employee_id')->references('id')->on('users');
+            $table->unsignedBigInteger('merchant_id');
+            $table->foreign('merchant_id')->references('id')->on('merchants');
+            $table->primary(['employee_id', 'merchant_id']);
         });
     }
 

@@ -15,6 +15,15 @@
                     <x-jet-nav-link href="{{ route('dashboard') }}" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-jet-nav-link>
+                    <x-jet-nav-link href="{{ route('merchants.index') }}" :active="request()->routeIs('merchants.index')">
+                        {{ __('Merchants') }}
+                    </x-jet-nav-link>
+                    <x-jet-nav-link href="{{ route('employees.index') }}" :active="request()->routeIs('employees.index')">
+                        {{ __('Employees') }}
+                    </x-jet-nav-link>
+                    <x-jet-nav-link href="{{ route('product-groups.index') }}" :active="request()->routeIs('product-groups.index')">
+                        {{ __('Product Group') }}
+                    </x-jet-nav-link>
                 </div>
             </div>
 

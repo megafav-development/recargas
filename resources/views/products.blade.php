@@ -10,7 +10,7 @@
 
             @livewire('product-create')
 
-            <x-jet-section-border />
+            <x-section-border />
 
             @livewire('product-table')
 

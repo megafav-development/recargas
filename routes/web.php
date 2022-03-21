@@ -32,3 +32,8 @@ Route::get('/employees', function(){
 Route::get('/product-groups', function(){
     return view('product-groups');
 })->name('product-groups.index');
+
+Route::get('/receipt-types', function(){
+    return view('receipt-types');
+})->name('receipt-types.index');
+

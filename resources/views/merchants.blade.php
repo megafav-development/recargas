@@ -10,7 +10,7 @@
 
             @livewire('merchant-create')
 
-            <x-jet-section-border />
+            <x-section-border />
 
             @livewire('merchant-table')
 

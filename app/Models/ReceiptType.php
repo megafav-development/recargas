@@ -9,4 +9,6 @@ class ReceiptType extends Model
 {
     use HasFactory;
 
+    protected $fillable = ['name', 'label'];
+
 }

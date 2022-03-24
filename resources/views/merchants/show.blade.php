@@ -1,0 +1,25 @@
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ $merchant->name }}
+        </h2>
+    </x-slot>
+
+    <div>
+
+        <div class="max-w-7xl mx-auto py-10 sm:px-6 lg:px-8">
+
+            <div class="mb-2" >
+                <x-button href="#"> Recargas </x-button>
+                <x-button href="#"> Creditos </x-button>
+                @livewire('merchant-reset-api-key', ['merchant' => $merchant])
+                @livewire('merchant-product-active')
+            </div>
+
+            @livewire('merchant-update', ['merchant' => $merchant])
+
+            @livewire('merchant-add-credit')
+
+        </div>
+    </div>
+</x-app-layout>

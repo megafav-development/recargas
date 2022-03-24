@@ -42,5 +42,16 @@
         @stack('modals')
 
         @livewireScripts
+
+        <script>
+            window.addEventListener('toastr:info', event => {
+                toastr.info(event.detail.message);
+            });
+            window.addEventListener('toastr:success', event => {
+                toastr.success(event.detail.message);
+            });
+
+        </script>
+
     </body>
 </html>

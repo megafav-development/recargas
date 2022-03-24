@@ -16,16 +16,6 @@
 
             <div class="mt-4" x-data="{}">
                 <x-input type="text" class="mt-1 block w-3/4"
-                            placeholder="{{ __('Name') }}"
-                            x-ref="name"
-                            wire:model.defer="name"
-                            wire:keydown.enter="createReceiptType" />
-
-                <x-input-error for="name" class="mt-2" />
-            </div>
-
-            <div class="mt-4" x-data="{}">
-                <x-input type="text" class="mt-1 block w-3/4"
                             placeholder="{{ __('Label') }}"
                             x-ref="label"
                             wire:model.defer="label"

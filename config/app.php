@@ -125,6 +125,11 @@ return [
 
     'cipher' => 'AES-256-CBC',
 
+
+    'api_key_length' => env('API_KEY_LENGTH', 16),
+    'api_secret_length' => env('API_SECRET_LENGTH', 32),
+
+
     /*
     |--------------------------------------------------------------------------
     | Autoloaded Service Providers

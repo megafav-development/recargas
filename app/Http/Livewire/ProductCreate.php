@@ -1,0 +1,51 @@
+<?php
+
+namespace App\Http\Livewire;
+
+use Livewire\Component;
+use App\Models\Product;
+use App\Rules\UppercaseAndNumbers;
+use Illuminate\Support\Facades\Validator;
+
+class ProductCreate extends Component
+{
+
+    public $creatingProduct = false;
+    public $name = '';
+    public $code = '';
+    public $cost = '';
+    public $price = '';
+
+    public function openCreateProductModal()
+    {
+        $this->resetErrorBag();
+        $this->name = '';
+        $this->creatingProduct = true;
+    }
+
+    public function createProduct()
+    {
+
+        $validatedData = Validator::make(
+            ['name' => $this->name, 'code' => $this->code, 'cost' => $this->cost, 'price' => $this->price],
+            [
+                'name' => 'required|string|max:255',
+                'code' => ['required', 'string', 'max:10', 'unique:products,code' , new UppercaseAndNumbers],
+                'cost' => 'nullable|string',
+                'price' => 'nullable|string'
+            ]
+        )->validate();
+
+
+        Product::create($validatedData);
+
+        $this->creatingProduct = false;
+        $this->emit('newProduct');
+
+    }
+
+    public function render()
+    {
+        return view('livewire.product-create');
+    }
+}

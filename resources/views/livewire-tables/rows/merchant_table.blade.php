@@ -1,5 +1,5 @@
 <x-livewire-tables::table.cell>
-<div>{{$row->id}}</div>
+<div><a href="{{route('merchants.show', $row->id)}}">{{$row->id}}</a></div>
 </x-livewire-tables::table.cell>
 <x-livewire-tables::table.cell>
 <div>{{$row->name}}</div>

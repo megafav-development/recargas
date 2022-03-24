@@ -9,6 +9,8 @@ class ProductGroup extends Model
 {
     use HasFactory;
 
+    protected $table = 'product_groups';
+
     protected $fillable = ['name'];
 
 }

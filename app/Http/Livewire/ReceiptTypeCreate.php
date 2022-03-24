@@ -3,24 +3,23 @@
 namespace App\Http\Livewire;
 
 use App\Models\ReceiptType;
+use Illuminate\Contracts\Support\MessageBag;
+use Illuminate\Support\Str;
 use Livewire\Component;
 
 class ReceiptTypeCreate extends Component
 {
 
     public $creatingReceiptType = false;
-    public $name = '';
     public $label = '';
 
     protected $rules = [
-        'name' => 'required|string|max:255',
         'label' => 'required|string|max:255',
     ];
 
     public function openCreateReceiptTypeModal()
     {
         $this->resetErrorBag();
-        $this->name = '';
         $this->creatingReceiptType = true;
     }
 
@@ -29,8 +28,15 @@ class ReceiptTypeCreate extends Component
 
         $this->validate();
 
+        $name = Str::slug($this->label, '-');
+
+        if (ReceiptType::where('name', '=', $name)->exists()) {
+            $this->addError('label', 'Nombre no disponible');
+            return;
+        }
+
         ReceiptType::create([
-            'name' => $this->name,
+            'name' => $name,
             'label' => $this->label
         ]);
 

@@ -8,11 +8,11 @@
     <div>
         <div class="max-w-7xl mx-auto py-10 sm:px-6 lg:px-8">
 
-            @livewire('product-create')
+            @livewire('product-create', ['product_group_id' => $product_group->id ])
 
             <x-section-border />
 
-            @livewire('product-table')
+            @livewire('product-table', ['product_group_id' => $product_group->id ])
 
         </div>
     </div>

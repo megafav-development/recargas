@@ -13,13 +13,11 @@
                 <x-button href="#"> Recargas </x-button>
                 <x-button href="#"> Creditos </x-button>
                 @livewire('merchant-reset-api-key', ['merchant' => $merchant])
-                @livewire('merchant-product-active')
+                @livewire('merchant-product-manage', ['merchant' => $merchant])
+                @livewire('merchant-add-credit', ['merchant' => $merchant])
             </div>
 
             @livewire('merchant-update', ['merchant' => $merchant])
-
-            @livewire('merchant-add-credit')
-
         </div>
     </div>
 </x-app-layout>

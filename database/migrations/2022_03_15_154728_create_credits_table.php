@@ -18,7 +18,7 @@ return new class extends Migration
             $table->timestamps();
             $table->decimal('amount', 16, 2);
             $table->text('link', 16, 2)->nullable();
-            $table->string('reference_code');
+            $table->string('reference_code')->nullable();
             $table->string('description');
             $table->unsignedBigInteger('merchant_id');
             $table->foreign('merchant_id')->references('id')->on('merchants');

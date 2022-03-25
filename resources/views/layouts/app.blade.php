@@ -50,6 +50,9 @@
             window.addEventListener('toastr:success', event => {
                 toastr.success(event.detail.message);
             });
+            window.addEventListener('toastr:error', event => {
+                toastr.error(event.detail.message);
+            });
 
         </script>
 

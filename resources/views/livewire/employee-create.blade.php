@@ -7,7 +7,7 @@
     </div>
 
     <!-- Delete User Confirmation Modal -->
-    <x-dialog-modal style="top:auto" wire:model="creatingEmployee">
+    <x-dialog-modal wire:model="creatingEmployee">
         <x-slot name="title">
             {{ __('Create Employee') }}
         </x-slot>

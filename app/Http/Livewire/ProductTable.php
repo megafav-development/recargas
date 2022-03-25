@@ -10,6 +10,8 @@ use App\Models\Product;
 class ProductTable extends DataTableComponent
 {
 
+    public $product_group_id;
+
     protected $listeners = ['newProduct' => '$refresh'];
 
     public function columns(): array
@@ -28,7 +30,9 @@ class ProductTable extends DataTableComponent
 
     public function query(): Builder
     {
-        return Product::query();
+        return Product::query()
+            ->join('product_groups', 'products.product_group_id', '=', 'product_groups.id')
+            ->where('product_groups.id', '=', $this->product_group_id);
     }
 
     public function rowView(): string

@@ -14,5 +14,17 @@ class Product extends Model
         'code',
         'price',
         'cost',
+        'product_group_id'
     ];
+
+    public function merchants()
+    {
+        return $this->belongsToMany(Merchant::class, 'product_merchant')->withPivot('price_proportion');
+    }
+
+    public function productGroup()
+    {
+        return $this->belongsTo(ProductGroup::class, 'product_groups');
+    }
+
 }

@@ -22,7 +22,12 @@ class MerchantUpdate extends Component
         'email' => 'required|email|max:255'
     ];
 
-    protected $listeners = ['refreshMerchant' => '$refresh'];
+    protected $listeners = ['refreshMerchant' => 'refreshModel'];
+
+    public function refreshModel() {
+        $this->merchant->refresh();
+        $this->mount($this->merchant);
+    }
 
     public function mount($merchant) {
         $this->merchant = $merchant;

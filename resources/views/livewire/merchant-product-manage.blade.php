@@ -1,0 +1,45 @@
+<span>
+
+    <x-button wire:click="openModal">
+        {{ __('Manage Products') }}
+    </x-button>
+
+    <x-dialog-modal wire:model="showModal">
+        <x-slot name="title">
+            {{ __('Manage Products') }}
+        </x-slot>
+
+        <x-slot name="content">
+            <form method="POST" action="{{ route('update-merchant-product', $merchant->id) }}" >
+                @csrf
+                <div class="grid grid-cols-4 gap-4">
+                    <div>{{ __('Product group') }}</div>
+                    <div>{{ __('Product') }}</div>
+                    <div>{{ __('Enabled') }}</div>
+                    <div>{{ __('Price proportion') }}</div>
+                    @foreach ($products as $product)
+                            <div>{{ $product['groupName'] }}</div>
+                            <div>{{ $product['name'] }}</div>
+                            <div class="justify-center" >
+                                <input type="checkbox" name="{{$product['id']}}_is_active" id="{{$product['id']}}_is_active" @if ($allowed_products->contains($product['id'])) checked @endif />
+                            </div>
+                            <div>
+                                <x-input value="{{ $allowed_products[$product['id']] }}" style="width: 100%" type="text" name="{{$product['id']}}_proportion" id="{{$product['id']}}_proportion" />
+                            </div>
+                    @endforeach
+                </div>
+
+        </x-slot>
+
+        <x-slot name="footer">
+                <x-secondary-button wire:click="$toggle('showModal')" wire:loading.attr="disabled">
+                    {{ __('Cancel') }}
+                </x-secondary-button>
+
+                <x-button class="ml-3" type="submit" wire:loading.attr="disabled">
+                    {{ __('Save') }}
+                </x-button>
+            </form>
+        </x-slot>
+    </x-dialog-modal>
+</span>

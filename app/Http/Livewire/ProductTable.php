@@ -31,8 +31,7 @@ class ProductTable extends DataTableComponent
     public function query(): Builder
     {
         return Product::query()
-            ->join('product_groups', 'products.product_group_id', '=', 'product_groups.id')
-            ->where('product_groups.id', '=', $this->product_group_id);
+            ->where('products.product_group_id', '=', $this->product_group_id);
     }
 
     public function rowView(): string

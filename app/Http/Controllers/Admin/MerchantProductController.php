@@ -16,47 +16,35 @@ class MerchantProductController extends Controller {
         $insertAllowedProducts = [];
         $now = Carbon::now();
 
-        $products = Product::select('products.id as id', 'products.name as name', 'product_groups.name as groupName')
-            ->join('product_groups', 'products.product_group_id', '=', 'product_groups.id')
-            ->get()
-            ->sortBy('name', SORT_STRING)
-            ->toArray();
+        $products = Product::select('products.id as id', 'products.name as name')
+            ->get();
 
-        $allowed_products = $merchant->products()
-            ->select('id')
-            ->orderBy('name')
-            ->pluck('id');
+        $allowed_products = $merchant->products;
 
         foreach($products as $product) {
             // If activated
-            if ( request($product['id'].'_is_active') && !$allowed_products->contains($product['id']) ) {
-                $price_proportion = 1;
-                if (request($product['id'].'_proportion')) {
-                    $price_proportion = request($product['id'].'_proportion');
-                }
+            $product_id = $product->id;
+            if ( request($product_id.'_is_active') && !$allowed_products->contains($product_id) ) {
                 $insertAllowedProducts[] = [
-                    'product_id' => $product['id'],
+                    'product_id' => $product_id,
                     'merchant_id' => $merchant->id,
                     'created_at' => $now,
-                    'updated_at' => $now,
-                    'price_proportion' => $price_proportion
+                    'updated_at' => $now
                 ];
             // If deactivated
-            } elseif ( empty($product['id'].'_is_active') && $allowed_products->contains($product['id']) ) {
-                $deleteAllowedProducts[] = $product['id'];
+            } elseif ( empty(request($product_id.'_is_active')) && $allowed_products->contains($product_id) ) {
+                $deleteAllowedProducts[] = $product_id;
             }
         }
 
         if (count($insertAllowedProducts) > 0) {
             ProductMerchant::insert($insertAllowedProducts);
-            //$message[] = count($insertAllowedProducts) . ' productos habilitados';
         }
 
         if (count($deleteAllowedProducts) > 0) {
-            $merchant->products()
-                ->whereIn('products.id', $deleteAllowedProducts)
+            ProductMerchant::where('merchant_id', '=', $merchant->id)
+                ->whereIn('product_id', $deleteAllowedProducts)
                 ->delete();
-            // $message[] = count($deleteAllowedProducts) . ' productos deshabilitados';
         }
 
         return redirect()->route('merchants.show', $merchant->id);

@@ -21,18 +21,11 @@ class MerchantProductManage extends Component
             ->toArray();
 
         $this->allowed_products = $this->merchant->products()
-            ->withPivot('price_proportion')
-            ->select('id', 'price_proportion')
+            // ->select('id', 'price_proportion')
             ->get()
-            ->keyBy('id');
-
-        foreach ($this->products as $product) {
-            if (isset($this->allowed_products[$product['id']])) {
-                $this->actives[$product['id']] = true;
-            } else {
-                $this->actives[$product['id']] = false;
-            }
-        }
+            // ->pluck('id', 'price_proportion')
+            ->keyBy('id')
+            ->toArray();
     }
 
     public function openModal() {

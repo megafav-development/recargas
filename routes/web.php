@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\MerchantController;
 use App\Http\Controllers\Admin\MerchantProductController;
 use App\Http\Controllers\Admin\ProductGroupController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\MerchantEmployeeController;
 
 /*
 |--------------------------------------------------------------------------
@@ -31,6 +32,7 @@ Route::get('/product-groups', [ProductGroupController::class, 'index'])->name('p
 Route::get('/product-groups/{product_group}', [ProductGroupController::class, 'show'])->name('product-groups.show');
 
 Route::post('update-merchant-products/{merchant}', [MerchantProductController::class, 'update'])->name('update-merchant-product');
+Route::post('update-merchant-employees/{merchant}', [MerchantEmployeeController::class, 'update'])->name('update-merchant-employees');
 
 Route::get('/employees', function(){
     return view('employees');

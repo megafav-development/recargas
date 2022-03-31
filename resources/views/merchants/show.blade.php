@@ -15,6 +15,7 @@
                 @livewire('merchant-reset-api-key', ['merchant' => $merchant])
                 @livewire('merchant-product-manage', ['merchant' => $merchant])
                 @livewire('merchant-add-credit', ['merchant' => $merchant])
+                @livewire('merchant-employee-manage', ['merchant' => $merchant])
             </div>
 
             @livewire('merchant-update', ['merchant' => $merchant])

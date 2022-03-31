@@ -21,10 +21,15 @@
                             <div>{{ $product['groupName'] }}</div>
                             <div>{{ $product['name'] }}</div>
                             <div class="justify-center" >
-                                <input type="checkbox" name="{{$product['id']}}_is_active" id="{{$product['id']}}_is_active" @if ($allowed_products->contains($product['id'])) checked @endif />
+                                <input type="checkbox" name="{{$product['id']}}_is_active" id="{{$product['id']}}_is_active" @if (isset($allowed_products[$product['id']])) checked @endif />
                             </div>
                             <div>
-                                <x-input value="{{ $allowed_products[$product['id']] }}" style="width: 100%" type="text" name="{{$product['id']}}_proportion" id="{{$product['id']}}_proportion" />
+                                <x-input readonly value="1.000" class="w-full bg-slate-200" type="text" name="{{$product['id']}}_proportion" id="{{$product['id']}}_proportion" />
+                                {{-- @if (isset($allowed_products[$product['id']]))
+                                    <x-input value="{{$allowed_products[$product['id']]['price_proportion']}}" style="width: 100%" type="text" name="{{$product['id']}}_proportion" id="{{$product['id']}}_proportion" />
+                                @else
+                                    <x-input value="1.000" style="width: 100%" type="text" name="{{$product['id']}}_proportion" id="{{$product['id']}}_proportion" />
+                                @endif --}}
                             </div>
                     @endforeach
                 </div>

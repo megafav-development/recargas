@@ -10,8 +10,8 @@
         <div class="max-w-7xl mx-auto py-10 sm:px-6 lg:px-8">
 
             <div class="mb-2" >
-                <x-button href="#"> Recargas </x-button>
-                <x-button href="#"> Creditos </x-button>
+                @livewire('merchant-orders', ['merchant' => $merchant])
+                @livewire('merchant-credits', ['merchant' => $merchant])
                 @livewire('merchant-reset-api-key', ['merchant' => $merchant])
                 @livewire('merchant-product-manage', ['merchant' => $merchant])
                 @livewire('merchant-add-credit', ['merchant' => $merchant])

@@ -17,4 +17,10 @@ class Credit extends Model
         'receipt_type_id',
         'merchant_id'
     ];
+
+    public function receipt_type()
+    {
+        return $this->belongsTo(ReceiptType::class);
+    }
+
 }

@@ -23,7 +23,7 @@ return new class extends Migration
             $table->integer('status');
             $table->integer('error_description')->nullable();
             $table->integer('receipt')->nullable();
-            $table->unsignedBigInteger('employee_id');
+            $table->unsignedBigInteger('employee_id')->nullable();
             $table->foreign('employee_id')->references('id')->on('users');
             $table->unsignedBigInteger('merchant_id');
             $table->foreign('merchant_id')->references('id')->on('merchants');

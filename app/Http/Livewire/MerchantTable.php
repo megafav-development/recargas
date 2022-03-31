@@ -10,13 +10,25 @@ use App\Models\Merchant;
 class MerchantTable extends DataTableComponent
 {
 
+    protected $model = Merchant::class;
+
+    public function configure(): void
+    {
+        $this->setPrimaryKey('id');
+        $this->setDefaultSort('id', 'desc');
+    }
+
     protected $listeners = ['newMerchant' => '$refresh'];
 
     public function columns(): array
     {
         return [
             Column::make("Id", "id")
-                ->sortable(),
+                ->sortable()
+                ->format(function($value, $row, Column $column) {
+                    return '<a href="' . route('merchants.show', $row->id) . '" >'.$row->id . '</a>';
+                })
+                ->html(),
             Column::make("Name", "name")
                 ->sortable(),
             Column::make("Created at", "created_at")
@@ -26,14 +38,5 @@ class MerchantTable extends DataTableComponent
         ];
     }
 
-    public function query(): Builder
-    {
-        return Merchant::query();
-    }
-
-    public function rowView(): string
-    {
-        return 'livewire-tables.rows.merchant_table';
-    }
 
 }

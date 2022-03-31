@@ -10,30 +10,30 @@ use App\Models\ProductGroup;
 class ProductGroupTable extends DataTableComponent
 {
 
+    protected $model = ProductGroup::class;
+
+    public function configure(): void
+    {
+        $this->setPrimaryKey('id');
+        $this->setDefaultSort('id', 'desc');
+    }
+
     protected $listeners = ['newProductGroup' => '$refresh'];
 
     public function columns(): array
     {
         return [
             Column::make("Id", "id")
-                ->sortable(),
+                ->sortable()
+                ->format(function($value, $row, Column $column) {
+                    return '<a href="' . route('product-groups.show', $row->id) . '" >'.$row->id . '</a>';
+                })
+                ->html(),
             Column::make("Name", "name")
                 ->sortable(),
             Column::make("Created at", "created_at")
                 ->sortable(),
-            Column::make("Updated at", "updated_at")
-                ->sortable(),
         ];
-    }
-
-    public function query(): Builder
-    {
-        return ProductGroup::query();
-    }
-
-    public function rowView(): string
-    {
-        return 'livewire-tables.rows.product_group_table';
     }
 
 }

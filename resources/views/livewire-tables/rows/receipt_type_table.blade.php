@@ -1,9 +1,0 @@
-<x-livewire-tables::table.cell>
-<div>{{$row->id}}</div>
-</x-livewire-tables::table.cell>
-<x-livewire-tables::table.cell>
-<div>{{$row->name}}</div>
-</x-livewire-tables::table.cell>
-<x-livewire-tables::table.cell>
-<div>{{$row->label}}</div>
-</x-livewire-tables::table.cell>

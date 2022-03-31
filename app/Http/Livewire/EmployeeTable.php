@@ -10,6 +10,13 @@ use App\Models\User;
 class EmployeeTable extends DataTableComponent
 {
 
+    protected $model = User::class;
+
+    public function configure(): void
+    {
+        $this->setPrimaryKey('id');
+    }
+
     protected $listeners = ['newEmployee' => '$refresh'];
 
     public function columns(): array
@@ -24,16 +31,6 @@ class EmployeeTable extends DataTableComponent
             Column::make("Updated at", "updated_at")
                 ->sortable(),
         ];
-    }
-
-    public function query(): Builder
-    {
-        return User::query();
-    }
-
-    public function rowView(): string
-    {
-        return 'livewire-tables.rows.employee_table';
     }
 
 }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\NewOrderController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -21,6 +22,4 @@ use Illuminate\Support\Facades\Route;
 // });
 
 
-Route::post('/x', function(Request $request){
-    return response('ea', 201);
-})->middleware('client');
+Route::post('new-order', NewOrderController::class);

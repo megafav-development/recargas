@@ -10,6 +10,14 @@ use App\Models\Product;
 class ProductTable extends DataTableComponent
 {
 
+    protected $model = Product::class;
+
+    public function configure(): void
+    {
+        $this->setPrimaryKey('id');
+        $this->setDefaultSort('id', 'desc');
+    }
+
     public $product_group_id;
 
     protected $listeners = ['newProduct' => '$refresh'];
@@ -23,20 +31,13 @@ class ProductTable extends DataTableComponent
                 ->sortable(),
             Column::make("Created at", "created_at")
                 ->sortable(),
-            Column::make("Updated at", "updated_at")
-                ->sortable(),
         ];
     }
 
-    public function query(): Builder
+    public function builder(): Builder
     {
         return Product::query()
             ->where('products.product_group_id', '=', $this->product_group_id);
-    }
-
-    public function rowView(): string
-    {
-        return 'livewire-tables.rows.product_table';
     }
 
 }

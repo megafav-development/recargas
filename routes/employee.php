@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Employee\EmployeeProfileController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -13,15 +14,13 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::prefix('employee')->middleware(['auth'])->name('employee.')->group(function() {
+Route::prefix('panel')->middleware(['auth', 'role:employee'])->name('employee.')->group(function() {
 
     Route::get('/', function () {
-        return view('welcome');
-    });
-    Route::middleware(['verified'])->get('/dashboard', function () {
-        return view('admin.dashboard');
+        return view('employee.dashboard');
     })->name('dashboard');
 
+    Route::get('user/profile', [EmployeeProfileController::class, 'show'])->name('profile.show');
 
 });
 

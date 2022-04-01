@@ -20,12 +20,9 @@ use App\Http\Controllers\Admin\AdminProfileController;
 |
 */
 
-Route::prefix('admin')->middleware(['auth'])->name('admin.')->group(function() {
+Route::prefix('admin')->middleware('auth', 'role:admin')->name('admin.')->group(function() {
 
     Route::get('/', function () {
-        return view('welcome');
-    });
-    Route::middleware(['verified'])->get('/dashboard', function () {
         return view('admin.dashboard');
     })->name('dashboard');
 

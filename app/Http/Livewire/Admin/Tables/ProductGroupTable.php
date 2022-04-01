@@ -1,0 +1,39 @@
+<?php
+
+namespace App\Http\Livewire\Admin\Tables;
+
+use Illuminate\Database\Eloquent\Builder;
+use Rappasoft\LaravelLivewireTables\DataTableComponent;
+use Rappasoft\LaravelLivewireTables\Views\Column;
+use App\Models\ProductGroup;
+
+class ProductGroupTable extends DataTableComponent
+{
+
+    protected $model = ProductGroup::class;
+
+    public function configure(): void
+    {
+        $this->setPrimaryKey('id');
+        $this->setDefaultSort('id', 'desc');
+    }
+
+    protected $listeners = ['newProductGroup' => '$refresh'];
+
+    public function columns(): array
+    {
+        return [
+            Column::make("Id", "id")
+                ->sortable()
+                ->format(function($value, $row, Column $column) {
+                    return '<a href="' . route('admin.product-groups.show', $row->id) . '" >'.$row->id . '</a>';
+                })
+                ->html(),
+            Column::make("Name", "name")
+                ->sortable(),
+            Column::make("Created at", "created_at")
+                ->sortable(),
+        ];
+    }
+
+}

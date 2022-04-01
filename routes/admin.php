@@ -1,0 +1,51 @@
+<?php
+
+use App\Http\Controllers\Admin\EmployeeController;
+use App\Http\Controllers\Admin\MerchantController;
+use App\Http\Controllers\Admin\MerchantProductController;
+use App\Http\Controllers\Admin\ProductGroupController;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\MerchantEmployeeController;
+use App\Http\Controllers\Admin\ReceiptTypeController;
+use App\Http\Controllers\Admin\AdminProfileController;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+*/
+
+Route::prefix('admin')->middleware(['auth'])->name('admin.')->group(function() {
+
+    Route::get('/', function () {
+        return view('welcome');
+    });
+    Route::middleware(['verified'])->get('/dashboard', function () {
+        return view('admin.dashboard');
+    })->name('dashboard');
+
+    Route::get('/merchants', [MerchantController::class, 'index'])->name('merchants.index');
+    Route::get('/merchants/{merchant}', [MerchantController::class, 'show'])->name('merchants.show');
+
+    Route::get('/product-groups', [ProductGroupController::class, 'index'])->name('product-groups.index');
+    Route::get('/product-groups/{product_group}', [ProductGroupController::class, 'show'])->name('product-groups.show');
+
+    Route::post('update-merchant-products/{merchant}', [MerchantProductController::class, 'update'])->name('update-merchant-product');
+    Route::post('update-merchant-employees/{merchant}', [MerchantEmployeeController::class, 'update'])->name('update-merchant-employees');
+
+    Route::get('employees', [EmployeeController::class, 'index'])->name('employees.index');
+
+    Route::get('receipt-types', [ReceiptTypeController::class, 'index'])->name('receipt-types.index');
+
+    Route::get('user/profile', [AdminProfileController::class, 'show'])->name('profile.show');
+
+});
+
+
+
+

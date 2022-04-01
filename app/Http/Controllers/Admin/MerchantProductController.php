@@ -47,7 +47,7 @@ class MerchantProductController extends Controller {
                 ->delete();
         }
 
-        return redirect()->route('merchants.show', $merchant->id);
+        return redirect()->route('admin.merchants.show', $merchant->id);
     }
 
 }

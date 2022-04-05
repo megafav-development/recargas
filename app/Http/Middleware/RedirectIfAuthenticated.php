@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\User;
 use App\Providers\RouteServiceProvider;
 use Closure;
 use Illuminate\Http\Request;
@@ -23,7 +24,16 @@ class RedirectIfAuthenticated
 
         foreach ($guards as $guard) {
             if (Auth::guard($guard)->check()) {
-                return redirect(RouteServiceProvider::HOME);
+                switch (User::ROLE_INDEX[auth()->user()->role]) {
+                    case 'EMPLOYEE':
+                        return redirect(RouteServiceProvider::EMPLOYEE_HOME);
+                        break;
+                    case 'ADMIN':
+                        return redirect(RouteServiceProvider::ADMIN_HOME);
+                        break;
+                    default:
+                        return redirect(RouteServiceProvider::HOME);
+                }
             }
         }
 

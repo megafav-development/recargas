@@ -21,8 +21,8 @@ return new class extends Migration
             $table->string('client_name');
             $table->string('client_email');
             $table->integer('status');
-            $table->integer('error_description')->nullable();
-            $table->integer('receipt')->nullable();
+            $table->text('error_description')->nullable();
+            $table->text('receipt')->nullable();
             $table->unsignedBigInteger('employee_id')->nullable();
             $table->foreign('employee_id')->references('id')->on('users');
             $table->unsignedBigInteger('merchant_id');

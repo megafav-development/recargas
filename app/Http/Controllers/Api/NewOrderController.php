@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Events\OrderCreated;
 use App\Http\Controllers\Controller;
 use App\Models\Order;
 use App\Models\Product;
@@ -32,8 +33,12 @@ class NewOrderController extends Controller {
         $order->product_id = $product->id;
         $order->service_user_id = $service_user_id;
         $order->merchant_id = 1;
+        $order->employee_id = 2;
+        $order->status = Order::STATUS['ASSIGNED'];
 
         $order->save();
+
+        // OrderCreated::dispatch($order);
 
         return response()->json([
             'id' => $order->id,

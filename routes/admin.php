@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\MerchantEmployeeController;
 use App\Http\Controllers\Admin\ReceiptTypeController;
 use App\Http\Controllers\Admin\AdminProfileController;
+use App\Http\Controllers\Admin\ProductController;
 
 /*
 |--------------------------------------------------------------------------
@@ -40,6 +41,8 @@ Route::prefix('admin')->middleware('auth', 'role:admin')->name('admin.')->group(
     Route::get('receipt-types', [ReceiptTypeController::class, 'index'])->name('receipt-types.index');
 
     Route::get('user/profile', [AdminProfileController::class, 'show'])->name('profile.show');
+
+    Route::get('products/{product}', [ProductController::class, 'show'])->name('products.show');
 
 });
 

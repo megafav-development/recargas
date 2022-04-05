@@ -22,7 +22,7 @@ class MerchantResetApiKey extends Component
 
         $this->merchant->save();
 
-        return redirect()->route('merchants.show', $this->merchant->id);
+        return redirect()->route('admin.merchants.show', $this->merchant->id);
 
     }
 

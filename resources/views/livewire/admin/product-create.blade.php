@@ -1,10 +1,8 @@
 
-<div>
-    <div class="mt-5">
-        <x-button wire:click="openCreateProductModal" wire:loading.attr="disabled">
-            {{ __('New Product') }}
-        </x-button>
-    </div>
+<span>
+    <x-button wire:click="openCreateProductModal" wire:loading.attr="disabled">
+        {{ __('New Product') }}
+    </x-button>
 
     <!-- Delete User Confirmation Modal -->
     <x-dialog-modal wire:model="creatingProduct">
@@ -66,4 +64,4 @@
             </x-button>
         </x-slot>
     </x-dialog-modal>
-</div>
+</span>

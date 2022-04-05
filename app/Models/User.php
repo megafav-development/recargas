@@ -24,6 +24,11 @@ class User extends Authenticatable
         'ADMIN' => 1,
     ];
 
+    const ROLE_INDEX = [
+        0 => 'EMPLOYEE',
+        1 => 'ADMIN',
+    ];
+
     /**
      * The attributes that are mass assignable.
      *

@@ -1,0 +1,106 @@
+<div>
+    <div class="relative overflow-x-auto shadow-md sm:rounded-lg">
+        <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400" >
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+                <tr>
+                    <th scope="col" class="px-6 py-3" >{{ __('Id') }}</th>
+                    <th scope="col" class="px-6 py-3" >{{ __('Merchant') }}</th>
+                    <th scope="col" class="px-6 py-3" >{{ __('Product') }}</th>
+                    <th scope="col" class="px-6 py-3" >{{ __('Created at') }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach ($orders as $order)
+                    <tr wire:key="order-{{ $order->id }}" style="cursor: pointer" wire:click="openOrder({{ $order->id }})" class="border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600">
+                        <td class="px-6 py-4" >{{ $order->id }}</td>
+                        <td class="px-6 py-4" >{{ $order->merchant->name }}</td>
+                        <td class="px-6 py-4" >{{ $order->product->name }}</td>
+                        <td class="px-6 py-4" >{{ $order->created_at }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
+
+    <x-dialog-modal wire:model="showingOrder">
+        <x-slot name="title">
+            {{ __('Order') }}
+        </x-slot>
+
+        <x-slot name="content">
+
+            <div class="mt-4" x-data="{}">
+                    <div class="font-bold" >{{ __('Merchant') }}</div>
+                    <div>{{$merchant_name}}</div>
+                    <hr class="my-2" >
+
+                    <div class="font-bold" >{{ __('Product') }}</div>
+                    <div>{{$product_name}}</div>
+                    <hr class="my-2" >
+
+                    <div class="font-bold" >{{ __('Client email') }}</div>
+                    <div>{{$client_email}}</div>
+                    <hr class="my-2" >
+
+                    <div class="font-bold" >{{ __('Client name') }}</div>
+                    <div>{{$client_name}}</div>
+                    <hr class="my-2" >
+
+                    <div class="font-bold" >{{ __('External id') }}</div>
+                    <div>{{$external_id}}</div>
+                    <hr class="my-2" >
+
+                    <div class="font-bold" >{{ __('User id') }}</div>
+                    <div>{{$service_user_id}}</div>
+                    <hr class="my-2" >
+
+                    {{-- <div class="font-bold" >{{ __('Status') }}</div>
+                    <div>{{$status}}</div> --}}
+
+                    <div class="mt-4" x-data="{}">
+                        <x-input type="text" class="mt-1 block w-3/4"
+                                    placeholder="{{ __('Receipt') }}"
+                                    x-ref="receipt"
+                                    wire:model.defer="receipt" />
+
+                        <x-input-error for="receipt" class="mt-2" />
+
+                        <x-button class="mt-2 bg-green-500 hover:bg-green-400" wire:click="completeOrder" wire:loading.attr="disabled">
+                            {{ __('Send receipt') }}
+                        </x-button>
+                    </div>
+
+                    <div class="mt-4" x-data="{}">
+                        <x-input type="text" class="mt-1 block w-3/4"
+                                    placeholder="{{ __('Error description') }}"
+                                    x-ref="error_description"
+                                    wire:model.defer="error_description" />
+
+                        <x-input-error for="error_description" class="mt-2" />
+
+                        <x-button class="mt-2 bg-rose-600 hover:bg-rose-500" wire:click="setOrderError" wire:loading.attr="disabled">
+                            {{ __('Send error') }}
+                        </x-button>
+                    </div>
+            </div>
+
+        </x-slot>
+
+        <x-slot name="footer">
+            {{-- <x-secondary-button wire:click="$toggle('showingOrder')" wire:loading.attr="disabled">
+                {{ __('Cancel') }}
+            </x-secondary-button> --}}
+
+        </x-slot>
+    </x-dialog-modal>
+
+</div>
+
+<script>
+
+    const interval = setInterval(function() {
+        console.log('10 seconds');
+        Livewire.emit('refreshLiveOrders')
+    }, 10000);
+
+</script>

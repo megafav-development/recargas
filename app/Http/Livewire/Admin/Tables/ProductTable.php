@@ -25,10 +25,12 @@ class ProductTable extends DataTableComponent
     public function columns(): array
     {
         return [
-            Column::make("Id", "id")
-                ->sortable(),
             Column::make("Name", "name")
-                ->sortable(),
+                ->sortable()
+                ->format(function($value, $row, Column $column) {
+                    return '<a href="' . route('admin.products.show', $row->id) . '" >'.$row->name . '</a>';
+                })
+                ->html(),
             Column::make("Created at", "created_at")
                 ->sortable(),
         ];
@@ -37,7 +39,8 @@ class ProductTable extends DataTableComponent
     public function builder(): Builder
     {
         return Product::query()
-            ->where('products.product_group_id', '=', $this->product_group_id);
+            ->where('products.product_group_id', '=', $this->product_group_id)
+            ->select('name', 'id', 'created_at');
     }
 
 }

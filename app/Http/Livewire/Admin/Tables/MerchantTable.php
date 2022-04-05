@@ -23,20 +23,25 @@ class MerchantTable extends DataTableComponent
     public function columns(): array
     {
         return [
-            Column::make("Id", "id")
+            Column::make("Name", "name")
                 ->sortable()
                 ->format(function($value, $row, Column $column) {
-                    return '<a href="' . route('admin.merchants.show', $row->id) . '" >'.$row->id . '</a>';
+                    return '<a href="' . route('admin.merchants.show', $row->id) . '" >'.$row->name . '</a>';
                 })
                 ->html(),
-            Column::make("Name", "name")
-                ->sortable(),
             Column::make("Created at", "created_at")
                 ->sortable(),
             Column::make("Updated at", "updated_at")
                 ->sortable(),
         ];
     }
+
+    public function builder(): Builder
+    {
+        return Merchant::query()
+            ->select('id', 'name', 'created_at', 'updated_at');
+    }
+
 
 
 }

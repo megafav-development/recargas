@@ -23,17 +23,22 @@ class ProductGroupTable extends DataTableComponent
     public function columns(): array
     {
         return [
-            Column::make("Id", "id")
+            Column::make("Name", "name")
                 ->sortable()
                 ->format(function($value, $row, Column $column) {
-                    return '<a href="' . route('admin.product-groups.show', $row->id) . '" >'.$row->id . '</a>';
+                    return '<a href="' . route('admin.product-groups.show', $row->id) . '" >'.$row->name . '</a>';
                 })
                 ->html(),
-            Column::make("Name", "name")
-                ->sortable(),
             Column::make("Created at", "created_at")
                 ->sortable(),
         ];
     }
+
+    public function builder(): Builder
+    {
+        return ProductGroup::query()
+            ->select('name', 'created_at', 'id');
+    }
+
 
 }

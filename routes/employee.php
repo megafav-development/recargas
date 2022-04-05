@@ -14,10 +14,13 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+Route::get('/', function () {})->middleware(['auth'])->name('home');
+
+
 Route::prefix('panel')->middleware(['auth', 'role:employee'])->name('employee.')->group(function() {
 
     Route::get('/', function () {
-        return view('employee.dashboard');
+        return view('employee.dashboard', ['employee_id' => auth()->user()->id]);
     })->name('dashboard');
 
     Route::get('user/profile', [EmployeeProfileController::class, 'show'])->name('profile.show');

@@ -12,19 +12,19 @@
 
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
-                    <x-nav-link href="{{ route('admin.dashboard') }}" :active="request()->routeIs('dashboard')">
+                    <x-nav-link href="{{ route('admin.dashboard') }}" :active="request()->routeIs('admin.dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
-                    <x-nav-link href="{{ route('admin.merchants.index') }}" :active="request()->routeIs('merchants.index')">
+                    <x-nav-link href="{{ route('admin.merchants.index') }}" :active="request()->routeIs('admin.merchants.index')">
                         {{ __('Merchants') }}
                     </x-nav-link>
-                    <x-nav-link href="{{ route('admin.employees.index') }}" :active="request()->routeIs('employees.index')">
-                        {{ __('Employees') }}
+                    <x-nav-link href="{{ route('admin.users.index') }}" :active="request()->routeIs('admin.users.index')">
+                        {{ __('Users') }}
                     </x-nav-link>
-                    <x-nav-link href="{{ route('admin.product-groups.index') }}" :active="request()->routeIs('product-groups.index')">
+                    <x-nav-link href="{{ route('admin.product-groups.index') }}" :active="request()->routeIs('admin.product-groups.index')">
                         {{ __('Product Groups') }}
                     </x-nav-link>
-                    <x-nav-link href="{{ route('admin.receipt-types.index') }}" :active="request()->routeIs('receipt-types.index')">
+                    <x-nav-link href="{{ route('admin.receipt-types.index') }}" :active="request()->routeIs('admin.receipt-types.index')">
                         {{ __('Receipt Types') }}
                     </x-nav-link>
                 </div>

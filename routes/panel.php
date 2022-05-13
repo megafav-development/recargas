@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Employee\EmployeeProfileController;
+use App\Http\Controllers\Employee\OrderController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -24,6 +25,9 @@ Route::prefix('panel')->middleware(['auth', 'role:employee'])->name('employee.')
     })->name('dashboard');
 
     Route::get('user/profile', [EmployeeProfileController::class, 'show'])->name('profile.show');
+
+    Route::get('all-orders', [OrderController::class, 'index'])->name('orders.index');
+    Route::get('orders/{order}', [OrderController::class, 'show'])->name('orders.show');
 
 });
 

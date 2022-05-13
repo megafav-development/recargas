@@ -34,23 +34,23 @@
                     <div>{{$merchant_name}}</div>
                     <hr class="my-2" >
 
+                    <div class="font-bold" >{{ __('External Id') }}</div>
+                    <div>{{$external_id}}</div>
+                    <hr class="my-2" >
+
                     <div class="font-bold" >{{ __('Product') }}</div>
                     <div>{{$product_name}}</div>
                     <hr class="my-2" >
 
-                    <div class="font-bold" >{{ __('Client email') }}</div>
+                    <div class="font-bold" >{{ __('Client Email') }}</div>
                     <div>{{$client_email}}</div>
                     <hr class="my-2" >
 
-                    <div class="font-bold" >{{ __('Client name') }}</div>
+                    <div class="font-bold" >{{ __('Client Name') }}</div>
                     <div>{{$client_name}}</div>
                     <hr class="my-2" >
 
-                    <div class="font-bold" >{{ __('External id') }}</div>
-                    <div>{{$external_id}}</div>
-                    <hr class="my-2" >
-
-                    <div class="font-bold" >{{ __('User id') }}</div>
+                    <div class="font-bold" >{{ __('User Id') }}</div>
                     <div>{{$service_user_id}}</div>
                     <hr class="my-2" >
 

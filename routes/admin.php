@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\MerchantEmployeeController;
 use App\Http\Controllers\Admin\ReceiptTypeController;
 use App\Http\Controllers\Admin\AdminProfileController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\UserController;
 
 /*
 |--------------------------------------------------------------------------
@@ -21,7 +22,7 @@ use App\Http\Controllers\Admin\ProductController;
 |
 */
 
-Route::prefix('admin')->middleware('auth', 'role:admin')->name('admin.')->group(function() {
+Route::prefix('admin')->middleware('auth', 'role:super_admin')->name('admin.')->group(function() {
 
     Route::get('/', function () {
         return view('admin.dashboard');
@@ -36,7 +37,8 @@ Route::prefix('admin')->middleware('auth', 'role:admin')->name('admin.')->group(
     Route::post('update-merchant-products/{merchant}', [MerchantProductController::class, 'update'])->name('update-merchant-product');
     Route::post('update-merchant-employees/{merchant}', [MerchantEmployeeController::class, 'update'])->name('update-merchant-employees');
 
-    Route::get('employees', [EmployeeController::class, 'index'])->name('employees.index');
+    Route::get('users', [UserController::class, 'index'])->name('users.index');
+    Route::get('users/{user}', [UserController::class, 'show'])->name('users.show');
 
     Route::get('receipt-types', [ReceiptTypeController::class, 'index'])->name('receipt-types.index');
 

@@ -12,9 +12,16 @@
 
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
-                    <x-nav-link href="{{ route('employee.dashboard') }}" :active="request()->routeIs('dashboard')">
+                    <x-nav-link href="{{ route('employee.dashboard') }}" :active="request()->routeIs('employee.dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+
+                    @can('viewAny', \App\Model\Order::class)
+                        <x-nav-link href="{{ route('employee.orders.index') }}" :active="request()->routeIs('employee.orders.index')">
+                            {{ __('Orders') }}
+                        </x-nav-link>
+                    @endcan
+
                 </div>
             </div>
 

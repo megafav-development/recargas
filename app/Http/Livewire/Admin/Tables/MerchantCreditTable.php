@@ -17,6 +17,8 @@ class MerchantCreditTable extends DataTableComponent
     {
         $this->setPrimaryKey('id');
         $this->setDefaultSort('id', 'desc');
+        $this->setSearchDisabled();
+        $this->setColumnSelectDisabled();
     }
 
     public function columns(): array

@@ -26,9 +26,10 @@ class RedirectIfAuthenticated
             if (Auth::guard($guard)->check()) {
                 switch (User::ROLE_INDEX[auth()->user()->role]) {
                     case 'EMPLOYEE':
+                    case 'MANAGER':
                         return redirect(RouteServiceProvider::EMPLOYEE_HOME);
                         break;
-                    case 'ADMIN':
+                    case 'SUPER_ADMIN':
                         return redirect(RouteServiceProvider::ADMIN_HOME);
                         break;
                     default:

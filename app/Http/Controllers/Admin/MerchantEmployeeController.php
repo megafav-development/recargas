@@ -16,7 +16,7 @@ class MerchantEmployeeController extends Controller {
         $insertAllowedEmployees = [];
         $now = Carbon::now();
 
-        $employees = User::where('role', '=', User::ROLES['EMPLOYEE'])
+        $employees = User::whereIn('role', [User::ROLES['EMPLOYEE'], User::ROLES['MANAGER']])
             ->get();
 
         $allowed_employees = $merchant->employees;

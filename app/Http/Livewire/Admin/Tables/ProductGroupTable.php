@@ -25,6 +25,7 @@ class ProductGroupTable extends DataTableComponent
         return [
             Column::make("Name", "name")
                 ->sortable()
+                ->searchable()
                 ->format(function($value, $row, Column $column) {
                     return '<a href="' . route('admin.product-groups.show', $row->id) . '" >'.$row->name . '</a>';
                 })

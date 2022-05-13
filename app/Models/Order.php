@@ -24,12 +24,20 @@ class Order extends Model
         'PENDING_NOTIFICATION' => 4,
     ];
 
-    const STATUS_LABELS = [
+    const STATUS_INDEX = [
         0 => 'UNASSIGNED',
         1 => 'ASSIGNED',
         2 => 'COMPLETE',
         3 => 'ERROR',
         4 => 'PENDING_NOTIFICATION',
+    ];
+
+    const STATUS_LABELS = [
+        0 => 'Unnasigned',
+        1 => 'Assigned',
+        2 => 'Complete',
+        3 => 'Error',
+        4 => 'Pending Notification',
     ];
 
     public function merchant()

@@ -9,7 +9,7 @@ use App\Models\User;
 class Merchant extends Model
 {
 
-    protected $fillable = ['name'];
+    protected $fillable = ['name', 'api_key', 'api_secret'];
 
     public function products()
     {

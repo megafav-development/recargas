@@ -15,6 +15,7 @@ class ReceiptTypeTable extends DataTableComponent
     public function configure(): void
     {
         $this->setPrimaryKey('id');
+        $this->setSearchDisabled();
     }
 
     protected $listeners = ['newReceiptType' => '$refresh'];

@@ -25,12 +25,16 @@ class MerchantOrdersTable extends DataTableComponent
             Column::make("Id", "id")
                 ->sortable(),
             Column::make("Client Name", "client_name")
+                ->searchable()
                 ->sortable(),
             Column::make("Client Email", "client_email")
+                ->searchable()
                 ->sortable(),
             Column::make("Product", "product.name")
+                ->searchable()
                 ->sortable(),
             Column::make("User Id", "service_user_id")
+                ->searchable()
                 ->sortable(),
             Column::make("Status", "status")
                 ->sortable()

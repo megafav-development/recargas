@@ -2,6 +2,7 @@
 
 namespace App\Http\Livewire\Admin;
 
+use App\Http\Helpers\ApiKey;
 use Livewire\Component;
 use App\Models\Merchant;
 
@@ -28,7 +29,9 @@ class MerchantCreate extends Component
         $this->validate();
 
         Merchant::create([
-            'name' => $this->name
+            'name' => $this->name,
+            'api_key' => ApiKey::generate_api_key(config('app.api_key_length')),
+            'api_secret' => ApiKey::generate_api_secret(config('app.api_secret_length'))
         ]);
 
         $this->creatingMerchant = false;

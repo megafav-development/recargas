@@ -14,7 +14,7 @@ class MerchantEmployeeManage extends Component
 
     public function mount() {
         $this->employees = User::select('id','name')
-            ->where('role', '=', User::ROLES['EMPLOYEE'])
+            ->whereIn('role', [User::ROLES['EMPLOYEE'], User::ROLES['MANAGER']])
             ->get()
             ->sortBy('name', SORT_STRING)
             ->toArray();

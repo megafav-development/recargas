@@ -21,12 +21,20 @@ class User extends Authenticatable
 
     const ROLES = [
         'EMPLOYEE' => 0,
-        'ADMIN' => 1,
+        'MANAGER' => 1,
+        'SUPER_ADMIN' => 2
     ];
 
     const ROLE_INDEX = [
         0 => 'EMPLOYEE',
-        1 => 'ADMIN',
+        1 => 'MANAGER',
+        2 => 'SUPER_ADMIN'
+    ];
+
+    const ROLE_LABELS = [
+        0 => 'Employee',
+        1 => 'Manager',
+        2 => 'Super Admin'
     ];
 
     /**

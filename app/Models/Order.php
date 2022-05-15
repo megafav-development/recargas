@@ -33,7 +33,7 @@ class Order extends Model
     ];
 
     const STATUS_LABELS = [
-        0 => 'Unnasigned',
+        0 => 'Unassigned',
         1 => 'Assigned',
         2 => 'Complete',
         3 => 'Error',

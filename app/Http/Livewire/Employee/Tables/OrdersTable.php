@@ -10,7 +10,6 @@ use App\Models\User;
 use App\Models\Merchant;
 use Auth;
 use Illuminate\Database\Eloquent\Builder;
-use Rappasoft\LaravelLivewireTables\Views\Filters\MultiSelectFilter;
 use Rappasoft\LaravelLivewireTables\Views\Filters\SelectFilter;
 
 class OrdersTable extends DataTableComponent
@@ -22,7 +21,7 @@ class OrdersTable extends DataTableComponent
     {
         $this->setPrimaryKey('id');
         $this->setDefaultSort('id', 'desc');
-        if (Auth::user()->cannot('viewAny')) {
+        if (Auth::user()->cannot('viewAny', Order::class)) {
             abort(401);
         }
     }

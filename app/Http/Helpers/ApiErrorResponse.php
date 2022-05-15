@@ -9,7 +9,7 @@ class ApiErrorResponse {
         switch ($code) {
             case 1:
                 $httpCode = 400;
-                $message = 'Repeated Reference Id';
+                $message = 'Repeated Order Id';
                 break;
             case 2:
                 $httpCode = 400;
@@ -41,7 +41,7 @@ class ApiErrorResponse {
                 break;
             case 9:
                 $httpCode = 401;
-                $message = 'Invalid user';
+                $message = 'Invalid merchant';
                 break;
             case 10:
                 $httpCode = 401;

@@ -22,4 +22,4 @@ use Illuminate\Support\Facades\Route;
 // });
 
 
-Route::post('new-order', NewOrderController::class);
+Route::post('new-order', NewOrderController::class)->middleware('api-auth');

@@ -30,7 +30,7 @@ class OrderPolicy
      */
     public function view(User $user, Order $order)
     {
-        //
+        return ($user->role == USER::ROLES['MANAGER'] || $user->role == USER::ROLES['SUPER_ADMIN'] || $order->employee_id == $user->id);
     }
 
     /**

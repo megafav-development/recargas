@@ -65,5 +65,6 @@ class Kernel extends HttpKernel
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'client' => \Laravel\Passport\Http\Middleware\CheckClientCredentials::class,
         'role' => \App\Http\Middleware\CheckRole::class,
+        'api-auth' => \App\Http\Middleware\AuthorizeAPIRoutes::class,
     ];
 }

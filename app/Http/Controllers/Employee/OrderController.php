@@ -17,12 +17,17 @@ class OrderController extends Controller
      */
     public function index()
     {
+        if (Auth::user()->cannot('viewAny', Order::class))
+            abort(401);
+
         return view('employee.orders');
     }
 
     public function show(Order $order) {
+
         if (Auth::user()->cannot('view', $order))
             abort(401);
+
         return view('employee.order-show', ['order' => $order]);
     }
 }

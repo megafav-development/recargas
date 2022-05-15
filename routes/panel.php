@@ -26,7 +26,7 @@ Route::prefix('panel')->middleware(['auth', 'role:employee'])->name('employee.')
 
     Route::get('user/profile', [EmployeeProfileController::class, 'show'])->name('profile.show');
 
-    Route::get('all-orders', [OrderController::class, 'index'])->name('orders.index');
+    Route::get('orders', [OrderController::class, 'index'])->name('orders.index');
     Route::get('orders/{order}', [OrderController::class, 'show'])->name('orders.show');
 
 });

@@ -13,7 +13,7 @@
             <form method="POST" action="{{ route('admin.update-merchant-product', $merchant->id) }}" >
                 @csrf
                 <div class="grid grid-cols-4 gap-4">
-                    <div>{{ __('Product group') }}</div>
+                    <div>{{ __('Product Group') }}</div>
                     <div>{{ __('Product') }}</div>
                     <div>{{ __('Enabled') }}</div>
                     <div>{{ __('Price proportion') }}</div>

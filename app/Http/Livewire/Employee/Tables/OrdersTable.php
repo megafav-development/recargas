@@ -29,25 +29,25 @@ class OrdersTable extends DataTableComponent
     public function columns(): array
     {
         return [
-            Column::make("Id", "id")
+            Column::make(trans("Id"), "id")
                 ->format(function($value, $row, Column $column) {
                     return '<a href="' . route('employee.orders.show', $row->id) . '" >'.$row->id . '</a>';
                 })
                 ->html()
                 ->sortable(),
-            Column::make("Product", "product.name")
+            Column::make(trans("Product"), "product.name")
                 ->sortable(),
-            Column::make("Merchant", "merchant.name")
+            Column::make(trans("Merchant"), "merchant.name")
                 ->sortable(),
-            Column::make("Employee", "employee.name")
+            Column::make(trans("Employee"), "employee.name")
                 ->searchable()
                 ->sortable(),
-            Column::make("Status", "status")
+            Column::make(trans("Status"), "status")
                 ->sortable()
                 ->format(function($value, $row, Column $column) {
-                    return Order::STATUS_LABELS[$value];
+                    return trans(Order::STATUS_LABELS[$value]);
                 }),
-            Column::make("Created at", "created_at")
+            Column::make(trans("Created at"), "created_at")
                 ->sortable(),
         ];
     }
@@ -55,7 +55,7 @@ class OrdersTable extends DataTableComponent
     public function filters() : array
     {
         return [
-            SelectFilter::make('Products')
+            SelectFilter::make(trans('Product'))
                 ->options(
                         Product::query()
                         ->orderBy('name')
@@ -67,14 +67,14 @@ class OrdersTable extends DataTableComponent
                     if (!empty($value))
                     $builder->where('products.id', '=', $value);
             }),
-            SelectFilter::make('Status')
+            SelectFilter::make(trans('Status'))
                 ->options(
                     array_merge(['' => 'Todos'],
                     Order::STATUS_LABELS)
                 )->filter(function(Builder $builder, string $value) {
                     $builder->where('status', '=', $value);
                 }),
-            SelectFilter::make('Employee')
+            SelectFilter::make(trans('Employee'))
                 ->options(
                     User::query()
                         ->where('role', '=', User::ROLES['EMPLOYEE'])
@@ -86,7 +86,7 @@ class OrdersTable extends DataTableComponent
                 )->filter(function(Builder $builder, string $value) {
                     $builder->where('employee_id', '=', $value);
                 }),
-            SelectFilter::make('Merchant')
+            SelectFilter::make(trans('Merchant'))
                 ->options(
                     Merchant::query()
                         ->orderBy('name')

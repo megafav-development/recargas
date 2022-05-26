@@ -23,9 +23,9 @@ class ReceiptTypeTable extends DataTableComponent
     public function columns(): array
     {
         return [
-            Column::make("Id", "id")
+            Column::make(trans("Id"), "id")
                 ->sortable(),
-            Column::make("Label", "label")
+            Column::make(trans("Label"), "label")
                 ->sortable(),
         ];
     }

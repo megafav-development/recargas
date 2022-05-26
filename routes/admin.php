@@ -47,8 +47,8 @@ Route::prefix('admin')->middleware('auth', 'role:super_admin')->name('admin.')->
 
     Route::get('products/{product}', [ProductController::class, 'show'])->name('products.show');
 
-    Route::get('settings', [SettingController::class, 'index'])->name('products.index');
-    Route::put('settings/update', [SettingController::class, 'update'])->name('products.update');
+    Route::get('settings', [SettingController::class, 'index'])->name('settings.index');
+    Route::put('settings/update', [SettingController::class, 'update'])->name('settings.update');
 
 });
 

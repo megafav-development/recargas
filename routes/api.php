@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\NewOrderController;
+use App\Http\Controllers\Api\OrderStatusController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -22,4 +23,5 @@ use Illuminate\Support\Facades\Route;
 // });
 
 
-Route::post('new-order', NewOrderController::class)->middleware('api-auth');
+Route::post('orders', NewOrderController::class)->middleware('api-auth');
+Route::get('orders/{order_id}', OrderStatusController::class)->middleware('api-auth');

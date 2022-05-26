@@ -2,8 +2,13 @@
 
 namespace App\Http\Livewire\Employee;
 
+use App\Jobs\OrderNotification;
 use App\Models\Order;
+use App\Models\Product;
+use Carbon\Carbon;
 use Livewire\Component;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class LiveOrders extends Component
 {
@@ -65,12 +70,15 @@ class LiveOrders extends Component
     }
 
     public function setOrderError() {
+
         $this->validate([
             'error_description' => 'required|string'
         ]);
         $this->order->error_description = $this->error_description;
         $this->order->status = Order::STATUS['ERROR'];
+        $this->order->notify = true;
         $this->order->save();
+
         $this->showingOrder = false;
 
         foreach ($this->orders as $key => $value) {
@@ -78,15 +86,46 @@ class LiveOrders extends Component
                 unset($this->orders[$key]);
             }
         }
+        OrderNotification::dispatch($this->order);
     }
 
     public function completeOrder() {
         $this->validate([
             'receipt' => 'required|string'
         ]);
-        $this->order->receipt = $this->receipt;
-        $this->order->status = Order::STATUS['PENDING_NOTIFICATION'];
-        $this->order->save();
+
+        $now = Carbon::now();
+
+        if ($this->order->status != Order::STATUS['ASSIGNED']) {
+
+            try {
+                DB::beginTransaction();
+
+                DB::table('orders')
+                    ->where('id', '=', $this->order->id)
+                    ->update([
+                        'status' => Order::STATUS['COMPLETE'],
+                        'receipt' => $this->receipt,
+                        'notify' => true,
+                        'updated_at' => $now
+                    ]);
+                $merchant = $this->order->merchant;
+                $product = $this->order->product;
+                DB::table('merchants')
+                    ->where('id', '=', $this->order->merchant_id)
+                    ->update([
+                        'credit' => $merchant->credit - $product->price
+                    ]);
+
+                DB::commit();
+                OrderNotification::dispatch($this->order);
+            } catch (\Exception $ex) {
+                Log::error($ex->getMessage() . "\n" . $ex->getTraceAsString());
+                DB::rollBack();
+            }
+
+        }
+
         $this->showingOrder = false;
 
         foreach ($this->orders as $key => $value) {

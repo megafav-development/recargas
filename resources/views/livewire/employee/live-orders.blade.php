@@ -50,7 +50,7 @@
                     <div>{{$client_name}}</div>
                     <hr class="my-2" >
 
-                    <div class="font-bold" >{{ __('User Id') }}</div>
+                    <div class="font-bold" >{{ __('Service user Id') }}</div>
                     <div>{{$service_user_id}}</div>
                     <hr class="my-2" >
 

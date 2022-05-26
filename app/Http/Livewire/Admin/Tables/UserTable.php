@@ -22,21 +22,21 @@ class UserTable extends DataTableComponent
     public function columns(): array
     {
         return [
-            Column::make("Name", "name")
+            Column::make(trans("Name"), "name")
                 ->sortable()
                 ->searchable()
                 ->format(function($value, $row, Column $column) {
                     return '<a href="' . route('admin.users.show', $row->id) . '" >'.$row->name . '</a>';
                 })
                 ->html(),
-            Column::make("role", "role")
+            Column::make(trans("Role"), "role")
                 ->format(
-                    fn($value, $row, Column $column) => User::ROLE_LABELS[$value]
+                    fn($value, $row, Column $column) => trans(User::ROLE_LABELS[$value])
                 )
                 ->sortable(),
-            Column::make("Created at", "created_at")
+            Column::make(trans("Created at"), "created_at")
                 ->sortable(),
-            Column::make("Updated at", "updated_at")
+            Column::make(trans("Updated at"), "updated_at")
                 ->sortable(),
         ];
     }

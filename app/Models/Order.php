@@ -20,25 +20,38 @@ class Order extends Model
         'UNASSIGNED' => 0,
         'ASSIGNED' => 1,
         'COMPLETE' => 2,
-        'ERROR' => 3,
-        'PENDING_NOTIFICATION' => 4,
+        'ERROR' => 3
     ];
 
     const STATUS_INDEX = [
         0 => 'UNASSIGNED',
         1 => 'ASSIGNED',
         2 => 'COMPLETE',
-        3 => 'ERROR',
-        4 => 'PENDING_NOTIFICATION',
+        3 => 'ERROR'
     ];
 
     const STATUS_LABELS = [
         0 => 'Unassigned',
         1 => 'Assigned',
         2 => 'Complete',
-        3 => 'Error',
-        4 => 'Pending Notification',
+        3 => 'Error'
     ];
+
+    public function responseStatus() {
+        switch ($this->status) {
+            case 0:
+            case 1:
+                return 'PENDING';
+                break;
+            case 3:
+                return 'ERROR';
+            case 2:
+                return 'COMPLETE';
+            default:
+                return 'PENDING';
+                break;
+        }
+    }
 
     public function merchant()
     {

@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
-            $table->timestamp('asigned_at')->nullable();
+            $table->timestamp('assigned_at')->nullable();
             $table->string('external_id');
             $table->string('client_name');
             $table->string('client_email');

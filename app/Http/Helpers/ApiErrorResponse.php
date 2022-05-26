@@ -45,7 +45,7 @@ class ApiErrorResponse {
                 break;
             case 10:
                 $httpCode = 401;
-                $message = 'Unauthorized IP address';
+                $message = "Unauthorized IP address (${message})";
                 break;
             case 11:
                 $httpCode = 400;
@@ -60,27 +60,19 @@ class ApiErrorResponse {
                 break;
             case 14:
                 $httpCode = 400;
-                $message = 'Invalid signature';
+                $message = "Invalid signature";
                 break;
             case 15:
                 $httpCode = 400;
-                $message = 'Checked product do not match';
+                $message = 'Merchant funds are not enough for transaction';
                 break;
             case 16:
                 $httpCode = 400;
-                $message = 'Checked quantity do not match';
+                $message = 'Product not available for merchant';
                 break;
             case 17:
-                $httpCode = 500;
-                $message = 'Product has no price set, contact Administrator';
-                break;
-            case 18:
-                $httpCode = 400;
-                $message = 'Merchant funds are not enough for transaction';
-                break;
-            case 19:
-                $httpCode = 400;
-                $message = 'Product not available for merchant';
+                $httpCode = 404;
+                $message = 'Order not found';
                 break;
             default:
                 $httpCode = 500;

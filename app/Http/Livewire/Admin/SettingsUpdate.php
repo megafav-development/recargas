@@ -2,16 +2,15 @@
 
 namespace App\Http\Livewire\Admin;
 
-use App\Models\Merchant;
 use App\Models\Settings;
 use Livewire\Component;
 
-class MerchantUpdate extends Component
+class SettingsUpdate extends Component
 {
     public $orders_per_employee;
 
     protected $rules = [
-        'orders_per_employee' => 'required|numerical',
+        'orders_per_employee' => 'required|numeric',
     ];
 
     public function mount() {
@@ -24,6 +23,11 @@ class MerchantUpdate extends Component
     public function updateSettings() {
 
         $this->validate();
+
+        Settings::updateOrCreate(
+            ['name' => 'orders_per_employee'],
+            ['value' => $this->orders_per_employee]
+        );
 
         $this->dispatchBrowserEvent('toastr:success', [
             'message' => 'Settings updated'

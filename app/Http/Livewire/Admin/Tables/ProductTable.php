@@ -25,14 +25,14 @@ class ProductTable extends DataTableComponent
     public function columns(): array
     {
         return [
-            Column::make("Name", "name")
+            Column::make(trans("Name"), "name")
                 ->sortable()
                 ->searchable()
                 ->format(function($value, $row, Column $column) {
                     return '<a href="' . route('admin.products.show', $row->id) . '" >'.$row->name . '</a>';
                 })
                 ->html(),
-            Column::make("Created at", "created_at")
+            Column::make(trans("Created at"), "created_at")
                 ->sortable(),
         ];
     }

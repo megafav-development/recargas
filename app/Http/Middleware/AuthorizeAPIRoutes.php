@@ -50,7 +50,7 @@ class AuthorizeAPIRoutes
 
             $ip = request()->ip();
             if ($merchant->ip != $ip) {
-                return ApiErrorResponse::getResponse(10);
+                return ApiErrorResponse::getResponse(10, $ip);
             }
 
             $valid = false;
@@ -67,7 +67,10 @@ class AuthorizeAPIRoutes
                 return ApiErrorResponse::getResponse(12);
             }
 
-            $hmac_content = $request->method() . $headerDate . json_encode($request->getContent());
+            $hmac_content = $request->method() . $headerDate;
+            if (!empty($request->getContent())) {
+                $hmac_content .= $request->getContent();
+            }
 
             $gen_hmac = hash_hmac('sha256', $hmac_content, $merchant->api_secret);
 

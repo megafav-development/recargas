@@ -1,25 +1,31 @@
-<div>
-    <x-form-section2 submit="updateSettings">
+<x-form-section submit="updateSettings">
 
-        <x-slot name="form">
-            <div class="col-span-6 sm:col-span-4">
-                <x-label for="orders_per_employee" value="{{ __('Orders Per Employee') }}" />
-                <x-input wire:model.lazy="orders_per_employee" id="orders_per_employee" type="text" class="mt-1 block w-full" />
-                <x-input-error for="orders_per_employee" class="mt-2" />
-            </div>
+    <x-slot name="title">
+        {{ __('Ordenes por empleado a asignar') }}
+    </x-slot>
 
-        </x-slot>
+    <x-slot name="description">
+        {{ __('Cantidad de ordenes asignadas en cada ejecución del proceso de asignación de órdenes') }}
+    </x-slot>
 
-        <x-slot name="actions">
-            <x-action-message class="mr-3" on="saved">
-                {{ __('Updated.') }}
-            </x-action-message>
+    <x-slot name="form">
 
-            <x-button>
-                {{ __('Update') }}
-            </x-button>
-        </x-slot>
+        <div class="col-span-6 sm:col-span-4">
+            <x-label for="orders_per_employee" value="{{ __('Ordenes por empleado a asignar') }}" />
+            <x-input id="orders_per_employee" type="text" class="mt-1 block w-full" wire:model.defer="orders_per_employee" />
+            <x-input-error for="orders_per_employee" class="mt-2" />
+        </div>
 
-    </x-form-section2>
+    </x-slot>
 
-</div>
+    <x-slot name="actions">
+        <x-action-message class="mr-3" on="saved">
+            {{ __('Updated.') }}
+        </x-action-message>
+
+        <x-button wire:loading.attr="disabled" wire:target="photo">
+            {{ __('Update') }}
+        </x-button>
+    </x-slot>
+
+</x-form-section>

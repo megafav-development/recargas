@@ -24,19 +24,19 @@ class MerchantCreditTable extends DataTableComponent
     public function columns(): array
     {
         return [
-            Column::make("Id", "id")
+            Column::make(trans("Id"), "id")
                 ->sortable(),
-            Column::make("Amount", "amount")
+            Column::make(trans("Amount"), "amount")
                 ->sortable(),
-            Column::make("Reference code", "reference_code")
+            Column::make(trans("Reference code"), "reference_code")
                 ->sortable(),
-            Column::make("Link", "link")
+            Column::make(trans("Link"), "link")
                 ->sortable(),
-            Column::make("Description", "description")
+            Column::make(trans("Description"), "description")
                 ->sortable(),
-            Column::make("Receipt type", "receipt_type.label")
+            Column::make(trans("Receipt type"), "receipt_type.label")
                 ->sortable(),
-            Column::make("Created at", "created_at")
+            Column::make(trans("Created at"), "created_at")
                 ->sortable()
         ];
     }

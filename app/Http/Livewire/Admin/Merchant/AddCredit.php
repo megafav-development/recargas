@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Livewire\Admin;
+namespace App\Http\Livewire\Admin\Merchant;
 
 use App\Models\Credit;
 use App\Models\ReceiptType;
@@ -8,7 +8,7 @@ use Livewire\Component;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Log;
-class MerchantAddCredit extends Component
+class AddCredit extends Component
 {
     public $merchant;
 
@@ -87,6 +87,6 @@ class MerchantAddCredit extends Component
 
     public function render()
     {
-        return view('livewire.admin.merchant-add-credit');
+        return view('livewire.admin.merchant.add-credit');
     }
 }

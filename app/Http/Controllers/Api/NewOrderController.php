@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Events\OrderCreated;
 use App\Http\Controllers\Controller;
 use App\Http\Helpers\ApiErrorResponse;
 use App\Models\Order;
@@ -45,11 +44,12 @@ class NewOrderController extends Controller {
             $notification_url = $request->input('notification_url');
 
             $product = Product::where([
-                'code' => $product_code
+                'code' => $product_code,
+                'is_active' => true
             ])->first();
 
             if (empty($product)) {
-                return ApiErrorResponse::getResponse(1);
+                return ApiErrorResponse::getResponse(2);
             }
 
             if (! ProductMerchant::where('merchant_id', '=', $merchant->id)

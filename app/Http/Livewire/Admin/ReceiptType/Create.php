@@ -1,13 +1,13 @@
 <?php
 
-namespace App\Http\Livewire\Admin;
+namespace App\Http\Livewire\Admin\ReceiptType;
 
 use App\Models\ReceiptType;
 use Illuminate\Contracts\Support\MessageBag;
 use Illuminate\Support\Str;
 use Livewire\Component;
 
-class ReceiptTypeCreate extends Component
+class Create extends Component
 {
 
     public $creatingReceiptType = false;
@@ -47,6 +47,6 @@ class ReceiptTypeCreate extends Component
 
     public function render()
     {
-        return view('livewire.admin.receipt-type-create');
+        return view('livewire.admin.receipt-type.create');
     }
 }

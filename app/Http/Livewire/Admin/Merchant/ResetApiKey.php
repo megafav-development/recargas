@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Http\Livewire\Admin;
+namespace App\Http\Livewire\Admin\Merchant;
 
 use App\Http\Helpers\ApiKey;
 use Livewire\Component;
 
-class MerchantResetApiKey extends Component
+class ResetApiKey extends Component
 {
 
     public $merchant;
@@ -36,6 +36,6 @@ class MerchantResetApiKey extends Component
 
     public function render()
     {
-        return view('livewire.admin.merchant-reset-api-key');
+        return view('livewire.admin.merchant.reset-api-key');
     }
 }

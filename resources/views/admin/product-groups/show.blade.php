@@ -9,9 +9,9 @@
         <div class="max-w-7xl mx-auto py-10 sm:px-6 lg:px-8">
 
             <div class="mb-2" >
-                @livewire('admin.edit-product-group', ['product_group' => $product_group])
+                @livewire('admin.product-group.edit', ['product_group' => $product_group])
 
-                @livewire('admin.product-create', ['product_group_id' => $product_group->id ])
+                @livewire('admin.product.create', ['product_group_id' => $product_group->id ])
             </div>
 
             <x-section-border />

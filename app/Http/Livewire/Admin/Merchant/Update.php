@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Http\Livewire\Admin;
+namespace App\Http\Livewire\Admin\Merchant;
 
 use App\Models\Merchant;
 use Livewire\Component;
 
-class MerchantUpdate extends Component
+class Update extends Component
 {
     public $merchant;
     public $name;
@@ -57,7 +57,7 @@ class MerchantUpdate extends Component
 
     public function render()
     {
-        return view('livewire.admin.merchant-update');
+        return view('livewire.admin.merchant.update');
     }
 }
 

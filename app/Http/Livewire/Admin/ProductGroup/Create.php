@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Http\Livewire\Admin;
+namespace App\Http\Livewire\Admin\ProductGroup;
 
 use Livewire\Component;
 use App\Models\ProductGroup;
 
-class ProductGroupCreate extends Component
+class Create extends Component
 {
 
     public $creatingProductGroup = false;
@@ -42,6 +42,6 @@ class ProductGroupCreate extends Component
 
     public function render()
     {
-        return view('livewire.admin.product-group-create');
+        return view('livewire.admin.product-group.create');
     }
 }

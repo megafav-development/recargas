@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Http\Livewire\Admin;
+namespace App\Http\Livewire\Admin\Merchant;
 
 use App\Http\Helpers\ApiKey;
 use Livewire\Component;
 use App\Models\Merchant;
 
-class MerchantCreate extends Component
+class Create extends Component
 {
 
     public $creatingMerchant = false;
@@ -41,6 +41,6 @@ class MerchantCreate extends Component
 
     public function render()
     {
-        return view('livewire.admin.merchant-create');
+        return view('livewire.admin.merchant.create');
     }
 }

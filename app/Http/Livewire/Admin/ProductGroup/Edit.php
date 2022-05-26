@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Livewire\Admin;
+namespace App\Http\Livewire\Admin\ProductGroup;
 
 use Livewire\Component;
 
-class EditProductGroup extends Component
+class Edit extends Component
 {
     public $name;
     public $showModal = false;
@@ -31,13 +31,13 @@ class EditProductGroup extends Component
         $this->showModal = false;
 
         $this->dispatchBrowserEvent('toastr:success', [
-            'message' => 'Product Group updated'
+            'message' => trans('Product Group updated')
         ]);
 
     }
 
     public function render()
     {
-        return view('livewire.admin.edit-product-group');
+        return view('livewire.admin.product-group.edit');
     }
 }

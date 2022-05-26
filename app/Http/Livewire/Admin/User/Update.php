@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Http\Livewire\Admin;
+namespace App\Http\Livewire\Admin\User;
 
 use Livewire\Component;
 use App\Models\User;
 
-class UserUpdate extends Component
+class Update extends Component
 {
     public $user;
     public $name;
@@ -68,7 +68,7 @@ class UserUpdate extends Component
 
     public function render()
     {
-        return view('livewire.admin.user-update');
+        return view('livewire.admin.user.update');
     }
 }
 

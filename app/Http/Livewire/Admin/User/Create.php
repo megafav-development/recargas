@@ -1,13 +1,13 @@
 <?php
 
-namespace App\Http\Livewire\Admin;
+namespace App\Http\Livewire\Admin\User;
 
 use Livewire\Component;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
-class UserCreate extends Component
+class Create extends Component
 {
 
     public $creatingUser = false;
@@ -56,6 +56,6 @@ class UserCreate extends Component
 
     public function render()
     {
-        return view('livewire.admin.user-create');
+        return view('livewire.admin.user.create');
     }
 }

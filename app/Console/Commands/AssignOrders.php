@@ -6,7 +6,6 @@ use App\Models\Merchant;
 use App\Models\Order;
 use App\Models\Settings;
 use Illuminate\Console\Command;
-use App\Models\User;
 use Illuminate\Support\Facades\Log;
 
 class AssignOrders extends Command
@@ -82,7 +81,6 @@ class AssignOrders extends Command
                         $order->assigned_at = $now;
                         $order->employee_id = $employees[$i]->id;
                         $order->status = Order::STATUS['ASSIGNED'];
-                        $modified_orders[] = $order;
                         $order->save();
                     }
                 }

@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Http\Livewire\Admin;
+namespace App\Http\Livewire\Admin\Merchant;
 
 use App\Models\Product;
 use Livewire\Component;
 
-class MerchantProductManage extends Component
+class ProductManage extends Component
 {
     public $merchant;
     public $products;
@@ -34,6 +34,6 @@ class MerchantProductManage extends Component
 
     public function render()
     {
-        return view('livewire.admin.merchant-product-manage');
+        return view('livewire.admin.merchant.product-manage');
     }
 }

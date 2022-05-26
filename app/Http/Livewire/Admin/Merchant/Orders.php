@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Livewire\Admin;
+namespace App\Http\Livewire\Admin\Merchant;
 
 use Livewire\Component;
 
-class MerchantOrders extends Component
+class Orders extends Component
 {
 
     public $showModal = false;
@@ -13,7 +13,7 @@ class MerchantOrders extends Component
 
     public function render()
     {
-        return view('livewire.admin.merchant-orders');
+        return view('livewire.admin.merchant.orders');
     }
 
     public function openModal() {

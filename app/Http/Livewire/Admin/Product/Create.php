@@ -1,13 +1,12 @@
 <?php
 
-namespace App\Http\Livewire\Admin;
+namespace App\Http\Livewire\Admin\Product;
 
 use Livewire\Component;
 use App\Models\Product;
 use App\Rules\UppercaseAndNumbers;
-use Illuminate\Support\Facades\Validator;
 
-class ProductCreate extends Component
+class Create extends Component
 {
 
     public $product_group_id;
@@ -54,6 +53,6 @@ class ProductCreate extends Component
 
     public function render()
     {
-        return view('livewire.admin.product-create');
+        return view('livewire.admin.product.create');
     }
 }

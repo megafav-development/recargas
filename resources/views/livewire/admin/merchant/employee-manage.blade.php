@@ -12,13 +12,17 @@
         <x-slot name="content">
             <form method="POST" action="{{ route('admin.update-merchant-employees', $merchant->id) }}" >
                 @csrf
-                <div class="grid grid-cols-2 gap-2">
+                <div class="grid grid-cols-3 gap-3">
                     <div>{{ __('Name') }}</div>
+                    <div>{{ __('Assigned') }}</div>
                     <div>{{ __('Enabled') }}</div>
                     @foreach ($employees as $employee)
                         <div>{{ $employee['name'] }}</div>
                         <div class="justify-center" >
                             <input type="checkbox" name="{{$employee['id']}}_is_active" id="{{$employee['id']}}_is_active" @if (isset($allowed_employees[$employee['id']])) checked @endif />
+                        </div>
+                        <div>
+                            <input disabled type="checkbox" @if (isset($employee['is_active'])) checked @endif />
                         </div>
                     @endforeach
                 </div>

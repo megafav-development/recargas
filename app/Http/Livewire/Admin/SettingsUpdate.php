@@ -30,7 +30,7 @@ class SettingsUpdate extends Component
         );
 
         $this->dispatchBrowserEvent('toastr:success', [
-            'message' => 'Settings updated'
+            'message' => trans('Settings updated')
         ]);
     }
 

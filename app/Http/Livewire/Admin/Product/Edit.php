@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Http\Livewire\Admin;
+namespace App\Http\Livewire\Admin\Product;
 
 use App\Models\Product;
 use Livewire\Component;
 use App\Rules\UppercaseAndNumbers;
 
-class ProductEdit extends Component
+class Edit extends Component
 {
 
     public $product;
@@ -64,6 +64,6 @@ class ProductEdit extends Component
 
     public function render()
     {
-        return view('livewire.admin.product-edit');
+        return view('livewire.admin.product.edit');
     }
 }

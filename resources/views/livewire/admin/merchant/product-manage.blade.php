@@ -15,7 +15,7 @@
                 <div class="grid grid-cols-4 gap-4">
                     <div>{{ __('Product Group') }}</div>
                     <div>{{ __('Product') }}</div>
-                    <div>{{ __('Enabled') }}</div>
+                    <div>{{ __('Assigned') }}</div>
                     <div>{{ __('Price proportion') }}</div>
                     @foreach ($products as $product)
                             <div>{{ $product['groupName'] }}</div>

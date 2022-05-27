@@ -1,5 +1,6 @@
 
 <span>
+    <x-loading-spinner></x-loading-spinner>
     <x-button wire:click="openCreateProductModal" wire:loading.attr="disabled">
         {{ __('New Product') }}
     </x-button>

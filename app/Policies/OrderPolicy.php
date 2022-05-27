@@ -18,7 +18,7 @@ class OrderPolicy
      */
     public function viewAny(User $user)
     {
-        return $user->role == User::ROLES['SUPER_ADMIN'] || $user->role == User::ROLES['MANAGER'];
+        return ($user->is_active && ($user->role == User::ROLES['SUPER_ADMIN'] || $user->role == User::ROLES['MANAGER']));
     }
 
     /**
@@ -30,7 +30,10 @@ class OrderPolicy
      */
     public function view(User $user, Order $order)
     {
-        return ($user->role == USER::ROLES['MANAGER'] || $user->role == USER::ROLES['SUPER_ADMIN'] || $order->employee_id == $user->id);
+        return ($user->is_active &&
+            ($user->role == USER::ROLES['MANAGER'] ||
+            $user->role == USER::ROLES['SUPER_ADMIN'] ||
+            $user->role == USER::ROLES['EMPLOYEE'] && $order->employee_id == $user->id));
     }
 
     /**
@@ -53,7 +56,10 @@ class OrderPolicy
      */
     public function update(User $user, Order $order)
     {
-        //
+        return ($user->is_active &&
+            ($user->role == USER::ROLES['MANAGER'] ||
+            $user->role == USER::ROLES['SUPER_ADMIN'] ||
+            $user->role == USER::ROLES['EMPLOYEE'] && $order->employee_id == $user->id));
     }
 
     /**

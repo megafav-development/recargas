@@ -1,4 +1,5 @@
 <div>
+    <x-loading-spinner></x-loading-spinner>
     <x-form-section2 submit="updateMerchant">
 
         <x-slot name="form">

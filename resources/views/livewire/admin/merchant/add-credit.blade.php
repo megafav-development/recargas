@@ -1,5 +1,7 @@
 <span>
 
+    <x-loading-spinner></x-loading-spinner>
+
     <x-button wire:click="openCreditModal" >
         {{ __('Add Credit') }}
     </x-button>

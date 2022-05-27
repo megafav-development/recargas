@@ -6,14 +6,18 @@ use Illuminate\Database\Eloquent\Builder;
 use Rappasoft\LaravelLivewireTables\DataTableComponent;
 use Rappasoft\LaravelLivewireTables\Views\Column;
 use App\Models\User;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class UserTable extends DataTableComponent
 {
+
+    use AuthorizesRequests;
 
     protected $model = User::class;
 
     public function configure(): void
     {
+        $this->authorize('viewAny', User::class);
         $this->setPrimaryKey('id');
     }
 

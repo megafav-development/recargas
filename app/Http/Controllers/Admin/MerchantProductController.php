@@ -24,7 +24,7 @@ class MerchantProductController extends Controller {
         foreach($products as $product) {
             // If activated
             $product_id = $product->id;
-            if ( request($product_id.'_is_active') && !$allowed_products->contains($product_id) ) {
+            if ( request('product_' . $product_id . '_is_active') && !$allowed_products->contains($product_id) ) {
                 $insertAllowedProducts[] = [
                     'product_id' => $product_id,
                     'merchant_id' => $merchant->id,
@@ -32,7 +32,7 @@ class MerchantProductController extends Controller {
                     'updated_at' => $now
                 ];
             // If deactivated
-            } elseif ( empty(request($product_id.'_is_active')) && $allowed_products->contains($product_id) ) {
+            } elseif ( empty(request('product_' . $product_id . '_is_active')) && $allowed_products->contains($product_id) ) {
                 $deleteAllowedProducts[] = $product_id;
             }
         }

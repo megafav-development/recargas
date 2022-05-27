@@ -5,9 +5,12 @@ namespace App\Http\Livewire\Admin\Product;
 use App\Models\Product;
 use Livewire\Component;
 use App\Rules\UppercaseAndNumbers;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class Edit extends Component
 {
+
+    use AuthorizesRequests;
 
     public $product;
     public $name;
@@ -39,6 +42,8 @@ class Edit extends Component
 
     public function updateProduct() {
 
+        $this->authorize('update', $this->product);
+
         $this->validate();
 
         if (Product::where('code', '=', $this->code)
@@ -58,7 +63,7 @@ class Edit extends Component
         $this->product->save();
 
         $this->dispatchBrowserEvent('toastr:success', [
-            'message' => 'Product updated'
+            'message' => trans('Product updated')
         ]);
     }
 

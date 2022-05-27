@@ -5,9 +5,12 @@ namespace App\Http\Livewire\Admin\Product;
 use Livewire\Component;
 use App\Models\Product;
 use App\Rules\UppercaseAndNumbers;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class Create extends Component
 {
+
+    use AuthorizesRequests;
 
     public $product_group_id;
     public $creatingProduct = false;
@@ -20,8 +23,8 @@ class Create extends Component
         return  [
             'name' => 'required|string|max:255',
             'code' => ['required', 'string', 'max:10', 'unique:products,code' , new UppercaseAndNumbers],
-            'cost' => 'nullable|string',
-            'price' => 'nullable|string'
+            'cost' => 'required|numeric',
+            'price' => 'required|numeric'
         ];
     }
 
@@ -29,18 +32,25 @@ class Create extends Component
     {
         $this->resetErrorBag();
         $this->name = '';
+        $this->code = '';
+        $this->price = '';
+        $this->cost = '';
+
         $this->creatingProduct = true;
     }
 
     public function createProduct()
     {
+
+        $this->authorize('create', Product::class);
+
         $this->validate();
 
         $product = new Product([
             'name' => $this->name,
             'code' => $this->code,
-            'cost' => $this->cost,
             'price' => $this->price,
+            'cost' => $this->cost,
             'product_group_id' => $this->product_group_id,
         ]);
 

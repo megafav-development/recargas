@@ -4,9 +4,12 @@ namespace App\Http\Livewire\Admin\ProductGroup;
 
 use Livewire\Component;
 use App\Models\ProductGroup;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class Create extends Component
 {
+
+    use AuthorizesRequests;
 
     public $creatingProductGroup = false;
     public $name = '';
@@ -27,6 +30,8 @@ class Create extends Component
 
     public function createProductGroup()
     {
+
+        $this->authorize('create', ProductGroup::class);
 
         $this->validate();
 

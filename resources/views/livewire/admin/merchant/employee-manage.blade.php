@@ -1,5 +1,5 @@
 <span>
-
+    <x-loading-spinner></x-loading-spinner>
     <x-button wire:click="openModal">
         {{ __('Manage Employees') }}
     </x-button>
@@ -19,7 +19,7 @@
                     @foreach ($employees as $employee)
                         <div>{{ $employee['name'] }}</div>
                         <div class="justify-center" >
-                            <input type="checkbox" name="{{$employee['id']}}_is_active" id="{{$employee['id']}}_is_active" @if (isset($allowed_employees[$employee['id']])) checked @endif />
+                            <input type="checkbox" name="employee_{{$employee['id']}}_is_active" id="employee_{{$employee['id']}}_is_active" @if (isset($allowed_employees[$employee['id']])) checked @endif />
                         </div>
                         <div>
                             <input disabled type="checkbox" @if (isset($employee['is_active'])) checked @endif />

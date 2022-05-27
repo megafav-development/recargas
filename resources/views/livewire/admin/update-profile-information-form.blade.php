@@ -1,4 +1,5 @@
 <x-form-section submit="updateProfileInformation">
+    <x-loading-spinner></x-loading-spinner>
     <x-slot name="title">
         {{ __('Profile Information') }}
     </x-slot>

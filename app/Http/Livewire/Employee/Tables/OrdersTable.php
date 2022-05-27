@@ -8,9 +8,9 @@ use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
 use App\Models\Merchant;
-use Auth;
 use Illuminate\Database\Eloquent\Builder;
 use Rappasoft\LaravelLivewireTables\Views\Filters\SelectFilter;
+use Illuminate\Support\Facades\Auth;
 
 class OrdersTable extends DataTableComponent
 {

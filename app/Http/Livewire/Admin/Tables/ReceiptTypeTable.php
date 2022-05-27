@@ -6,14 +6,18 @@ use Illuminate\Database\Eloquent\Builder;
 use Rappasoft\LaravelLivewireTables\DataTableComponent;
 use Rappasoft\LaravelLivewireTables\Views\Column;
 use App\Models\ReceiptType;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class ReceiptTypeTable extends DataTableComponent
 {
+
+    use AuthorizesRequests;
 
     protected $model = ReceiptType::class;
 
     public function configure(): void
     {
+        $this->authorize('viewAny', ReceiptType::class);
         $this->setPrimaryKey('id');
         $this->setSearchDisabled();
     }

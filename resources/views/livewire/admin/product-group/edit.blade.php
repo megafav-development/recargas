@@ -1,5 +1,5 @@
 <span>
-
+    <x-loading-spinner></x-loading-spinner>
     <x-button wire:click="openModal" >
         {{ __('Edit') }}
     </x-button>

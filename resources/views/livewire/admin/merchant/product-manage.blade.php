@@ -1,5 +1,5 @@
 <span>
-
+    <x-loading-spinner></x-loading-spinner>
     <x-button wire:click="openModal">
         {{ __('Manage Products') }}
     </x-button>
@@ -21,7 +21,7 @@
                             <div>{{ $product['groupName'] }}</div>
                             <div>{{ $product['name'] }}</div>
                             <div class="justify-center" >
-                                <input type="checkbox" name="{{$product['id']}}_is_active" id="{{$product['id']}}_is_active" @if (isset($allowed_products[$product['id']])) checked @endif />
+                                <input type="checkbox" name="product_{{$product['id']}}_is_active" id="product_{{$product['id']}}_is_active" @if (isset($allowed_products[$product['id']])) checked @endif />
                             </div>
                             <div>
                                 <x-input readonly value="1.000" class="w-full bg-slate-200" type="text" name="{{$product['id']}}_proportion" id="{{$product['id']}}_proportion" />

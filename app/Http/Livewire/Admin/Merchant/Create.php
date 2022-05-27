@@ -5,9 +5,12 @@ namespace App\Http\Livewire\Admin\Merchant;
 use App\Http\Helpers\ApiKey;
 use Livewire\Component;
 use App\Models\Merchant;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class Create extends Component
 {
+
+    use AuthorizesRequests;
 
     public $creatingMerchant = false;
     public $name = '';
@@ -25,6 +28,7 @@ class Create extends Component
 
     public function createMerchant()
     {
+        $this->authorize('create', Merchant::class);
 
         $this->validate();
 

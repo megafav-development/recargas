@@ -6,14 +6,18 @@ use Illuminate\Database\Eloquent\Builder;
 use Rappasoft\LaravelLivewireTables\DataTableComponent;
 use Rappasoft\LaravelLivewireTables\Views\Column;
 use App\Models\ProductGroup;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class ProductGroupTable extends DataTableComponent
 {
+
+    use AuthorizesRequests;
 
     protected $model = ProductGroup::class;
 
     public function configure(): void
     {
+        $this->authorize('viewAny', ProductGroup::class);
         $this->setPrimaryKey('id');
         $this->setDefaultSort('id', 'desc');
     }

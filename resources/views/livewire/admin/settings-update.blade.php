@@ -1,5 +1,5 @@
 <x-form-section submit="updateSettings">
-
+    <x-loading-spinner></x-loading-spinner>
     <x-slot name="title">
         {{ __('Ordenes por empleado a asignar') }}
     </x-slot>

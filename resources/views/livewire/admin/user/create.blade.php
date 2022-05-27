@@ -1,5 +1,6 @@
 
 <div>
+    <x-loading-spinner></x-loading-spinner>
     <div class="mt-5">
         <x-button wire:click="openCreateUserModal" wire:loading.attr="disabled">
             {{ __('New User') }}

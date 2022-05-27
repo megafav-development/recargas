@@ -2,10 +2,13 @@
 
 namespace App\Http\Livewire\Admin\ProductGroup;
 
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Livewire\Component;
 
 class Edit extends Component
 {
+    use AuthorizesRequests;
+
     public $name;
     public $showModal = false;
     public $product_group;
@@ -23,6 +26,8 @@ class Edit extends Component
     }
 
     public function updateProductGroup() {
+
+        $this->authorize('update', $this->product_group);
 
         $this->validate();
 

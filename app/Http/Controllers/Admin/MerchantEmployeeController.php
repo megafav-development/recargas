@@ -24,7 +24,7 @@ class MerchantEmployeeController extends Controller {
         foreach($employees as $employee) {
             // If activated
             $employee_id = $employee->id;
-            if ( request($employee_id.'_is_active') && !$allowed_employees->contains($employee_id) ) {
+            if ( request('employee_' . $employee_id . '_is_active') && !$allowed_employees->contains($employee_id) ) {
                 $insertAllowedEmployees[] = [
                     'employee_id' => $employee_id,
                     'merchant_id' => $merchant->id,
@@ -32,7 +32,7 @@ class MerchantEmployeeController extends Controller {
                     'updated_at' => $now
                 ];
             // If deactivated
-            } elseif ( empty(request($employee_id.'_is_active')) && $allowed_employees->contains($employee_id) ) {
+            } elseif ( empty(request('employee_' . $employee_id . '_is_active')) && $allowed_employees->contains($employee_id) ) {
                 $deleteAllowedEmployees[] = $employee_id;
             }
         }

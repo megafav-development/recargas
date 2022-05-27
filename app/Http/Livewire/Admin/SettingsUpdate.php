@@ -10,7 +10,7 @@ class SettingsUpdate extends Component
     public $orders_per_employee;
 
     protected $rules = [
-        'orders_per_employee' => 'required|numeric',
+        'orders_per_employee' => 'required|numeric|min:1',
     ];
 
     public function mount() {

@@ -4,9 +4,13 @@ namespace App\Http\Livewire\Admin\User;
 
 use Livewire\Component;
 use App\Models\User;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class Update extends Component
 {
+
+    use AuthorizesRequests;
+
     public $user;
     public $name;
     public $ip;
@@ -46,9 +50,11 @@ class Update extends Component
 
     public function updateUser() {
 
+        $this->authorize('update', $this->user);
+
         if (auth()->user()->id == $this->user->id) {
             $this->dispatchBrowserEvent('toastr:error', [
-                'message' => 'Cant update user'
+                'message' => trans('Cant update user')
             ]);
             return;
         }
@@ -62,7 +68,7 @@ class Update extends Component
         $this->user->save();
 
         $this->dispatchBrowserEvent('toastr:success', [
-            'message' => 'User updated'
+            'message' => trans('User updated')
         ]);
     }
 

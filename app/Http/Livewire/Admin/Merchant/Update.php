@@ -2,11 +2,14 @@
 
 namespace App\Http\Livewire\Admin\Merchant;
 
-use App\Models\Merchant;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Livewire\Component;
 
 class Update extends Component
 {
+
+    use AuthorizesRequests;
+
     public $merchant;
     public $name;
     public $ip;
@@ -42,6 +45,8 @@ class Update extends Component
 
     public function updateMerchant() {
 
+        $this->authorize('update', $this->merchant);
+
         $this->validate();
 
         $this->merchant->name = $this->name;
@@ -51,7 +56,7 @@ class Update extends Component
         $this->merchant->save();
 
         $this->dispatchBrowserEvent('toastr:success', [
-            'message' => 'Merchant updated'
+            'message' => trans('Merchant updated')
         ]);
     }
 

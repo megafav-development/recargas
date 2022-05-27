@@ -6,15 +6,19 @@ use Illuminate\Database\Eloquent\Builder;
 use Rappasoft\LaravelLivewireTables\DataTableComponent;
 use Rappasoft\LaravelLivewireTables\Views\Column;
 use App\Models\Credit;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class MerchantCreditTable extends DataTableComponent
 {
+
+    use AuthorizesRequests;
 
     protected $model = Credit::class;
     public $merchant_id;
 
     public function configure(): void
     {
+        $this->authorize('viewAny', Credit::class);
         $this->setPrimaryKey('id');
         $this->setDefaultSort('id', 'desc');
         $this->setSearchDisabled();

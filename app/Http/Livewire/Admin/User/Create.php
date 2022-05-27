@@ -4,11 +4,14 @@ namespace App\Http\Livewire\Admin\User;
 
 use Livewire\Component;
 use App\Models\User;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
 class Create extends Component
 {
+
+    use AuthorizesRequests;
 
     public $creatingUser = false;
     public $name = '';
@@ -40,6 +43,8 @@ class Create extends Component
 
     public function createUser()
     {
+        $this->authorize('create', User::class);
+
         $this->validate();
 
         User::create([

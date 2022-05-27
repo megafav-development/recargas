@@ -104,5 +104,10 @@
     "Assigned at" : "Fecha de asignación",
     "Assigned employee" : "Empleado asignado",
     "Settings updated" : "Configuración actualizada",
-    "Product Group updated" : "Producto General actualizado"
+    "Product Group updated" : "Producto General actualizado",
+    "Product updated" : "Producto actualizado",
+    "Merchant updated" : "Comerciante actualizado",
+    "User updated" : "Usuario actualizado",
+    "Are you sure?" : "Está seguro?",
+    "Cant update user" : "No se puede editar este usuario"
 }

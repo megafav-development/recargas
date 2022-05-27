@@ -6,12 +6,15 @@ use App\Jobs\OrderNotification;
 use App\Models\Order;
 use App\Models\Product;
 use Carbon\Carbon;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Livewire\Component;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class LiveOrders extends Component
 {
+
+    use AuthorizesRequests;
 
     public $orders;
     public $order;
@@ -52,7 +55,7 @@ class LiveOrders extends Component
 
         if (! $orders->isEmpty()) {
             $this->dispatchBrowserEvent('toastr:success', [
-                'message' => $orders->count() . ' Orders added'
+                'message' => $orders->count() . ' ' . trans('Orders added')
             ]);
             $this->dispatchBrowserEvent('notification_sound');
         }
@@ -71,9 +74,12 @@ class LiveOrders extends Component
 
     public function setOrderError() {
 
+        $this->authorize('update', $this->order);
+
         $this->validate([
             'error_description' => 'required|string'
         ]);
+
         $this->order->error_description = $this->error_description;
         $this->order->status = Order::STATUS['ERROR'];
         $this->order->notify = true;
@@ -90,6 +96,9 @@ class LiveOrders extends Component
     }
 
     public function completeOrder() {
+
+        $this->authorize('update', $this->order);
+
         $this->validate([
             'receipt' => 'required|string'
         ]);
@@ -137,7 +146,11 @@ class LiveOrders extends Component
     }
 
     public function openOrder($id) {
+
         $order = Order::find($id);
+
+        $this->authorize('view', $order);
+
         $this->order = $order;
         $this->showingOrder = true;
         $this->receipt = "";

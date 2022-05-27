@@ -1,4 +1,5 @@
 <x-button wire:click="resetConfirm" >
+    <x-loading-spinner></x-loading-spinner>
     {{ __('Reset API Key') }}
 
     <script>

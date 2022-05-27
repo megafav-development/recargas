@@ -6,15 +6,19 @@ use Rappasoft\LaravelLivewireTables\DataTableComponent;
 use Rappasoft\LaravelLivewireTables\Views\Column;
 use App\Models\Order;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class MerchantOrdersTable extends DataTableComponent
 {
+    use AuthorizesRequests;
+
     protected $model = Order::class;
 
     public $merchant_id;
 
     public function configure(): void
     {
+        $this->authorize('viewAny', Order::class);
         $this->setPrimaryKey('id');
         $this->setDefaultSort('id', 'desc');
     }

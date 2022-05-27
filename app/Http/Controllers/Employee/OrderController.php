@@ -3,9 +3,8 @@
 namespace App\Http\Controllers\Employee;
 
 use App\Models\Order;
-use Auth;
-use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 
 class OrderController extends Controller
 {

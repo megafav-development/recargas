@@ -2,14 +2,16 @@
 
 namespace App\Http\Livewire\Admin\Merchant;
 
-use App\Models\Credit;
 use App\Models\ReceiptType;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Livewire\Component;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Log;
 class AddCredit extends Component
 {
+    use AuthorizesRequests;
+
     public $merchant;
 
     public $showModal = false;
@@ -37,6 +39,8 @@ class AddCredit extends Component
     }
 
     public function addCredit() {
+
+        $this->authorize('update', $this->merchant);
 
         $this->validate();
 

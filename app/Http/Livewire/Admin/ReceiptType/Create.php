@@ -4,11 +4,14 @@ namespace App\Http\Livewire\Admin\ReceiptType;
 
 use App\Models\ReceiptType;
 use Illuminate\Contracts\Support\MessageBag;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Str;
 use Livewire\Component;
 
 class Create extends Component
 {
+
+    use AuthorizesRequests;
 
     public $creatingReceiptType = false;
     public $label = '';
@@ -25,6 +28,8 @@ class Create extends Component
 
     public function createReceiptType()
     {
+
+        $this->authorize('create', ReceiptType::class);
 
         $this->validate();
 

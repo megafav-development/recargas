@@ -109,5 +109,6 @@
     "Merchant updated" : "Comerciante actualizado",
     "User updated" : "Usuario actualizado",
     "Are you sure?" : "Está seguro?",
-    "Cant update user" : "No se puede editar este usuario"
+    "Cant update user" : "No se puede editar este usuario",
+    "Order already complete" : "El pedido ya esta completado"
 }

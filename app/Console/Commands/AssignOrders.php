@@ -82,6 +82,7 @@ class AssignOrders extends Command
                         $order->employee_id = $employees[$i]->id;
                         $order->status = Order::STATUS['ASSIGNED'];
                         $order->save();
+                        Log::info("Order $order->id assigned to employee $order->employee_id");
                     }
                 }
 

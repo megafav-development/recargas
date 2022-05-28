@@ -1,5 +1,5 @@
 <div>
-    <x-loading-spinner></x-loading-spinner>
+    <x-loading-spinner loading_target='openOrder,completeOrder,setOrderError' ></x-loading-spinner>
     <div class="relative overflow-x-auto shadow-md sm:rounded-lg">
         <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400" >
             <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
@@ -25,7 +25,7 @@
 
     <x-dialog-modal wire:model="showingOrder">
         <x-slot name="title">
-            {{ __('Order') }}
+            {{ __('Order') }} {{$order_id}}
         </x-slot>
 
         <x-slot name="content">

@@ -28,11 +28,7 @@ class FortifyServiceProvider extends ServiceProvider
         $this->app->instance(LogoutResponse::class, new class implements LogoutResponse {
             public function toResponse($request)
             {
-                if (Auth::user()->role == User::ROLES['SUPER_ADMIN']) {
-                    return redirect('/admin');
-                } else {
-                    return redirect('/panel');
-                }
+                return redirect('/login');
             }
         });
     }

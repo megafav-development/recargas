@@ -30,6 +30,7 @@ class LiveOrders extends Component
     public $external_id;
     public $service_user_id;
     public $status;
+    public $order_id;
 
     protected $listeners = ['refreshLiveOrders' => 'getNewOrders'];
 
@@ -92,7 +93,8 @@ class LiveOrders extends Component
                 unset($this->orders[$key]);
             }
         }
-        OrderNotification::dispatch($this->order);
+        // dispatch(new OrderNotification($this->order));
+        OrderNotification::dispatch($this->order)->onQueue('default');
     }
 
     public function completeOrder() {
@@ -105,34 +107,38 @@ class LiveOrders extends Component
 
         $now = Carbon::now();
 
-        if ($this->order->status != Order::STATUS['ASSIGNED']) {
 
-            try {
-                DB::beginTransaction();
+        if ($this->order->status == Order::STATUS['COMPLETE']) {
+            $this->dispatchBrowserEvent('toastr:error', [
+                'message' => trans('Order already complete')
+            ]);
+        }
 
-                DB::table('orders')
-                    ->where('id', '=', $this->order->id)
-                    ->update([
-                        'status' => Order::STATUS['COMPLETE'],
-                        'receipt' => $this->receipt,
-                        'notify' => true,
-                        'updated_at' => $now
-                    ]);
-                $merchant = $this->order->merchant;
-                $product = $this->order->product;
-                DB::table('merchants')
-                    ->where('id', '=', $this->order->merchant_id)
-                    ->update([
-                        'credit' => $merchant->credit - $product->price
-                    ]);
+        try {
+            DB::beginTransaction();
 
-                DB::commit();
-                OrderNotification::dispatch($this->order);
-            } catch (\Exception $ex) {
-                Log::error($ex->getMessage() . "\n" . $ex->getTraceAsString());
-                DB::rollBack();
-            }
+            DB::table('orders')
+                ->where('id', '=', $this->order->id)
+                ->update([
+                    'status' => Order::STATUS['COMPLETE'],
+                    'receipt' => $this->receipt,
+                    'notify' => true,
+                    'updated_at' => $now
+                ]);
+            $merchant = $this->order->merchant;
+            $product = $this->order->product;
+            DB::table('merchants')
+                ->where('id', '=', $this->order->merchant_id)
+                ->update([
+                    'credit' => $merchant->credit - $product->price
+                ]);
 
+            DB::commit();
+            OrderNotification::dispatch($this->order)->onQueue('default');
+            // dispatch(new OrderNotification($this->order));
+        } catch (\Exception $ex) {
+            Log::error($ex->getMessage() . "\n" . $ex->getTraceAsString());
+            DB::rollBack();
         }
 
         $this->showingOrder = false;
@@ -163,6 +169,7 @@ class LiveOrders extends Component
         $this->external_id = $order->external_id;
         $this->service_user_id = $order->service_user_id;
         $this->status = $order->status;
+        $this->order_id = $order->id;
     }
 
     public function render()

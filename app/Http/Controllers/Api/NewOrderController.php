@@ -80,6 +80,8 @@ class NewOrderController extends Controller {
             $order->merchant_id = $merchant->id;
             $order->notification_url = $notification_url;
             $order->status = Order::STATUS['UNASSIGNED'];
+            $order->price = $product->price;
+            $order->cost = $product->cost;
 
             $order->save();
 

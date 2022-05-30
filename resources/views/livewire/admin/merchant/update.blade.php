@@ -5,25 +5,25 @@
         <x-slot name="form">
             <div class="col-span-6 sm:col-span-4">
                 <x-label for="name" value="{{ __('Name') }}" />
-                <x-input wire:model.lazy="name" id="name" type="text" class="mt-1 block w-full" />
+                <x-input wire:model.defer="name" id="name" type="text" class="mt-1 block w-full" />
                 <x-input-error for="name" class="mt-2" />
             </div>
 
             <div class="col-span-6 sm:col-span-4">
                 <x-label for="email" value="{{ __('Email') }}" />
-                <x-input wire:model.lazy="email" id="email" type="email" class="mt-1 block w-full"/>
+                <x-input wire:model.defer="email" id="email" type="email" class="mt-1 block w-full"/>
                 <x-input-error for="email" class="mt-2" />
             </div>
 
             <div class="col-span-6 sm:col-span-4">
                 <x-label for="ip" value="{{ __('IP') }}" />
-                <x-input wire:model.lazy="ip" id="ip" type="text" class="mt-1 block w-full" />
+                <x-input wire:model.defer="ip" id="ip" type="text" class="mt-1 block w-full" />
                 <x-input-error for="ip" class="mt-2" />
             </div>
 
             <div class="col-span-6 sm:col-span-4">
                 <x-label for="credit" value="{{ __('Credit') }}" />
-                <x-input wire:model.lazy="credit" readonly id="credit" type="text" class="mt-1 block w-full bg-slate-200" />
+                <x-input wire:model.defer="credit" readonly id="credit" type="text" class="mt-1 block w-full bg-slate-200" />
                 <x-input-error for="credit" class="mt-2" />
             </div>
 
@@ -34,13 +34,13 @@
 
             <div class="col-span-6 sm:col-span-4">
                 <x-label for="api_key" value="{{ __('Api Key') }}" />
-                <x-input wire:model.lazy="api_key" readonly id="api_key" type="text" class="mt-1 block w-full bg-slate-200" />
+                <x-input wire:model.defer="api_key" readonly id="api_key" type="text" class="mt-1 block w-full bg-slate-200" />
                 <x-input-error for="api_key" class="mt-2" />
             </div>
 
             <div class="col-span-6 sm:col-span-4">
                 <x-label for="api_secret" value="{{ __('Api Secret') }}" />
-                <x-input wire:model.lazy="api_secret" readonly id="api_secret" type="password" autocomplete="new-password" class="mt-1 block w-full bg-slate-200" />
+                <x-input wire:model.defer="api_secret" readonly id="api_secret" type="password" autocomplete="new-password" class="mt-1 block w-full bg-slate-200" />
                 <x-input-error for="api_secret" class="mt-2" />
                 <x-label for="api_key" value="{{ __('Show') }}" />
                 <x-checkbox onclick="showPassword()"/>

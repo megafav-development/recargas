@@ -5,13 +5,13 @@
         <x-slot name="form">
             <div class="col-span-6 sm:col-span-4">
                 <x-label for="name" value="{{ __('Name') }}" />
-                <x-input wire:model.lazy="name" id="name" type="text" class="mt-1 block w-full" />
+                <x-input wire:model.defer="name" id="name" type="text" class="mt-1 block w-full" />
                 <x-input-error for="name" class="mt-2" />
             </div>
 
             <div class="col-span-6 sm:col-span-4">
                 <x-label for="email" value="{{ __('Email') }}" />
-                <x-input wire:model.lazy="email" id="email" type="email" class="mt-1 block w-full"/>
+                <x-input wire:model.defer="email" id="email" type="email" class="mt-1 block w-full"/>
                 <x-input-error for="email" class="mt-2" />
             </div>
 
@@ -41,12 +41,12 @@
 
             <div class="col-span-6 sm:col-span-4">
                 <x-label for="created_at" value="{{ __('Created at') }}" />
-                <x-input readonly wire:model.lazy="created_at" id="created_at" type="text" class="mt-1 block w-full bg-slate-200"/>
+                <x-input readonly wire:model.defer="created_at" id="created_at" type="text" class="mt-1 block w-full bg-slate-200"/>
             </div>
 
             <div class="col-span-6 sm:col-span-4">
                 <x-label for="updated_at" value="{{ __('Updated at') }}" />
-                <x-input readonly wire:model="updated_at" id="updated_at" type="text" class="mt-1 block w-full bg-slate-200"/>
+                <x-input readonly wire:model.defer="updated_at" id="updated_at" type="text" class="mt-1 block w-full bg-slate-200"/>
             </div>
 
         </x-slot>

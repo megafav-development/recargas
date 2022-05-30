@@ -9,6 +9,7 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 
 class OrderNotification implements ShouldQueue
 {
@@ -58,8 +59,10 @@ class OrderNotification implements ShouldQueue
             if ($response->status() == 200) {
                 $this->order->notify = false;
                 $this->order->save();
+                Log::info("Notifying Order " . $this->order->id . " success");
             } else {
-                throw new \Exception('Http response status: ' . $response->status());
+                Log::error("Notifying Order " . $this->order->id . " error");
+                throw new \Exception('Notifying order ' . $this->order->id . 'error,  HTTP response status: ' . $response->status());
             }
         }
 

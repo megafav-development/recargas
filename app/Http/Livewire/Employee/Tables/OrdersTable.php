@@ -77,7 +77,7 @@ class OrdersTable extends DataTableComponent
             SelectFilter::make(trans('Employee'))
                 ->options(
                     User::query()
-                        ->where('role', '=', User::ROLES['EMPLOYEE'])
+                        ->whereIn('role', [User::ROLES['EMPLOYEE'], User::ROLES['MANAGER']])
                         ->orderBy('name')
                         ->get()
                         ->keyBy('id')

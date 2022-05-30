@@ -15,8 +15,6 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-// Route::get('/', function () {})->middleware(['auth'])->name('home');
-
 Route::prefix('panel')->middleware(['auth', 'role:employee'])->name('employee.')->group(function() {
 
     Route::get('/', function () {

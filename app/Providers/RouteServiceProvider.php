@@ -17,7 +17,7 @@ class RouteServiceProvider extends ServiceProvider
      *
      * @var string
      */
-    public const HOME = '/dashboard';
+    public const HOME = '/login';
     public const ADMIN_HOME = '/admin';
     public const EMPLOYEE_HOME = '/panel';
 

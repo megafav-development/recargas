@@ -48,9 +48,12 @@ class AuthorizeAPIRoutes
                 return ApiErrorResponse::getResponse(9);
             }
 
-            $ip = request()->ip();
-            if ($merchant->ip != $ip) {
-                return ApiErrorResponse::getResponse(10, $ip);
+            $merchant_ip = $merchant->ip;
+            if (!empty($merchant_ip)) {
+                $request_ip = request()->ip();
+                if ($merchant_ip != $request_ip) {
+                    return ApiErrorResponse::getResponse(10, $request_ip);
+                }
             }
 
             $valid = false;

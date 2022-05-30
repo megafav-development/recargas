@@ -18,6 +18,7 @@
 
             <x-section-border />
 
+            <div class="text-slate-400 text-right" >v{{config('app.version', '1.0.0')}}</div>
         </div>
     </div>
 </x-admin-layout>

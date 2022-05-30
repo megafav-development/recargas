@@ -110,5 +110,6 @@
     "User updated" : "Usuario actualizado",
     "Are you sure?" : "Está seguro?",
     "Cant update user" : "No se puede editar este usuario",
-    "Order already complete" : "El pedido ya esta completado"
+    "Order already complete" : "El pedido ya esta completado",
+    "Orders added" : "Pedidos agregados"
 }

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Employee\EmployeeProfileController;
 use App\Http\Controllers\Employee\OrderController;
+use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -14,6 +15,30 @@ use Illuminate\Support\Facades\Route;
 | contains the "web" middleware group. Now create something great!
 |
 */
+
+Route::get('/', function() {
+    return redirect()->route('login');
+});
+
+Route::get('/redirect', function() {
+    if (!auth()->check()) {
+        return redirect('login');
+    }
+    $role = Auth::user()->role;
+    switch ($role) {
+        case User::ROLES['EMPLOYEE']:
+        case User::ROLES['MANAGER']:
+            return redirect()->route('employee.dashboard');
+            break;
+        case User::ROLES['SUPER_ADMIN']:
+            return redirect()->route('admin.dashboard');
+            break;
+        default:
+            return redirect()->route('login');
+            break;
+    }
+});
+
 
 Route::prefix('panel')->middleware(['auth', 'role:employee'])->name('employee.')->group(function() {
 

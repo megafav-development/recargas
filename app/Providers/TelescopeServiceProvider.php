@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use Illuminate\Support\Facades\Gate;
+use Laravel\Telescope\EntryType;
 use Laravel\Telescope\IncomingEntry;
 use Laravel\Telescope\Telescope;
 use Laravel\Telescope\TelescopeApplicationServiceProvider;
@@ -16,7 +17,6 @@ class TelescopeServiceProvider extends TelescopeApplicationServiceProvider
      */
     public function register()
     {
-        // Telescope::night();
 
         $this->hideSensitiveRequestDetails();
 
@@ -25,11 +25,14 @@ class TelescopeServiceProvider extends TelescopeApplicationServiceProvider
                 return true;
             }
 
-            return $entry->isReportableException() ||
-                   $entry->isFailedRequest() ||
-                   $entry->isFailedJob() ||
-                   $entry->isScheduledTask() ||
-                   $entry->hasMonitoredTag();
+            return $entry->hasMonitoredTag() ||
+                   $entry->type === EntryType::COMMAND ||
+                   $entry->type === EntryType::JOB ||
+                   $entry->type === EntryType::REDIS ||
+                   $entry->type === EntryType::LOG ||
+                   $entry->type === EntryType::EXCEPTION ||
+                   $entry->type === EntryType::SCHEDULED_TASK ||
+                   $entry->type === EntryType::REQUEST;
         });
     }
 

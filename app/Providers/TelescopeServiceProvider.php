@@ -32,7 +32,8 @@ class TelescopeServiceProvider extends TelescopeApplicationServiceProvider
                    $entry->type === EntryType::LOG ||
                    $entry->type === EntryType::EXCEPTION ||
                    $entry->type === EntryType::SCHEDULED_TASK ||
-                   $entry->type === EntryType::REQUEST;
+                   $entry->type === EntryType::REQUEST ||
+                   $entry->type === EntryType::CLIENT_REQUEST;
         });
     }
 

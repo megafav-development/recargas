@@ -19,7 +19,7 @@ class OrderController extends Controller
         if (Auth::user()->cannot('viewAny', Order::class))
             abort(401);
 
-        return view('employee.orders');
+        return view('employee.orders.index');
     }
 
     public function show(Order $order) {
@@ -27,6 +27,6 @@ class OrderController extends Controller
         if (Auth::user()->cannot('view', $order))
             abort(401);
 
-        return view('employee.order-show', ['order' => $order]);
+        return view('employee.orders.show', ['order' => $order]);
     }
 }

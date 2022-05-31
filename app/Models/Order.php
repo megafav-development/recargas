@@ -53,6 +53,11 @@ class Order extends Model
         }
     }
 
+    public function isFinished() {
+        return $this->status == self::STATUS['COMPLETE'] ||
+            $this->status == self::STATUS['ERROR'];
+    }
+
     public function merchant()
     {
         return $this->belongsTo(Merchant::class, 'merchant_id');
@@ -66,6 +71,11 @@ class Order extends Model
     public function employee()
     {
         return $this->belongsTo(User::class, 'employee_id');
+    }
+
+    public function completedBy()
+    {
+        return $this->belongsTo(User::class, 'completed_by');
     }
 
 }

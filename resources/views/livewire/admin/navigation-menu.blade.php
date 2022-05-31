@@ -27,6 +27,9 @@
                     <x-nav-link href="{{ route('admin.receipt-types.index') }}" :active="request()->routeIs('admin.receipt-types.index')">
                         {{ __('Receipt Types') }}
                     </x-nav-link>
+                    <x-nav-link href="{{ route('admin.orders.index') }}" :active="request()->routeIs('admin.orders.index')">
+                        {{ __('Orders') }}
+                    </x-nav-link>
                     <x-nav-link href="{{ route('admin.settings.index') }}" :active="request()->routeIs('admin.settings.index')">
                         {{ __('Settings') }}
                     </x-nav-link>

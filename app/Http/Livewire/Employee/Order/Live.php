@@ -1,17 +1,17 @@
 <?php
 
-namespace App\Http\Livewire\Employee;
+namespace App\Http\Livewire\Employee\Order;
 
 use App\Jobs\OrderNotification;
 use App\Models\Order;
-use App\Models\Product;
 use Carbon\Carbon;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
-class LiveOrders extends Component
+class Live extends Component
 {
 
     use AuthorizesRequests;
@@ -84,6 +84,7 @@ class LiveOrders extends Component
         $this->order->error_description = $this->error_description;
         $this->order->status = Order::STATUS['ERROR'];
         $this->order->notify = true;
+        $this->order->completed_by = Auth::user()->id;
         $this->order->save();
 
         $this->showingOrder = false;
@@ -93,7 +94,7 @@ class LiveOrders extends Component
                 unset($this->orders[$key]);
             }
         }
-        // dispatch(new OrderNotification($this->order));
+
         OrderNotification::dispatch($this->order)->onQueue('default');
     }
 
@@ -123,7 +124,8 @@ class LiveOrders extends Component
                     'status' => Order::STATUS['COMPLETE'],
                     'receipt' => $this->receipt,
                     'notify' => true,
-                    'updated_at' => $now
+                    'updated_at' => $now,
+                    'completed_by' => Auth::user()->id
                 ]);
             $merchant = $this->order->merchant;
             $product = $this->order->product;
@@ -134,12 +136,12 @@ class LiveOrders extends Component
                 ]);
 
             DB::commit();
-            OrderNotification::dispatch($this->order)->onQueue('default');
-            // dispatch(new OrderNotification($this->order));
         } catch (\Exception $ex) {
             Log::error($ex->getMessage() . "\n" . $ex->getTraceAsString());
             DB::rollBack();
         }
+
+        OrderNotification::dispatch($this->order)->onQueue('default');
 
         $this->showingOrder = false;
 
@@ -174,6 +176,6 @@ class LiveOrders extends Component
 
     public function render()
     {
-        return view('livewire.employee.live-orders');
+        return view('livewire.employee.orders.live');
     }
 }

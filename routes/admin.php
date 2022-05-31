@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\MerchantEmployeeController;
 use App\Http\Controllers\Admin\ReceiptTypeController;
 use App\Http\Controllers\Admin\AdminProfileController;
+use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\SettingController;
@@ -50,6 +51,8 @@ Route::prefix('admin')->middleware('auth', 'role:super_admin')->name('admin.')->
     Route::get('settings', [SettingController::class, 'index'])->name('settings.index');
     Route::put('settings/update', [SettingController::class, 'update'])->name('settings.update');
 
+    Route::get('orders', [OrderController::class, 'index'])->name('orders.index');
+    Route::get('orders/{order}', [OrderController::class, 'show'])->name('orders.show');
 });
 
 

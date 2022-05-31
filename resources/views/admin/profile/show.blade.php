@@ -13,6 +13,12 @@
             <x-section-border />
 
             <div class="mt-10 sm:mt-0">
+                @livewire('admin.update-password-form')
+            </div>
+
+            <x-section-border />
+
+            <div class="mt-10 sm:mt-0">
                 @livewire('admin.two-factor-authentication-form')
             </div>
 

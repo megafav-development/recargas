@@ -16,20 +16,20 @@ class ApiErrorResponse {
                 $message = 'Invalid product';
                 break;
             case 3:
-                $httpCode = 401;
-                $message = 'Expired token';
+                $httpCode = 404;
+                $message = 'Order not found';
                 break;
             case 4:
                 $httpCode = 400;
-                $message = 'Product out of stock';
+                $message = 'Product not available for merchant';
                 break;
             case 5:
                 $httpCode = 400;
-                $message = 'Product not available';
+                $message = 'Merchant funds are not enough for transaction';
                 break;
             case 6:
-                $httpCode = 401;
-                $message = 'Invalid token or reference id';
+                $httpCode = 400;
+                $message = "Invalid signature";
                 break;
             case 7:
                 $httpCode = 400;
@@ -57,22 +57,6 @@ class ApiErrorResponse {
                 break;
             case 13:
                 $httpCode = 400;
-                break;
-            case 14:
-                $httpCode = 400;
-                $message = "Invalid signature";
-                break;
-            case 15:
-                $httpCode = 400;
-                $message = 'Merchant funds are not enough for transaction';
-                break;
-            case 16:
-                $httpCode = 400;
-                $message = 'Product not available for merchant';
-                break;
-            case 17:
-                $httpCode = 404;
-                $message = 'Order not found';
                 break;
             default:
                 $httpCode = 500;

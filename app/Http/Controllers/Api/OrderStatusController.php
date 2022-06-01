@@ -25,7 +25,7 @@ class OrderStatusController extends Controller {
                 ->first();
 
             if (empty($order)) {
-                return ApiErrorResponse::getResponse(17);
+                return ApiErrorResponse::getResponse(3);
             }
 
             return response()->json([

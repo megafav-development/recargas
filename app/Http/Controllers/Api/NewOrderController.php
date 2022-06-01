@@ -56,11 +56,11 @@ class NewOrderController extends Controller {
                 ->where('product_id', '=', $product->id)
                 ->exists() )
             {
-                return ApiErrorResponse::getResponse(16);
+                return ApiErrorResponse::getResponse(4);
             }
 
             if ($product->price > $merchant->credit) {
-                return ApiErrorResponse::getResponse(15);
+                return ApiErrorResponse::getResponse(5);
             }
 
             $repeated_order_id = Order::where('merchant_id', '=', $merchant->id)

@@ -68,7 +68,7 @@ class TelescopeServiceProvider extends TelescopeApplicationServiceProvider
     protected function gate()
     {
         Gate::define('viewTelescope', function ($user) {
-            $user->role == User::ROLES['SUPER_ADMIN'];
+            return $user->role == User::ROLES['SUPER_ADMIN'];
         });
     }
 }

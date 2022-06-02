@@ -67,7 +67,7 @@ class AddCredit extends Component
             DB::commit();
 
         } catch (\Exception $ex) {
-            Log::error($ex->getMessage());
+            Log::error($ex->getMessage() . "\n" . $ex->getTraceAsString());
             DB::rollBack();
             $this->dispatchBrowserEvent('toastr:error', [
                 'message' => $ex->getMessage()

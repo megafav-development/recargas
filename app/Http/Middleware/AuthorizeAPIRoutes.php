@@ -85,7 +85,7 @@ class AuthorizeAPIRoutes
 
         } catch (\Exception $ex) {
 
-            Log::error($ex->getMessage());
+            Log::error($ex->getMessage() . "\n" . $ex->getTraceAsString());
             return response('', 500);
 
         }

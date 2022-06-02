@@ -14,7 +14,7 @@ class NotifyOrders extends Command
      *
      * @var string
      */
-    protected $signature = 'orders:notify';
+    protected $signature = 'orders:notify-all';
 
     /**
      * The console command description.
@@ -30,12 +30,12 @@ class NotifyOrders extends Command
      */
     public function handle()
     {
-        try {
 
-            $orders = Order::where('notify', '=', true)->get();
+        $orders = Order::where('notify', '=', true)->get();
 
-            $this->withProgressBar($orders, function ($order) {
+        $this->withProgressBar($orders, function ($order) {
 
+            try {
                 $status = $order->responseStatus();
                 $payload = [
                     'id' => $order->id,
@@ -49,7 +49,8 @@ class NotifyOrders extends Command
                     $payload['error_description'] = $order->error_description;
                 }
 
-                $response = Http::post($order->notification_url, $payload);
+                $response = Http::notification($order->merchant, $payload)
+                    ->post($order->notification_url, $payload);
 
                 if ($response->status() == 200) {
                     $order->notify = false;
@@ -58,15 +59,14 @@ class NotifyOrders extends Command
                 } else {
                     $this->error('Error notifying order ' . $order->id . ', status: ' . $response->status());
                 }
-                return 0;
 
-            });
+            } catch (\Exception $ex) {
+                Log::error($ex->getMessage() . "\n" . $ex->getTraceAsString());
+                $this->error($ex->getMessage());
+            }
 
-        } catch (\Exception $ex) {
+        });
 
-            Log::error($ex->getMessage() . "\n" . $ex->getTraceAsString());
-            $this->error($ex->getMessage());
-            return 1;
-        }
+
     }
 }

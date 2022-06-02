@@ -54,7 +54,8 @@ class OrderNotification implements ShouldQueue
                 $payload['error_description'] = $this->order->error_description;
             }
 
-            $response = Http::post($this->order->notification_url, $payload);
+            $response = Http::notification($this->order->merchant, $payload)
+                ->post($this->order->notification_url, $payload);
 
             if ($response->status() == 200) {
                 $this->order->notify = false;
@@ -62,7 +63,7 @@ class OrderNotification implements ShouldQueue
                 Log::info("Notifying Order " . $this->order->id . " success");
             } else {
                 Log::error("Notifying Order " . $this->order->id . " error");
-                throw new \Exception('Notifying order ' . $this->order->id . 'error,  HTTP response status: ' . $response->status());
+                throw new \Exception('Notifying order ' . $this->order->id . ' error,  HTTP response status: ' . $response->status());
             }
         }
 

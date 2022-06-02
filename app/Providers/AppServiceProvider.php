@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\Http;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -26,6 +27,13 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        //
+        Http::macro('notification', function ($merchant, $request) {
+            $date = date('Y-m-d\TH:i:s\Z');
+            return Http::withHeaders([
+                'X-Date' => $date,
+                'Authorization' => hash_hmac('sha256', $merchant->api_key . $date . json_encode($request), $merchant->api_secret),
+                'Content-Type' => 'application/json'
+            ])->timeout(20);
+        });
     }
 }

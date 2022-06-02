@@ -28,16 +28,26 @@ class OrderStatusController extends Controller {
                 return ApiErrorResponse::getResponse(3);
             }
 
-            return response()->json([
+            $status = $order->responseStatus();
+
+            $payload  = [
                 'id' => $order->id,
                 'order_id' => $order->external_id,
-                'status' => $order->responseStatus(),
+                'status' => $status,
                 'code' => 0
-            ]);
+            ];
+
+            if ($status == 'COMPLETE') {
+                $payload['receipt'] = $order->receipt;
+            } else if ($status == 'ERROR') {
+                $payload['error_description'] = $order->error_description;
+            }
+
+            return response()->json($payload);
 
         } catch (\Exception $ex) {
 
-            Log::error($ex->getMessage());
+            Log::error($ex->getMessage() . "\n" . $ex->getTraceAsString());
             return response('', 500);
         }
     }

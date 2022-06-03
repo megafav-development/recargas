@@ -13,7 +13,6 @@ class Update extends Component
 
     public $user;
     public $name;
-    public $ip;
     public $email;
     public $is_active;
     public $updated_at;
@@ -43,9 +42,14 @@ class Update extends Component
         $this->name = $user->name;
         $this->email = $user->email;
         $this->is_active = $user->is_active;
-        $this->created_at = $user->created_at->format('d/m/Y H:i');
-        $this->updated_at = $user->updated_at->format('d/m/Y H:i');
+        if (!empty($user->created_at)) {
+            $this->created_at = $user->created_at->format('d/m/Y H:i');
+        }
+        if (!empty($user->updated_at)) {
+            $this->updated_at = $user->updated_at->format('d/m/Y H:i');
+        }
         $this->role = $user->role;
+        $this->logged_in = $user->logged_in;
     }
 
     public function updateUser() {

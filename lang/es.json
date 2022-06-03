@@ -121,5 +121,6 @@
     "Cant update user" : "No se puede editar este usuario",
     "Order already complete" : "El pedido ya esta completado",
     "Orders added" : "Pedidos agregados",
-    "Completed by" : "Completado por"
+    "Completed by" : "Completado por",
+    "Yes" : "Si"
 }

@@ -7,5 +7,6 @@ import toastr from 'toastr';
 window.Alpine = Alpine;
 window.toastr = toastr
 window.swal = Swal;
+window.$ = window.jQuery = require('jquery');
 
 Alpine.start();

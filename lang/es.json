@@ -122,5 +122,6 @@
     "Order already complete" : "El pedido ya esta completado",
     "Orders added" : "Pedidos agregados",
     "Completed by" : "Completado por",
-    "Yes" : "Si"
+    "Yes" : "Si",
+    "Select None" : "Seleccionar ninguno"
 }

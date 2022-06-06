@@ -37,14 +37,34 @@
         </x-slot>
 
         <x-slot name="footer">
-                <x-secondary-button wire:click="$toggle('showModal')" wire:loading.attr="disabled">
-                    {{ __('Cancel') }}
-                </x-secondary-button>
+            <x-secondary-button onclick="selectAllProducts()" >
+                {{ __('Select All') }}
+            </x-secondary-button>
+            <x-secondary-button onclick="selectNoneProducts()"  class="ml-3">
+                {{ __('Select None') }}
+            </x-secondary-button>
+            <x-secondary-button class="ml-3" wire:click="$toggle('showModal')" wire:loading.attr="disabled">
+                {{ __('Cancel') }}
+            </x-secondary-button>
 
-                <x-button class="ml-3" type="submit" wire:loading.attr="disabled">
-                    {{ __('Save') }}
-                </x-button>
+            <x-button class="ml-3" type="submit" wire:loading.attr="disabled">
+                {{ __('Save') }}
+            </x-button>
             </form>
         </x-slot>
     </x-dialog-modal>
+
+    <script>
+        function selectAllProducts() {
+            $('input[name^="product_"]').each(function() {
+                this.checked = true;
+            });
+        }
+        function selectNoneProducts() {
+            $('input[name^="product_"]').each(function() {
+                this.checked = false;
+            });
+        }
+    </script>
+
 </span>

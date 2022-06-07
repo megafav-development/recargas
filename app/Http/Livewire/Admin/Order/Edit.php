@@ -37,6 +37,7 @@ class Edit extends Component
         $this->order->status = Order::STATUS['ERROR'];
         $this->order->notify = true;
         $this->order->completed_by = Auth::user()->id;
+        $this->order->completed_at = Carbon::now();
         $this->order->save();
 
         $this->showingOrder = false;
@@ -65,6 +66,9 @@ class Edit extends Component
         try {
             DB::beginTransaction();
 
+            $merchant = $this->order->merchant;
+            $product = $this->order->product;
+
             DB::table('orders')
                 ->where('id', '=', $this->order->id)
                 ->update([
@@ -72,10 +76,11 @@ class Edit extends Component
                     'receipt' => $this->receipt,
                     'notify' => true,
                     'updated_at' => $now,
-                    'completed_by' => Auth::user()->id
+                    'completed_by' => Auth::user()->id,
+                    'completed_at' => $now,
+                    'price' => $product->price,
+                    'cost' => $product->cost
                 ]);
-            $merchant = $this->order->merchant;
-            $product = $this->order->product;
             DB::table('merchants')
                 ->where('id', '=', $this->order->merchant_id)
                 ->update([

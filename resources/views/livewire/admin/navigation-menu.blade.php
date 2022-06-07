@@ -94,9 +94,35 @@
     <!-- Responsive Navigation Menu -->
     <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
         <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link href="{{ route('admin.dashboard') }}" :active="request()->routeIs('dashboard')">
+
+            <x-responsive-nav-link href="{{ route('admin.dashboard') }}" :active="request()->routeIs('admin.dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
+
+            <x-responsive-nav-link href="{{ route('admin.merchants.index') }}" :active="request()->routeIs('admin.merchants.index')">
+                {{ __('Merchants') }}
+            </x-responsive-nav-link>
+
+            <x-responsive-nav-link href="{{ route('admin.users.index') }}" :active="request()->routeIs('admin.users.index')">
+                {{ __('Users') }}
+            </x-responsive-nav-link>
+
+            <x-responsive-nav-link href="{{ route('admin.product-groups.index') }}" :active="request()->routeIs('admin.product-groups.index')">
+                {{ __('Product Groups') }}
+            </x-responsive-nav-link>
+
+            <x-responsive-nav-link href="{{ route('admin.receipt-types.index') }}" :active="request()->routeIs('admin.receipt-types.index')">
+                {{ __('Receipt Types') }}
+            </x-responsive-nav-link>
+
+            <x-responsive-nav-link href="{{ route('admin.orders.index') }}" :active="request()->routeIs('admin.orders.index')">
+                {{ __('Orders') }}
+            </x-responsive-nav-link>
+
+            <x-responsive-nav-link href="{{ route('admin.settings.index') }}" :active="request()->routeIs('admin.settings.index')">
+                {{ __('Settings') }}
+            </x-responsive-nav-link>
+
         </div>
 
         <!-- Responsive Settings Options -->
@@ -110,7 +136,7 @@
 
             <div class="mt-3 space-y-1">
                 <!-- Account Management -->
-                <x-responsive-nav-link href="{{ route('profile.show') }}" :active="request()->routeIs('profile.show')">
+                <x-responsive-nav-link href="{{ route('admin.profile.show') }}" :active="request()->routeIs('admin.profile.show')">
                     {{ __('Profile') }}
                 </x-responsive-nav-link>
 

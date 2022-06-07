@@ -123,5 +123,10 @@
     "Orders added" : "Pedidos agregados",
     "Completed by" : "Completado por",
     "Yes" : "Si",
-    "Select None" : "Seleccionar ninguno"
+    "Select None" : "Seleccionar ninguno",
+    "Recharges performed" : "Recargas realizadas",
+    "From" : "Desde",
+    "To" : "Hasta",
+    "Submit" : "Enviar",
+    "Reports" : "Reportes"
 }

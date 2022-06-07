@@ -51,6 +51,10 @@ Route::prefix('panel')->middleware(['auth', 'role:employee'])->name('employee.')
     Route::get('orders', [OrderController::class, 'index'])->name('orders.index');
     Route::get('orders/{order}', [OrderController::class, 'show'])->name('orders.show');
 
+    Route::get('reports', function() {
+        return view('employee.reports');
+    })->name('reports');
+
 });
 
 

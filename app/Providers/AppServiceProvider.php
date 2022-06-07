@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Http;
+use ConsoleTVs\Charts\Registrar as Charts;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -25,7 +26,7 @@ class AppServiceProvider extends ServiceProvider
      *
      * @return void
      */
-    public function boot()
+    public function boot(Charts $charts)
     {
         Http::macro('notification', function ($merchant, $request) {
             $date = date('Y-m-d\TH:i:s\Z');
@@ -35,5 +36,9 @@ class AppServiceProvider extends ServiceProvider
                 'Content-Type' => 'application/json'
             ])->timeout(20);
         });
+
+        $charts->register([
+            \App\Charts\OrdersPerDayChart::class
+        ]);
     }
 }

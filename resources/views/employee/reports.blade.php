@@ -9,10 +9,6 @@
     <div>
         <div class="max-w-7xl mx-auto py-10 sm:px-6 lg:px-8">
 
-            @livewire('employee.orders-count')
-
-            <x-section-border></x-section-border>
-
             <div>
                 <div class="columns-2" >
                     <div class="w-full" >
@@ -31,7 +27,12 @@
                 </x-button>
 
                 <div id="chart1" class="mt-5" style="height: 500px;"></div>
+
             </div>
+
+            <x-section-border></x-section-border>
+
+            @livewire('employee.report.employee-product-orders')
 
         </div>
     </div>
@@ -53,7 +54,7 @@
 
         const chart1 = new Chartisan({
             el: '#chart1',
-            url: "@chart('orders_per_day_chart')",
+            url: "@chart('employee_orders_per_day_chart')",
             hooks: new ChartisanHooks()
                 .datasets([{type:'line', hidden:false}])
                 .colors(colors)
@@ -65,11 +66,13 @@
             let date1 = $('#fromDate').val();
             var date2= $('#toDate').val();
 
-            let url1 = "@chart('orders_per_day_chart')?from="+date1+'&to='+date2;
+            let url1 = "@chart('employee_orders_per_day_chart')?from="+date1+'&to='+date2;
 
             chart1.update({
                 url: url1
             });
+
+            Livewire.emit('getData', date1, date2);
         }
 
     </script>

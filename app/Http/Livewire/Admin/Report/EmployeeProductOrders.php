@@ -88,34 +88,29 @@ class EmployeeProductOrders extends Component
         }
         $this->users_totals = $users_totals;
 
-        $all_data = [];
-        foreach ($products as $product) {
-            $product_data = [];
-            $orders_query = Order::select('orders.completed_by as order_completed_by', DB::raw('count(orders.id) as count'))
-                ->whereDate('orders.completed_at', '>=', $from)
-                ->whereDate('orders.completed_at', '<=', $to)
-                ->where('orders.product_id', '=', $product->id)
-                ->groupBy('order_completed_by');
+        $orders_query = Order::select('orders.completed_by as order_completed_by', 'orders.product_id as order_product_id', DB::raw('count(*) as count'))
+            ->whereDate('orders.completed_at', '>=', $from)
+            ->whereDate('orders.completed_at', '<=', $to)
+            ->groupBy(['order_completed_by', 'order_product_id']);
 
-            if (!empty($merchant_id)) {
-                $orders_query->where('merchant_id', '=', $merchant_id);
-            }
-            if (!empty($user_id)) {
-                $orders_query->where('orders.completed_by', '=', $user_id);
-            }
-            $orders = $orders_query->get()
-                ->keyBy('order_completed_by');
-            foreach ($users as $user) {
-                if (isset($orders[$user->id])) {
-                    $product_data[$user->id] = $orders[$user->id]->count;
-                } else {
-                    $product_data[$user->id] = 0;
-                }
-            }
-
-            $all_data[$product->id] = $product_data;
+        if (!empty($merchant_id)) {
+            $orders_query->where('merchant_id', '=', $merchant_id);
         }
-        $this->data = $all_data;
+        if (!empty($user_id)) {
+            $orders_query->where('orders.completed_by', '=', $user_id);
+        }
+
+        $orders = $orders_query->get();
+
+        $orders_by_products = [];
+        foreach ($products as $product) {
+            $orders_by_products[$product->id] = [];
+        }
+        foreach ($orders as $order) {
+            $orders_by_products[$order->order_product_id][$order->order_completed_by] = $order->count;
+        }
+
+        $this->data = $orders_by_products;
     }
 
     public function render()

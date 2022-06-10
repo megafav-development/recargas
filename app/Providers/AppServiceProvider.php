@@ -38,7 +38,9 @@ class AppServiceProvider extends ServiceProvider
         });
 
         $charts->register([
-            \App\Charts\OrdersPerDayChart::class
+            \App\Charts\Employee\OrdersPerDayChart::class,
+            \App\Charts\Admin\OrdersPerDayChart::class,
+            \App\Charts\Admin\EmployeeOrdersCount::class,
         ]);
     }
 }

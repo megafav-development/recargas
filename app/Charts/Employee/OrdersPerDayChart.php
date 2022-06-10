@@ -2,7 +2,7 @@
 
 declare(strict_types = 1);
 
-namespace App\Charts;
+namespace App\Charts\Employee;
 
 use App\Models\Order;
 use Chartisan\PHP\Chartisan;
@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\Auth;
 class OrdersPerDayChart extends BaseChart
 {
 
+    public ?string $name = 'employee_orders_per_day_chart';
     public ?array $middlewares = ['auth', 'role:employee'];
 
     /**

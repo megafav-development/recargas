@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\Admin\EmployeeController;
 use App\Http\Controllers\Admin\MerchantController;
 use App\Http\Controllers\Admin\MerchantProductController;
 use App\Http\Controllers\Admin\ProductGroupController;
@@ -12,6 +11,8 @@ use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\SettingController;
+use App\Models\Merchant;
+use App\Models\User;
 
 /*
 |--------------------------------------------------------------------------
@@ -27,7 +28,11 @@ use App\Http\Controllers\Admin\SettingController;
 Route::prefix('admin')->middleware('auth', 'role:super_admin')->name('admin.')->group(function() {
 
     Route::get('/', function () {
-        return view('admin.dashboard');
+        return view('admin.dashboard',
+            [
+                'merchants' => Merchant::select(['id', 'name'])->get(),
+                'users' => User::select(['id', 'name'])->orderBy('name', 'asc')->get()
+            ]);
     })->name('dashboard');
 
     Route::get('/merchants', [MerchantController::class, 'index'])->name('merchants.index');

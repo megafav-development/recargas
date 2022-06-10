@@ -22,7 +22,7 @@
                             <input type="checkbox" name="employee_{{$employee['id']}}_is_active" id="employee_{{$employee['id']}}_is_active" @if (isset($allowed_employees[$employee['id']])) checked @endif />
                         </div>
                         <div>
-                            <input disabled type="checkbox" @if (isset($employee['is_active'])) checked @endif />
+                            <input disabled type="checkbox" @if ($employee['is_active']) checked @endif />
                         </div>
                     @endforeach
                 </div>

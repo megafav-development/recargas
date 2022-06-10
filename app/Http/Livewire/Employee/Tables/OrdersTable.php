@@ -40,6 +40,8 @@ class OrdersTable extends DataTableComponent
             Column::make(trans("Merchant"), "merchant.name")
                 ->sortable(),
             Column::make(trans("Employee"), "employee.name")
+                ->sortable(),
+            Column::make(trans("External Id"), "external_id")
                 ->searchable()
                 ->sortable(),
             Column::make(trans("Status"), "status")

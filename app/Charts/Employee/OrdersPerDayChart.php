@@ -35,22 +35,29 @@ class OrdersPerDayChart extends BaseChart
             $to = Carbon::now();
         }
 
-        $orders = Order::select(DB::raw('DATE(orders.completed_at) as date_completed_at'), DB::raw('count(orders.id) as count'))
+        $orders = Order::select(DB::raw('DATE(orders.completed_at) as date_completed_at'), DB::raw('count(orders.id) as count'), 'orders.status as order_status')
             ->whereDate('orders.completed_at', '>=', $from)
             ->whereDate('orders.completed_at', '<=', $to)
             ->where('completed_by', '=', Auth::user()->id)
-            ->groupBy('date_completed_at')
+            ->whereIn('orders.status', [Order::STATUS['COMPLETE'], Order::STATUS['ERROR']])
+            ->groupBy('date_completed_at', 'order_status')
             ->get();
 
         $days = CarbonPeriod::create($from, $to);
-        $data = [];
+        $data_complete1 = [];
+        $data_error1 = [];
 
         foreach($days as $day) {
-            $data[$day->toDateString()] = 0;
+            $data_complete1[$day->toDateString()] = 0;
+            $data_error1[$day->toDateString()] = 0;
         }
 
         foreach($orders as $order) {
-            $data[$order->date_completed_at] = $order->count;
+            if ($order->order_status == Order::STATUS['COMPLETE']) {
+                $data_complete1[$order->date_completed_at] = $order->count;
+            } else {
+                $data_error1[$order->date_completed_at] = $order->count;
+            }
         }
 
         $formattedDays = [];
@@ -58,13 +65,19 @@ class OrdersPerDayChart extends BaseChart
             $formattedDays[] = $day->toDateString();
         }
 
-        $data1 = [];
-        foreach($data as $key => $d) {
-            $data1[] = $d;
+        $data_complete2 = [];
+        foreach($data_complete1 as $key => $d) {
+            $data_complete2[] = $d;
+        }
+
+        $data_error2 = [];
+        foreach($data_error1 as $key => $d) {
+            $data_error2[] = $d;
         }
 
         return Chartisan::build()
             ->labels($formattedDays)
-            ->dataset('Total', $data1);
+            ->dataset(trans('Complete'), $data_complete2)
+            ->dataset(trans('Error'), $data_error2);
     }
 }

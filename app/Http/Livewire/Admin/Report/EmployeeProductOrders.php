@@ -15,10 +15,12 @@ class EmployeeProductOrders extends Component
 
     use AuthorizesRequests;
 
-    public $data;
+    public $completed_data;
+    public $error_data;
     public $products = [];
     public $users = [];
-    public $product_totals = [];
+    public $product_totals_completed = [];
+    public $product_totals_error = [];
     public $users_totals = [];
 
     protected $listeners = ['getData'];
@@ -44,7 +46,6 @@ class EmployeeProductOrders extends Component
         $this->products = $products;
         $this->users = $users;
 
-        $product_totals = [];
         $orders_query = Order::select('orders.product_id as product_id', DB::raw('count(orders.id) as count'))
             ->whereDate('orders.completed_at', '>=', $from)
             ->whereDate('orders.completed_at', '<=', $to)
@@ -55,7 +56,12 @@ class EmployeeProductOrders extends Component
         if (!empty($user_id)) {
             $orders_query->where('orders.completed_by', '=', $user_id);
         }
-        $orders = $orders_query->get()
+        $orders_query_clone = clone $orders_query;
+        $orders_completed = $orders_query->where('status', '=', Order::STATUS['COMPLETE']);
+        $orders_error = $orders_query_clone->where('status', '=', Order::STATUS['ERROR']);
+
+        $product_totals = [];
+        $orders = $orders_completed->get()
             ->keyBy('product_id');
         foreach ($products as $product) {
             if (isset($orders[$product->id])) {
@@ -64,7 +70,20 @@ class EmployeeProductOrders extends Component
                 $product_totals[] = 0;
             }
         }
-        $this->product_totals = $product_totals;
+        $this->product_totals_completed = $product_totals;
+
+        $product_totals = [];
+        $orders = $orders_error->get()
+            ->keyBy('product_id');
+        foreach ($products as $product) {
+            if (isset($orders[$product->id])) {
+                $product_totals[] = $orders[$product->id]->count;
+            } else {
+                $product_totals[] = 0;
+            }
+        }
+        $this->product_totals_error = $product_totals;
+
 
         $users_totals = [];
         $orders_query = Order::select('orders.completed_by as order_completed_by', DB::raw('count(orders.id) as count'))
@@ -100,17 +119,27 @@ class EmployeeProductOrders extends Component
             $orders_query->where('orders.completed_by', '=', $user_id);
         }
 
-        $orders = $orders_query->get();
+        $orders_query_clone = clone $orders_query;
+        $completed_orders = $orders_query->where('orders.status', '=', Order::STATUS['COMPLETE'])->get();
+        $error_orders = $orders_query_clone->where('orders.status', '=', Order::STATUS['ERROR'])->get();
 
         $orders_by_products = [];
         foreach ($products as $product) {
             $orders_by_products[$product->id] = [];
         }
-        foreach ($orders as $order) {
+        foreach ($completed_orders as $order) {
             $orders_by_products[$order->order_product_id][$order->order_completed_by] = $order->count;
         }
+        $this->completed_data = $orders_by_products;
 
-        $this->data = $orders_by_products;
+        $orders_by_products = [];
+        foreach ($products as $product) {
+            $orders_by_products[$product->id] = [];
+        }
+        foreach ($error_orders as $order) {
+            $orders_by_products[$order->order_product_id][$order->order_completed_by] = $order->count;
+        }
+        $this->error_data = $orders_by_products;
     }
 
     public function render()

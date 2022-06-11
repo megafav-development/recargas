@@ -8,7 +8,10 @@
                         <th class="border border-black" ></th>
 
                         <th scope="col" class="text-sm px-6 py-4 text-left border border-black">
-                            {{ __('Orders') }}
+                            {{ __('Complete') }}
+                        </th>
+                        <th scope="col" class="text-sm px-6 py-4 text-left border border-black">
+                            {{ __('Error') }}
                         </th>
                     </tr>
                 </thead>
@@ -19,7 +22,10 @@
                                 {{$product->name}}
                             </td>
                             <td class="text-sm text-gray-900 font-light px-6 py-4 whitespace-nowrap border border-black">
-                                {{$data[$loop->index]}}
+                                {{$data_complete[$loop->index]}}
+                            </td>
+                            <td class="text-sm text-gray-900 font-light px-6 py-4 whitespace-nowrap border border-black">
+                                {{$data_error[$loop->index]}}
                             </td>
                         </tr>
                     @endforeach
@@ -28,7 +34,10 @@
                             {{__('Total')}}
                         </td>
                         <td class="text-sm text-gray-900 font-light px-6 py-4 whitespace-nowrap border border-black">
-                            {{array_sum($data)}}
+                            {{array_sum($data_complete)}}
+                        </td>
+                        <td class="text-sm text-gray-900 font-light px-6 py-4 whitespace-nowrap border border-black">
+                            {{array_sum($data_error)}}
                         </td>
                     </tr>
                 </tbody>

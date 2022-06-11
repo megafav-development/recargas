@@ -15,7 +15,8 @@ class EmployeeProductOrders extends Component
 
     use AuthorizesRequests;
 
-    public $data;
+    public $data_complete;
+    public $data_error;
     public $products = [];
     public $product_totals = [];
 
@@ -41,20 +42,36 @@ class EmployeeProductOrders extends Component
             ->whereDate('orders.completed_at', '>=', $from)
             ->whereDate('orders.completed_at', '<=', $to)
             ->where('orders.completed_by', '=', $user_id)
-            ->groupBy('order_product_id')
+            ->groupBy('order_product_id');
+
+        $orders_completed = clone $orders;
+        $orders_completed = $orders_completed->where('status', '=', Order::STATUS['COMPLETE'])
+            ->get()
+            ->keyBy('order_product_id');
+
+        $orders_error = $orders->where('status', '=', Order::STATUS['ERROR'])
             ->get()
             ->keyBy('order_product_id');
 
         $data = [];
         foreach ($products as $product) {
-            if ($orders->has($product->id)) {
-                $data[] = $orders->get($product->id)->count;
+            if ($orders_completed->has($product->id)) {
+                $data[] = $orders_completed->get($product->id)->count;
             } else {
                 $data[] = 0;
             }
         }
+        $this->data_complete = $data;
 
-        $this->data = $data;
+        $data = [];
+        foreach ($products as $product) {
+            if ($orders_error->has($product->id)) {
+                $data[] = $orders_error->get($product->id)->count;
+            } else {
+                $data[] = 0;
+            }
+        }
+        $this->data_error = $data;
     }
 
     public function render()

@@ -46,28 +46,14 @@ class ProductCosts extends Component
     }
 
     public function makeDefault($currency_code) {
-        $cost = $this->product->costs()
-            ->where('currency_code', '=', $currency_code)
-            ->first();
+        $ret = $this->product->makeDefaultCost($currency_code);
 
-        if (empty($cost)) {
+        if (!$ret) {
             $this->dispatchBrowserEvent('toastr:error', [
                 'message' => trans('Error making default cost')
             ]);
+            return;
         }
-
-        $default_costs = $this->product->costs()
-            ->where('is_default', '=', true)
-            ->get();
-
-        foreach ($default_costs as $default_cost) {
-            $default_cost->is_default = false;
-            $default_cost->save();
-        }
-
-        $cost->is_default = true;
-        $cost->is_active = true;
-        $cost->save();
 
         return redirect()->route('admin.products.show', $this->product->id);
 

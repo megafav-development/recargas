@@ -31,4 +31,27 @@ class Product extends Model
         return $this->hasMany(ProductCost::class, 'product_id');
     }
 
+    public function makeDefaultCost($currency_code) {
+        $cost = $this->costs()
+            ->where('currency_code', '=', $currency_code)
+            ->first();
+
+        if (empty($cost)) {
+            return false;
+        }
+
+        $default_costs = $this->costs()
+            ->where('is_default', '=', true)
+            ->get();
+
+        foreach ($default_costs as $default_cost) {
+            $default_cost->is_default = false;
+            $default_cost->save();
+        }
+
+        $cost->is_default = true;
+        $cost->is_active = true;
+        return $cost->save();
+    }
+
 }

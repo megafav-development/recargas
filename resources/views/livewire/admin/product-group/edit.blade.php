@@ -21,6 +21,16 @@
                 <x-input-error for="name" class="mt-2" />
             </div>
 
+            <div class="mt-4">
+                <x-select  wire:model.defer="currency_code" id="currency_code" name="currency_code" class="mt-1 block w-3/4" >
+                    <option></option>
+                    @foreach ($currencies as $currency)
+                        <option value="{{$currency->code}}">{{$currency->name}}</option>
+                    @endforeach
+                </x-select>
+                <x-input-error for="currency_code" class="mt-2" />
+            </div>
+
         </x-slot>
 
         <x-slot name="footer">

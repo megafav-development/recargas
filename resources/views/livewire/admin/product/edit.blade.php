@@ -16,20 +16,13 @@
             </div>
 
             <div class="col-span-6 sm:col-span-4">
-                <x-label for="cost" value="{{ __('Cost') }}" />
-                <x-input wire:model.defer="cost" id="cost" type="text" class="mt-1 block w-full" />
-                <x-input-error for="cost" class="mt-2" />
-            </div>
-
-            <div class="col-span-6 sm:col-span-4">
-                <x-label for="price" value="{{ __('Price') }}" />
-                <x-input wire:model.defer="price" id="price" type="text" class="mt-1 block w-full" />
-                <x-input-error for="price" class="mt-2" />
-            </div>
-
-            <div class="col-span-6 sm:col-span-4">
                 <x-label for="is_active" value="{{ __('Active') }}" />
                 <x-checkbox wire:model.defer="is_active" name="is_active" id="is_active" />
+            </div>
+
+            <div class="col-span-6 sm:col-span-4">
+                <x-label for="default_cost" value="{{ __('Default cost') }}" />
+                <x-input readonly wire:model.defer="default_cost" id="default_cost" type="text" class="mt-1 block w-full bg-gray-300"/>
             </div>
 
         </x-slot>

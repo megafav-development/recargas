@@ -66,6 +66,21 @@
 
                         <x-input-error for="receipt" class="mt-2" />
 
+                        <x-select wire:model.defer="product_cost" id="product_cost" name="product_cost" class="mt-1 block w-3/4" >
+                            @if (!$default_currency)
+                                <option></option>
+                            @endif
+                            @foreach ($product_costs as $product_cost)
+                                <option value="{{$product_cost->currency_code}}">
+                                    {{$product_cost->currency->name}}
+                                    ({{number_format($product_cost->amount, 2)}}
+                                    {{$product_cost->currency->code}}/{{$product_cost->currency->symbol}})
+                                    {{$product_cost->is_default ? ' - ' . trans('Default') : ''}}
+                                </option>
+                            @endforeach
+                        </x-select>
+                        <x-input-error for="product_cost" class="mt-2" />
+
                         <x-button class="mt-2 bg-green-500 hover:bg-green-400" wire:click="completeOrder" wire:loading.attr="disabled">
                             {{ __('Send receipt') }}
                         </x-button>
@@ -95,13 +110,23 @@
         </x-slot>
     </x-dialog-modal>
 
+
+    <script>
+
+        const interval = setInterval(function() {
+            console.log('10 seconds');
+            Livewire.emit('refreshLiveOrders')
+        }, 10000);
+
+        // function chooseCost() {
+        //     var x = document.getElementById("product_cost");
+        //     if (x.disabled == true) {
+        //         x.disabled = false;
+        //     } else {
+        //         x.disabled = true;
+        //     }
+        // }
+
+    </script>
+
 </div>
-
-<script>
-
-    const interval = setInterval(function() {
-        console.log('10 seconds');
-        Livewire.emit('refreshLiveOrders')
-    }, 10000);
-
-</script>

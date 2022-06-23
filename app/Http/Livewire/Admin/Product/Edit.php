@@ -6,6 +6,7 @@ use App\Models\Product;
 use Livewire\Component;
 use App\Rules\UppercaseAndNumbers;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use App\Models\ProductCost;
 
 class Edit extends Component
 {
@@ -14,18 +15,15 @@ class Edit extends Component
 
     public $product;
     public $name;
-    public $cost;
-    public $price;
     public $is_active;
     public $code;
+    public $default_cost;
 
 
     protected function rules() {
         return  [
             'name' => 'required|string|max:255',
             'code' => ['required', 'string', 'max:10', new UppercaseAndNumbers],
-            'cost' => 'required|numeric',
-            'price' => 'required|numeric'
         ];
     }
 
@@ -34,10 +32,15 @@ class Edit extends Component
         $this->product = $product;
 
         $this->name = $this->product->name;
-        $this->cost = $this->product->cost;
-        $this->price = $this->product->price;
         $this->is_active = $this->product->is_active;
         $this->code = $this->product->code;
+        $default_cost = ProductCost::where('product_id', '=', $product->id)
+        ->where('is_default', '=', true)
+
+        ->first();
+        if (isset($default_cost)) {
+            $this->default_cost = $default_cost->amount . ' ' . $default_cost->currency->code . ' (' . $default_cost->currency->name . ')';
+        }
     }
 
     public function updateProduct() {
@@ -55,8 +58,6 @@ class Edit extends Component
         }
 
         $this->product->name = $this->name;
-        $this->product->cost = $this->cost;
-        $this->product->price = $this->price;
         $this->product->is_active = $this->is_active;
         $this->product->code = $this->code;
 

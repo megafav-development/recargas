@@ -20,6 +20,11 @@
         <x-input value="{{__(\App\Models\Order::STATUS_LABELS[$order->status])}}" id="status" type="text" class="bg-slate-200 mt-1 block w-full" />
     </div>
 
+    <div class="mt-2 col-span-6 sm:col-span-4">
+        <x-label for="product" value="{{ __('Product') }}" />
+        <x-input value="{{$order->product->name}}" id="product" type="text" class="bg-slate-200 mt-1 block w-full" />
+    </div>
+
     @if (isset($order->employee))
         <div class="mt-2 col-span-6 sm:col-span-4">
             <x-label for="employee" value="{{ __('Assigned employee') }}" />
@@ -33,12 +38,25 @@
     @endif
 
     <x-section-border />
-        @if ($order->isFinished())
+    @if ($order->isFinished())
         <div class="mt-2 col-span-6 sm:col-span-4">
             <x-label for="receipt" value="{{ __('Receipt') }}" />
             <x-input readonly type="text" class="bg-slate-200 mt-1 block w-full"
                         id="receipt" name="receipt"
                         value="{{$order->receipt}}" />
+        </div>
+
+        <div class="mt-2 col-span-6 sm:col-span-4">
+            <x-label for="cost" value="{{ __('Cost') }}" />
+            @if ($order->currency)
+                <x-input readonly type="text" class="bg-slate-200 mt-1 block w-full"
+                        id="cost" name="cost"
+                        value="{{number_format($order->cost, 2)}} {{$order->currency->code}} ({{$order->currency->name}})" />
+            @else
+                <x-input readonly type="text" class="bg-slate-200 mt-1 block w-full"
+                    id="cost" name="cost"
+                    value="" />
+            @endif
         </div>
 
         <div class="mt-2 col-span-6 sm:col-span-4">
@@ -58,16 +76,40 @@
             <x-input type="text" class="mt-1 block w-full"
                         id="receipt" name="receipt"
                         wire:model.defer="receipt" />
-            <x-button class="mt-2 bg-green-500 hover:bg-green-400" wire:click="setOrderReceipt" wire:loading.attr="disabled">
-                {{ __('Send receipt') }}
-            </x-button>
+            <x-input-error for="receipt" class="mt-2" />
         </div>
+
+        <div class="mt-2 col-span-6 sm:col-span-4">
+            <x-label for="cost" value="{{ __('Cost') }}" />
+            <x-select wire:model="product_cost" id="product_cost" name="product_cost" class="mt-1 block w-full" >
+                @if (!$default_currency)
+                    <option></option>
+                @endif
+                @foreach ($product_costs as $product_cost)
+                    <option value="{{$product_cost->currency_code}}">
+                        {{$product_cost->currency->name}}
+                        ({{number_format($product_cost->amount, 2)}}
+                        {{$product_cost->currency->code}}/{{$product_cost->currency->symbol}})
+                        {{$product_cost->is_default ? ' - ' . trans('Default') : ''}}
+                    </option>
+                @endforeach
+            </x-select>
+            <x-input-error for="product_cost" class="mt-2" />
+        </div>
+
+        <x-button class="mt-2 bg-green-500 hover:bg-green-400" wire:click="setOrderReceipt" wire:loading.attr="disabled">
+            {{ __('Send receipt') }}
+        </x-button>
+
+        <x-section-border />
 
         <div class="mt-2 col-span-6 sm:col-span-4">
             <x-label for="error_description" value="{{ __('Error description') }}" />
             <x-input type="text" class="mt-1 block w-full"
                         id="error_description" name="error_description"
                         wire:model.defer="error_description" />
+            <x-input-error for="error_description" class="mt-2" />
+
             <x-button class="mt-2 bg-rose-600 hover:bg-rose-500" wire:click="setOrderError" wire:loading.attr="disabled">
                 {{ __('Send error') }}
             </x-button>

@@ -27,4 +27,8 @@ class Product extends Model
         return $this->belongsTo(ProductGroup::class, 'product_groups');
     }
 
+    public function costs() {
+        return $this->hasMany(ProductCost::class, 'product_id');
+    }
+
 }

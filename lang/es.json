@@ -129,5 +129,19 @@
     "To" : "Hasta",
     "Submit" : "Enviar",
     "Reports" : "Reportes",
-    "User" : "Usuario"
+    "User" : "Usuario",
+    "Edit prices" : "Editar precios",
+    "Currency" : "Moneda",
+    "Default" : "Por defecto",
+    "Delete" : "Eliminar",
+    "Actions" : "Acciones",
+    "Default cost" : "Costo por defecto",
+    "Make default" : "Hacer por defecto",
+    "Make non default" : "Hacer no por defecto",
+    "Cost for selected currency exists" : "Ya existe un costo con la moneda seleccionada",
+    "Create Cost" : "Crear Costo",
+    "Product cost created" : "Costo de producto creado",
+    "Costs per Currency" : "Costos por moneda",
+    "Is active" : "Activo",
+    "Edit product cost" : "Editar costo de producto"
 }

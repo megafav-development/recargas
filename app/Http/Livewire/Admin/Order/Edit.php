@@ -19,10 +19,25 @@ class Edit extends Component
     public $order;
     public $receipt;
     public $error_description;
+    public $product_costs;
+    public $default_currency;
+    public $product_cost;
 
     public function mount($order)
     {
         $this->order = $order;
+
+        $this->product_costs = $order->product->costs()
+            ->with('currency')
+            ->where('is_active', '=', true)
+            ->orderBy('is_default', 'desc')
+            ->get();
+
+        $this->default_currency = $order->product->costs()
+            ->with('currency')
+            ->where('is_active', '=', true)
+            ->where('is_default', '=', true)
+            ->first();
     }
 
     public function setOrderError() {
@@ -54,8 +69,28 @@ class Edit extends Component
             'receipt' => 'required|string'
         ]);
 
-        $now = Carbon::now();
+        $product = $this->order->product;
 
+        if (!empty($this->product_cost)) {
+            $cost = $product->costs()
+                ->where('currency_code', '=', $this->product_cost)
+                ->where('is_active', '=', true)
+                ->first();
+        } else {
+            $cost = $product->costs()
+                ->where('is_active', '=', true)
+                ->where('is_default', '=', true)
+                ->first();
+        }
+
+        if (empty($cost)) {
+            $this->dispatchBrowserEvent('toastr:error', [
+                'message' => trans('Cost not found and or default cost not set')
+            ]);
+            return;
+        }
+
+        $now = Carbon::now();
 
         if ($this->order->status == Order::STATUS['COMPLETE']) {
             $this->dispatchBrowserEvent('toastr:error', [
@@ -67,7 +102,6 @@ class Edit extends Component
             DB::beginTransaction();
 
             $merchant = $this->order->merchant;
-            $product = $this->order->product;
 
             DB::table('orders')
                 ->where('id', '=', $this->order->id)
@@ -79,7 +113,8 @@ class Edit extends Component
                     'completed_by' => Auth::user()->id,
                     'completed_at' => $now,
                     'price' => $product->price,
-                    'cost' => $product->cost
+                    'cost' => $cost->amount,
+                    'currency_code' => $cost->currency_code
                 ]);
             DB::table('merchants')
                 ->where('id', '=', $this->order->merchant_id)
@@ -88,13 +123,17 @@ class Edit extends Component
                 ]);
 
             DB::commit();
+
+            OrderNotification::dispatch($this->order)->onQueue('default');
+            return redirect()->route('admin.orders.show', $this->order->id);
+
         } catch (\Exception $ex) {
             Log::error($ex->getMessage() . "\n" . $ex->getTraceAsString());
             DB::rollBack();
+            $this->dispatchBrowserEvent('toastr:error', [
+                'message' => trans('Error completing order')
+            ]);
         }
-
-        OrderNotification::dispatch($this->order)->onQueue('default');
-        return redirect()->route('admin.orders.show', $this->order->id);
 
     }
 

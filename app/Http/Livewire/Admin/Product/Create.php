@@ -16,15 +16,11 @@ class Create extends Component
     public $creatingProduct = false;
     public $name = '';
     public $code = '';
-    public $cost = '';
-    public $price = '';
 
     protected function rules() {
         return  [
             'name' => 'required|string|max:255',
-            'code' => ['required', 'string', 'max:10', 'unique:products,code' , new UppercaseAndNumbers],
-            'cost' => 'required|numeric',
-            'price' => 'required|numeric'
+            'code' => ['required', 'string', 'max:10', 'unique:products,code' , new UppercaseAndNumbers]
         ];
     }
 
@@ -33,8 +29,6 @@ class Create extends Component
         $this->resetErrorBag();
         $this->name = '';
         $this->code = '';
-        $this->price = '';
-        $this->cost = '';
 
         $this->creatingProduct = true;
     }
@@ -49,8 +43,6 @@ class Create extends Component
         $product = new Product([
             'name' => $this->name,
             'code' => $this->code,
-            'price' => $this->price,
-            'cost' => $this->cost,
             'product_group_id' => $this->product_group_id,
         ]);
 

@@ -33,26 +33,6 @@
                 <x-input-error for="code" class="mt-2" />
             </div>
 
-            <div class="mt-4" x-data="{}">
-                <x-input type="text" class="mt-1 block w-3/4"
-                            placeholder="{{ __('Price') }}"
-                            x-ref="price"
-                            wire:model.defer="price"
-                            wire:keydown.enter="createProduct" />
-
-                <x-input-error for="price" class="mt-2" />
-            </div>
-
-            <div class="mt-4" x-data="{}">
-                <x-input type="text" class="mt-1 block w-3/4"
-                            placeholder="{{ __('Cost') }}"
-                            x-ref="cost"
-                            wire:model.defer="cost"
-                            wire:keydown.enter="createProduct" />
-
-                <x-input-error for="cost" class="mt-2" />
-            </div>
-
         </x-slot>
 
         <x-slot name="footer">

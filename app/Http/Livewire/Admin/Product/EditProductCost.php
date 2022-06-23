@@ -15,7 +15,7 @@ class EditProductCost extends Component
     public $cost;
 
     protected $rules = [
-        'amount' => 'required|numeric'
+        'amount' => 'required|numeric|min:0'
     ];
 
     public function mount($cost) {

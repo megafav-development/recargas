@@ -19,7 +19,7 @@ class CreateProductCost extends Component
     public $currencies;
 
     protected $rules = [
-        'amount' => 'required|numeric',
+        'amount' => 'required|numeric|min:0',
         'currency_code' => 'required|exists:currencies,code'
     ];
 

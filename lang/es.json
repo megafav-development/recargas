@@ -143,5 +143,6 @@
     "Product cost created" : "Costo de producto creado",
     "Costs per Currency" : "Costos por moneda",
     "Is active" : "Activo",
-    "Edit product cost" : "Editar costo de producto"
+    "Edit product cost" : "Editar costo de producto",
+    "Is free" : "Es gratis"
 }

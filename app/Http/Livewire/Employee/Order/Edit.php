@@ -121,11 +121,13 @@ class Edit extends Component
                     'currency_code' => $cost->currency_code
                 ]);
 
-            DB::table('merchants')
-                ->where('id', '=', $this->order->merchant_id)
-                ->update([
-                    'credit' => $merchant->credit - $product->price
-                ]);
+            if (!$merchant->is_free) {
+                DB::table('merchants')
+                    ->where('id', '=', $this->order->merchant_id)
+                    ->update([
+                        'credit' => $merchant->credit - $product->price
+                    ]);
+            }
 
             DB::commit();
 

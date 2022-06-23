@@ -18,6 +18,7 @@ class Update extends Component
     public $api_key;
     public $api_secret;
     public $is_active;
+    public $is_free;
 
     protected $rules = [
         'name' => 'required|string|max:255',
@@ -41,6 +42,7 @@ class Update extends Component
         $this->api_key = $merchant->api_key;
         $this->api_secret = $merchant->api_secret;
         $this->is_active = $merchant->is_active;
+        $this->is_free = $merchant->is_free;
     }
 
     public function updateMerchant() {
@@ -53,6 +55,7 @@ class Update extends Component
         $this->merchant->ip = $this->ip;
         $this->merchant->email = $this->email;
         $this->merchant->is_active = $this->is_active;
+        $this->merchant->is_free = $this->is_free;
         $this->merchant->save();
 
         $this->dispatchBrowserEvent('toastr:success', [

@@ -33,6 +33,11 @@
             </div>
 
             <div class="col-span-6 sm:col-span-4">
+                <x-label for="is_free" value="{{ __('Is free') }}" />
+                <x-checkbox wire:model.defer="is_free" name="is_free" id="is_free" />
+            </div>
+
+            <div class="col-span-6 sm:col-span-4">
                 <x-label for="api_key" value="{{ __('Api Key') }}" />
                 <x-input wire:model.defer="api_key" readonly id="api_key" type="text" class="mt-1 block w-full bg-slate-200" />
                 <x-input-error for="api_key" class="mt-2" />

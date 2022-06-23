@@ -59,8 +59,10 @@ class NewOrderController extends Controller {
                 return ApiErrorResponse::getResponse(4);
             }
 
-            if ($product->price > $merchant->credit) {
-                return ApiErrorResponse::getResponse(5);
+            if (!$merchant->is_free) {
+                if ($product->price > $merchant->credit) {
+                    return ApiErrorResponse::getResponse(5);
+                }
             }
 
             $repeated_order_id = Order::where('merchant_id', '=', $merchant->id)

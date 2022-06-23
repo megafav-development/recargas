@@ -31,7 +31,7 @@
                                     {{$cost->currency->name}}
                                 </td>
                                 <td class="text-sm text-gray-900 font-light px-6 py-4 whitespace-nowrap">
-                                    {{$cost->amount}}
+                                    {{number_format($cost->amount, 2)}}
                                 </td>
                                 <td class="text-sm text-gray-900 font-light px-6 py-4 whitespace-nowrap">
                                     {{ ($cost->is_active ? __('Yes') : __('No') )}}

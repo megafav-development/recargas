@@ -35,6 +35,15 @@ Route::prefix('admin')->middleware('auth', 'role:super_admin')->name('admin.')->
             ]);
     })->name('dashboard');
 
+    Route::get('reports/costs', function() {
+        return view('admin.reports.costs',
+            [
+                'merchants' => Merchant::select(['id', 'name'])->get(),
+                'users' => User::select(['id', 'name'])->orderBy('name', 'asc')->get()
+            ]
+        );
+    })->name('reports.costs');
+
     Route::get('/merchants', [MerchantController::class, 'index'])->name('merchants.index');
     Route::get('/merchants/{merchant}', [MerchantController::class, 'show'])->name('merchants.show');
 

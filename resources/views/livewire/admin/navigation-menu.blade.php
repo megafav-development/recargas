@@ -30,6 +30,9 @@
                     <x-nav-link href="{{ route('admin.orders.index') }}" :active="request()->routeIs('admin.orders.index')">
                         {{ __('Orders') }}
                     </x-nav-link>
+                    <x-nav-link href="{{ route('admin.reports.costs') }}" :active="request()->routeIs('admin.reports.costs')">
+                        {{ __('Cost report') }}
+                    </x-nav-link>
                     <x-nav-link href="{{ route('admin.settings.index') }}" :active="request()->routeIs('admin.settings.index')">
                         {{ __('Settings') }}
                     </x-nav-link>
@@ -117,6 +120,10 @@
 
             <x-responsive-nav-link href="{{ route('admin.orders.index') }}" :active="request()->routeIs('admin.orders.index')">
                 {{ __('Orders') }}
+            </x-responsive-nav-link>
+
+            <x-responsive-nav-link href="{{ route('admin.reports.costs') }}" :active="request()->routeIs('admin.reports.costs')">
+                {{ __('Cost report') }}
             </x-responsive-nav-link>
 
             <x-responsive-nav-link href="{{ route('admin.settings.index') }}" :active="request()->routeIs('admin.settings.index')">

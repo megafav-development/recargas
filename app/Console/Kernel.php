@@ -21,6 +21,7 @@ class Kernel extends ConsoleKernel
         $schedule->command('backup:clean')->daily()->at('01:00');
         $schedule->command('backup:run')->daily()->at('01:30');
         $schedule->command('queue:prune-failed --hours=72')->daily();
+        $schedule->command('users:verify-logged-in')->everyTenMinutes();
     }
 
     /**

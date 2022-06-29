@@ -54,8 +54,7 @@ class Order extends Model
     }
 
     public function isFinished() {
-        return $this->status == self::STATUS['COMPLETE'] ||
-            $this->status == self::STATUS['ERROR'];
+        return $this->status == self::STATUS['COMPLETE'];
     }
 
     public function merchant()

@@ -107,7 +107,7 @@
             <x-label for="error_description" value="{{ __('Error description') }}" />
             <x-input type="text" class="mt-1 block w-full"
                         id="error_description" name="error_description"
-                        wire:model.defer="error_description" />
+                        wire:model.defer="error_description" placeholder="({{ $order->error_description }})" />
             <x-input-error for="error_description" class="mt-2" />
 
             <x-button class="mt-2 bg-rose-600 hover:bg-rose-500" wire:click="setOrderError" wire:loading.attr="disabled">

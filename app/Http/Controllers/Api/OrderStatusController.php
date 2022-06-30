@@ -28,20 +28,7 @@ class OrderStatusController extends Controller {
                 return ApiErrorResponse::getResponse(3);
             }
 
-            $status = $order->responseStatus();
-
-            $payload  = [
-                'id' => $order->id,
-                'order_id' => $order->external_id,
-                'status' => $status,
-                'code' => 0
-            ];
-
-            if ($status == 'COMPLETE') {
-                $payload['receipt'] = $order->receipt;
-            } else if ($status == 'ERROR') {
-                $payload['error_description'] = $order->error_description;
-            }
+            $payload = $order->getApiData();
 
             return response()->json($payload);
 

@@ -54,8 +54,7 @@ class Order extends Model
     }
 
     public function isFinished() {
-        return $this->status == self::STATUS['COMPLETE'] ||
-            $this->status == self::STATUS['ERROR'];
+        return $this->status == self::STATUS['COMPLETE'];
     }
 
     public function merchant()
@@ -80,6 +79,28 @@ class Order extends Model
 
     public function currency() {
         return $this->belongsTo(Currency::class, 'currency_code');
+    }
+
+    public function getApiData() {
+
+        $status = $this->responseStatus();
+
+        $payload = [
+            'id' => $this->id,
+            'order_id' => $this->external_id,
+            'status' => $status,
+            'code' => 0
+        ];
+
+        if ($status == 'COMPLETE') {
+            $payload['receipt'] = $this->receipt;
+        } else if ($status == 'ERROR') {
+            $payload['error_description'] = $this->error_description;
+            $payload['error_to_client'] = $this->error_to_client;
+        }
+
+        return $payload;
+
     }
 
 }

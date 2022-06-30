@@ -38,18 +38,8 @@ class NotifyOrder extends Command
         }
 
         try {
-            $status = $order->responseStatus();
-            $payload = [
-                'id' => $order->id,
-                'order_id' => $order->external_id,
-                'status' => $status
-            ];
 
-            if ($status == 'COMPLETE') {
-                $payload['receipt'] = $order->receipt;
-            } else if ($status == 'ERROR') {
-                $payload['error_description'] = $order->error_description;
-            }
+            $payload = $order->getApiData();
 
             $response = Http::notification($order->merchant, $payload)
                 ->post($order->notification_url, $payload);

@@ -18,9 +18,10 @@ class Kernel extends ConsoleKernel
     {
         $schedule->command(AssignOrders::class)->everyMinute();
         $schedule->command('telescope:prune --hours=48')->daily();
-        $schedule->command('backup:clean')->daily()->at('01:00');
-        $schedule->command('backup:run')->daily()->at('01:30');
+        $schedule->command('backup:clean')->weekly();
+        $schedule->command('backup:run')->weekly();
         $schedule->command('queue:prune-failed --hours=72')->daily();
+        $schedule->command('users:verify-logged-in')->everyTenMinutes();
     }
 
     /**

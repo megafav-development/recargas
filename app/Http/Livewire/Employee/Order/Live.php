@@ -31,6 +31,7 @@ class Live extends Component
     public $service_user_id;
     public $status;
     public $order_id;
+    public $error_to_client;
 
     protected $listeners = ['refreshLiveOrders' => 'getNewOrders'];
 
@@ -83,7 +84,7 @@ class Live extends Component
             'error_description' => 'required|string'
         ]);
 
-        if (OrdersManager::setOrderError($this->order, $this->error_description) !=
+        if (OrdersManager::setOrderError($this->order, $this->error_description, $this->error_to_client) !=
             OrdersManager::RETURN_CODES['SUCCESS']) {
 
             $this->dispatchBrowserEvent('toastr:error', [
@@ -152,6 +153,7 @@ class Live extends Component
         $this->showingOrder = true;
         $this->receipt = "";
         $this->error_description = "";
+        $this->error_to_client = true;
 
         $this->merchant_name = $order->merchant->name;
         $this->product_name = $order->product->name;

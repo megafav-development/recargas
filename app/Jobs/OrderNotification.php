@@ -41,18 +41,7 @@ class OrderNotification implements ShouldQueue
 
         if ($this->order->notify == true) {
 
-            $status = $this->order->responseStatus();
-            $payload = [
-                'id' => $this->order->id,
-                'order_id' => $this->order->external_id,
-                'status' => $status
-            ];
-
-            if ($status == 'COMPLETE') {
-                $payload['receipt'] = $this->order->receipt;
-            } else if ($status == 'ERROR') {
-                $payload['error_description'] = $this->order->error_description;
-            }
+            $payload = $this->order->getApiData();
 
             $response = Http::notification($this->order->merchant, $payload)
                 ->post($this->order->notification_url, $payload);

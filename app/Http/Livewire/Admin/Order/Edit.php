@@ -17,6 +17,7 @@ class Edit extends Component
     public $product_costs;
     public $default_currency;
     public $product_cost;
+    public $error_to_client = true;
 
     public function mount($order)
     {
@@ -43,7 +44,7 @@ class Edit extends Component
             'error_description' => 'required|string'
         ]);
 
-        if (OrdersManager::setOrderError($this->order, $this->error_description) !=
+        if (OrdersManager::setOrderError($this->order, $this->error_description, $this->error_to_client) !=
             OrdersManager::RETURN_CODES['SUCCESS']) {
 
             $this->dispatchBrowserEvent('toastr:error', [

@@ -19,7 +19,7 @@ class OrdersManager {
         'ERROR' => 3
     ];
 
-    public static function setOrderError(Order $order, $error_description) {
+    public static function setOrderError(Order $order, $error_description, $error_to_client) {
 
         try {
             $order->error_description = $error_description;
@@ -27,7 +27,10 @@ class OrdersManager {
             $order->notify = true;
             $order->completed_by = Auth::user()->id;
             $order->completed_at = Carbon::now();
+            $order->error_to_client = $error_to_client == true;
+
             $order->save();
+
             OrderNotification::dispatch($order)->onQueue('default');
 
             return self::RETURN_CODES['SUCCESS'];

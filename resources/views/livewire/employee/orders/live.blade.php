@@ -94,6 +94,14 @@
 
                         <x-input-error for="error_description" class="mt-2" />
 
+                        <div>
+                            <x-label class="inline-block" for="error_to_client" value="{{ __('Error for client') }}" />
+                            <x-checkbox type="text" class="mt-1"
+                                        id="error_to_client" name="error_to_client"
+                                        wire:model.defer="error_to_client" />
+                            <x-input-error for="error_to_client" class="mt-2" />
+                        </div>
+
                         <x-button class="mt-2 bg-rose-600 hover:bg-rose-500" wire:click="setOrderError" wire:loading.attr="disabled">
                             {{ __('Send error') }}
                         </x-button>

@@ -128,7 +128,7 @@ return [
 
     'api_key_length' => env('API_KEY_LENGTH', 16),
     'api_secret_length' => env('API_SECRET_LENGTH', 32),
-    'version' => '1.6.0',
+    'version' => '1.7.0',
 
 
     /*

@@ -30,8 +30,11 @@ class NotifyOrders extends Command
      */
     public function handle()
     {
+        $limit_date = now()->subDays(7);
 
-        $orders = Order::where('notify', '=', true)->get();
+        $orders = Order::where('notify', '=', true)
+            ->whereDate('created_at', '>', $limit_date)
+            ->get();
 
         $this->withProgressBar($orders, function ($order) {
 
@@ -42,10 +45,11 @@ class NotifyOrders extends Command
                     ->post($order->notification_url, $payload);
 
                 if ($response->status() == 200) {
-                    $order->notify = false;
                     $this->info('Order ' . $order->id . ' notified successfully');
+                    $order->notify = false;
                     $order->save();
                 } else {
+                    Log::error('Error notifying order ' . $order->id . ', status: ' . $response->status());
                     $this->error('Error notifying order ' . $order->id . ', status: ' . $response->status());
                 }
 
@@ -55,7 +59,5 @@ class NotifyOrders extends Command
             }
 
         });
-
-
     }
 }

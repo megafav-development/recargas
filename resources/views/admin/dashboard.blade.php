@@ -46,9 +46,9 @@
                     {{ __('Submit') }}
                 </x-button>
 
-                <div id="chart1" class="mt-5" style="height: 500px;"></div>
+                {{-- <div id="chart1" class="mt-5" style="height: 500px;"></div>
                 <x-section-border></x-section-border>
-                <div id="chart2" class="mt-5" style="height: 500px;"></div>
+                <div id="chart2" class="mt-5" style="height: 500px;"></div> --}}
             </div>
             <x-section-border></x-section-border>
 
@@ -65,33 +65,33 @@
 
     <script>
 
-        const colors = [
-            'rgba(255, 99, 132, 0.7)',
-            'rgba(54, 162, 235, 0.7)',
-            'rgba(255, 206, 86, 0.7)',
-            'rgba(75, 192, 192, 0.7)',
-            'rgba(153, 102, 255, 0.7)',
-            'rgba(255, 159, 64, 0.7)'
-        ];
+        // const colors = [
+        //     'rgba(255, 99, 132, 0.7)',
+        //     'rgba(54, 162, 235, 0.7)',
+        //     'rgba(255, 206, 86, 0.7)',
+        //     'rgba(75, 192, 192, 0.7)',
+        //     'rgba(153, 102, 255, 0.7)',
+        //     'rgba(255, 159, 64, 0.7)'
+        // ];
 
 
-        const chart1 = new Chartisan({
-            el: '#chart1',
-            url: "@chart('admin_orders_per_day_chart')",
-            hooks: new ChartisanHooks()
-                .datasets([{type:'line', hidden:false}])
-                .colors(colors)
-                .title('Recargas por día')
-            });
+        // const chart1 = new Chartisan({
+        //     el: '#chart1',
+        //     url: "@chart('admin_orders_per_day_chart')",
+        //     hooks: new ChartisanHooks()
+        //         .datasets([{type:'line', hidden:false}])
+        //         .colors(colors)
+        //         .title('Recargas por día')
+        //     });
 
-        const chart2 = new Chartisan({
-            el: '#chart2',
-            url: "@chart('admin_employee_orders_count')",
-            hooks: new ChartisanHooks()
-                .datasets([{type:'bar', hidden:false}])
-                .colors(colors)
-                .title('Recargas por empleado')
-            });
+        // const chart2 = new Chartisan({
+        //     el: '#chart2',
+        //     url: "@chart('admin_employee_orders_count')",
+        //     hooks: new ChartisanHooks()
+        //         .datasets([{type:'bar', hidden:false}])
+        //         .colors(colors)
+        //         .title('Recargas por empleado')
+        //     });
 
         function reloadCharts() {
 
@@ -100,15 +100,15 @@
             var merchant= $('#merchant').val();
             var user= $('#user').val();
 
-            let url1 = "@chart('admin_orders_per_day_chart')?from="+date1+'&to='+date2+'&merchant='+merchant+'&user='+user;
-            let url2 = "@chart('admin_employee_orders_count')?from="+date1+'&to='+date2+'&merchant='+merchant+'&user='+user;
+            // let url1 = "@chart('admin_orders_per_day_chart')?from="+date1+'&to='+date2+'&merchant='+merchant+'&user='+user;
+            // let url2 = "@chart('admin_employee_orders_count')?from="+date1+'&to='+date2+'&merchant='+merchant+'&user='+user;
 
-            chart1.update({
-                url: url1
-            });
-            chart2.update({
-                url: url2
-            });
+            // chart1.update({
+            //     url: url1
+            // });
+            // chart2.update({
+            //     url: url2
+            // });
 
             Livewire.emit('getData', date1, date2, merchant, user);
         }

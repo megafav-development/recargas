@@ -48,12 +48,14 @@ class AuthorizeAPIRoutes
                 return ApiErrorResponse::getResponse(9);
             }
 
+            $request_ips = [request()->ip()];
+            $cloudfare_ip = $request->header('CF-Connecting-IP');
+            if (!empty($cloudfare_ip)) {
+                $request_ips[] = $cloudfare_ip;
+            }
             $merchant_ip = $merchant->ip;
-            if (!empty($merchant_ip)) {
-                $request_ip = request()->ip();
-                if ($merchant_ip != $request_ip) {
-                    return ApiErrorResponse::getResponse(10, $request_ip);
-                }
+            if (!in_array($merchant_ip, $request_ips, true)) {
+                return ApiErrorResponse::getResponse(10, json_encode($request_ips));
             }
 
             $valid = false;

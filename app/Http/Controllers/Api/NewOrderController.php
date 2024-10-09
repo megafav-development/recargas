@@ -23,12 +23,12 @@ class NewOrderController extends Controller {
             }
 
             $validator = Validator::make($request->all(), [
-                'client_name' => 'required|string|max:255',
-                'client_email' => 'required|string|max:255',
-                'client_user_id' => 'required|string|max:255',
-                'order_id' => 'required|string|max:255',
-                'product_code' => 'required|exists:products,code',
-                'notification_url' => 'required|url'
+                'client_name'       => 'required|string|max:255',
+                'client_email'      => 'required|string|max:255',
+                'client_user_id'    => 'required|string|max:255',
+                'order_id'          => 'required|alpha_num|max:255',
+                'product_code'      => 'required|exists:products,code',
+                'notification_url'  => 'required|url'
             ]);
 
             if ($validator->fails()) {

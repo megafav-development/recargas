@@ -26,7 +26,7 @@
                     {{ __('Submit') }}
                 </x-button>
 
-                <div id="chart1" class="mt-5" style="height: 500px;"></div>
+                {{-- <div id="chart1" class="mt-5" style="height: 500px;"></div> --}}
 
             </div>
 
@@ -44,35 +44,35 @@
 
     <script>
 
-        const colors = [
-            'rgba(255, 99, 132, 0.7)',
-            'rgba(54, 162, 235, 0.7)',
-            'rgba(255, 206, 86, 0.7)',
-            'rgba(75, 192, 192, 0.7)',
-            'rgba(153, 102, 255, 0.7)',
-            'rgba(255, 159, 64, 0.7)'
-        ];
+        // const colors = [
+        //     'rgba(255, 99, 132, 0.7)',
+        //     'rgba(54, 162, 235, 0.7)',
+        //     'rgba(255, 206, 86, 0.7)',
+        //     'rgba(75, 192, 192, 0.7)',
+        //     'rgba(153, 102, 255, 0.7)',
+        //     'rgba(255, 159, 64, 0.7)'
+        // ];
 
 
-        const chart1 = new Chartisan({
-            el: '#chart1',
-            url: "@chart('employee_orders_per_day_chart')",
-            hooks: new ChartisanHooks()
-                .datasets([{type:'line', hidden:false}])
-                .colors(colors)
-                .title('Recargas por día')
-            });
+        // const chart1 = new Chartisan({
+        //     el: '#chart1',
+        //     url: "@chart('employee_orders_per_day_chart')",
+        //     hooks: new ChartisanHooks()
+        //         .datasets([{type:'line', hidden:false}])
+        //         .colors(colors)
+        //         .title('Recargas por día')
+        //     });
 
         function reloadCharts() {
 
             let date1 = $('#fromDate').val();
             var date2= $('#toDate').val();
 
-            let url1 = "@chart('employee_orders_per_day_chart')?from="+date1+'&to='+date2;
+            // let url1 = "@chart('employee_orders_per_day_chart')?from="+date1+'&to='+date2;
 
-            chart1.update({
-                url: url1
-            });
+            // chart1.update({
+            //     url: url1
+            // });
 
             Livewire.emit('getData', date1, date2);
         }

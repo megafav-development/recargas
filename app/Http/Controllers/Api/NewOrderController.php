@@ -26,7 +26,7 @@ class NewOrderController extends Controller {
                 'client_name'       => 'required|string|max:255',
                 'client_email'      => 'required|string|max:255',
                 'client_user_id'    => 'required|string|max:255',
-                'order_id'          => 'required|alpha_num|max:255',
+                'order_id'          => 'required|alpha_dash|max:255',
                 'product_code'      => 'required|exists:products,code',
                 'notification_url'  => 'required|url'
             ]);

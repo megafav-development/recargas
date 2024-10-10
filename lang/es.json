@@ -90,6 +90,7 @@
     "Receipt type" : "Tipo de Recibo",
     "Save" : "Guardar",
     "Enabled" : "Activo",
+    "Disabled" : "Desactivado",
     "Price proportion" : "Proporción de precio",
     "Edit" : "Editar",
     "New Product" : "Nuevo Producto",
@@ -148,5 +149,6 @@
     "Cost of" : "Costo de",
     "updated to" : "actualizado a",
     "Cost report" : "Reporte de costos",
-    "Error for client" : "Error para cliente"
+    "Error for client" : "Error para cliente",
+    "Disable 2FA": "Desactivar 2FA"
 }

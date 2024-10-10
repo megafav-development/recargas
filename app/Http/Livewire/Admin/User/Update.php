@@ -20,6 +20,7 @@ class Update extends Component
     public $logged_in;
     public $role;
     public $roles;
+    public $has_2fa;
 
     public function rules() {
         return [
@@ -29,7 +30,7 @@ class Update extends Component
         ];
     }
 
-    protected $listeners = ['refreshUser' => 'refreshModel'];
+    protected $listeners = ['refreshUser' => 'refreshModel', 'confirmDisable2FA' => 'confirmDisable2FA'];
 
     public function refreshModel() {
         $this->user->refresh();
@@ -42,6 +43,7 @@ class Update extends Component
         $this->name = $user->name;
         $this->email = $user->email;
         $this->is_active = $user->is_active;
+        $this->has_2fa = !empty($user->two_factor_secret);
         if (!empty($user->created_at)) {
             $this->created_at = $user->created_at->format('d/m/Y H:i');
         }
@@ -50,6 +52,11 @@ class Update extends Component
         }
         $this->role = $user->role;
         $this->logged_in = $user->logged_in;
+    }
+
+    public function confirmDisable2FA()
+    {
+        $this->dispatchBrowserEvent('confirm-disable-2fa');
     }
 
     public function updateUser() {
@@ -73,6 +80,25 @@ class Update extends Component
 
         $this->dispatchBrowserEvent('toastr:success', [
             'message' => trans('User updated')
+        ]);
+    }
+
+    public function disable2FA() {
+        $this->authorize('update', $this->user);
+
+        if (auth()->user()->id == $this->user->id) {
+            $this->dispatchBrowserEvent('toastr:error', [
+                'message' => trans('Cant update user')
+            ]);
+            return;
+        }
+
+        $this->user->two_factor_secret = null;
+        $this->user->save();
+
+        $this->refreshModel();
+        $this->dispatchBrowserEvent('toastr:success', [
+            'message' => trans('2FA deactivated for user')
         ]);
     }
 

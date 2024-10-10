@@ -21,6 +21,21 @@
             </div>
 
             <div class="col-span-6 sm:col-span-4">
+                <x-label for="has_2fa" value="{{ __('2FA') }}" />
+                @if ($has_2fa)
+                    {{ __('Yes') }}
+                    <div>
+                        <x-danger-button
+                            wire:click="$emit('confirmDisable2FA')">
+                            {{ __('Disable 2FA') }}
+                        </x-danger-button>
+                    </div>
+                @else
+                    <div>{{ __('No') }}</div>
+                @endif
+            </div>
+
+            <div class="col-span-6 sm:col-span-4">
                 <x-label for="logged_in" value="{{ __('Logged in') }}" />
                 @if ($logged_in)
                     {{ __('Yes') }}
@@ -64,3 +79,10 @@
     </x-form-section2>
 
 </div>
+<script>
+    window.addEventListener('confirm-disable-2fa', event => {
+        if (confirm("Está seguro que queire desactivar 2FA para este usuario?")) {
+            @this.disable2FA();
+        }
+    });
+</script>

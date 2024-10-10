@@ -38,6 +38,14 @@ class UserTable extends DataTableComponent
                     fn($value, $row, Column $column) => trans(User::ROLE_LABELS[$value])
                 )
                 ->sortable(),
+            Column::make(trans("2FA"), "two_factor_secret")
+                ->sortable()
+                ->format(function($value, $row, Column $column) {
+                    if (empty($value)) {
+                        return trans('Disabled');
+                    }
+                    return trans('Enabled');
+                }),
             Column::make(trans("Created at"), "created_at")
                 ->sortable(),
             Column::make(trans("Updated at"), "updated_at")

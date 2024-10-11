@@ -50,16 +50,29 @@ class FortifyServiceProvider extends ServiceProvider
                 ->where('is_active', '=', true)
                 ->first();
 
-            if ($user &&
-                Hash::check($request->password, $user->password)) {
-                return $user;
+            if ($user) {
+                if (Hash::check($request->password, $user->password)) {
+                    if ($user->failed_login_attempts > 0) {
+                        $user->failed_login_attempts = 0;
+                        $user->save();
+                    }
+
+                    return $user;
+                } else {
+                    $user->failed_login_attempts += 1;
+                    if ($user->failed_login_attempts >= intval(config('MAX_FAILED_LOGIN_ATTEMPTS', 5))) {
+                        $user->is_active = false;
+                    }
+                    $user->save();
+                    return null;
+                }
             }
         });
 
         RateLimiter::for('login', function (Request $request) {
             $email = (string) $request->email;
 
-            return Limit::perDay(5)->by($email);
+            return Limit::perMinute(5)->by($email);
         });
 
         RateLimiter::for('two-factor', function (Request $request) {

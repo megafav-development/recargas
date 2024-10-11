@@ -14,7 +14,6 @@ use Laravel\Fortify\Fortify;
 use Laravel\Fortify\Contracts\LogoutResponse;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Auth;
 
 class FortifyServiceProvider extends ServiceProvider
 {
@@ -47,8 +46,12 @@ class FortifyServiceProvider extends ServiceProvider
 
         Fortify::authenticateUsing(function (Request $request) {
             $user = User::where('email', $request->email)
-                ->where('is_active', '=', true)
                 ->first();
+
+            if (!$user->is_active) {
+                session()->flash('error-status', 'Tu usuario no se encuentra activo, por favor contacta a un administrador.');
+                return null;
+            }
 
             if ($user) {
                 if (Hash::check($request->password, $user->password)) {

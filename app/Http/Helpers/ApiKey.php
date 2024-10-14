@@ -5,7 +5,7 @@ namespace App\Http\Helpers;
 class ApiKey {
 
     private const KEY_ALPHABET = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
-    private const SECRET_ALPHABET = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!@$%&()=[]{}+-_.:,;*^<>?~';
+    private const SECRET_ALPHABET = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ@$+-_.:';
 
     public static function generate_api_key($key_length) {
         $key = '';

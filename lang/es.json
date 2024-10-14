@@ -162,9 +162,16 @@
     "Store these recovery codes in a secure password manager. They can be used to recover access to your account if your two factor authentication device is lost." : "Guarda estos códigos de recuperación en un gestor de contraseñas seguro. Pueden ser utilizados para recuperar el acceso a tu cuenta si pierdes el dispositivo de autenticación de dos factores.",
     "Regenerate Recovery Codes" : "Regenerar códigos de recuperación",
     "Disable" : "Deshabilitar",
-    "Manage account" : "Configurar cuenta",
+    "Manage Account" : "Configurar cuenta",
     "Show recovery codes" : "Mostrar códigos de recuperación",
     "You have enabled two factor authentication." : "Has activado la autenticación en 2 fases",
     "Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one." : "¿Olvidaste tu contraseña? No hay problema. Solo déjanos saber tu dirección de correo electrónico y te enviaremos un enlace para restablecer tu contraseña, que te permitirá elegir una nueva.",
-    "Whoops! Something went wrong." : "Uy! Algo no salió bien."
+    "Whoops! Something went wrong." : "Uy! Algo no salió bien.",
+    "Please confirm access to your account by entering the authentication code provided by your authenticator application." : "Por favor, confirma el acceso a tu cuenta ingresando el código de autenticación proporcionado por tu aplicación de autenticación.",
+    "Use a recovery code" : "Utilizar código de recuperación",
+    "Please confirm access to your account by entering one of your emergency recovery codes." : "Por favor, confirma el acceso a tu cuenta ingresando uno de tus códigos de recuperación de emergencia.",
+    "Recovery Code" : "Código de recuperación",
+    "Use an authentication code" : "Utilizar código de 2 fases",
+    "The provided two factor recovery code was invalid." : "El código de recuperación de dos factores proporcionado no es válido.",
+    "The provided two factor authentication code was invalid." : "El código de dos fases proporcionado no es válido."
 }

@@ -44,10 +44,10 @@ class VerifyNewLocation implements ShouldQueue
     {
         $last_location = $this->user->last_location;
         $response = $locationService->queryLocation($this->ip);
-        if ($response->successful() && isset($response['country_code']) && !empty($response['country_code']) && $response['country_code'] != '-') {
+        if ($response->successful() && isset($response['country_code']) && !empty($response['country_code']) && $response['country_code'] !== '-') {
             if (empty($last_location) ||
-                    (isset($last_location['country_code'])) &&
-                    str($response['country_code']) !== str($last_location['country_code'])) {
+                    (isset($last_location['country_code']) &&
+                    str($response['country_code']) != str($last_location['country_code']))) {
 
                 Mail::to($this->user)->send(new NewLoginLocation($response));
                 $this->user->last_location = $response->json();

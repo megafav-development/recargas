@@ -45,7 +45,7 @@ class NewLoginLocation extends Mailable
         return $this->markdown('emails.new-location', [
             'greeting' => trans('Hello').'!',
             'introLines' => [
-                'Se ha realizado un inicio de sesión desde un nuevo país: ' . $this->new_location['country_code'],
+                'Se ha realizado un inicio de sesión desde un nuevo país: ' . $this->new_location['country_code'] . " " . $this->new_location['country_name'] ?? '',
                 'Si no ha sido usted, debe cambiar su contraseña y ponerse en contacto con un administrador.'
             ],
             'outroLines' => [],

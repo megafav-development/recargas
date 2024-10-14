@@ -150,5 +150,21 @@
     "updated to" : "actualizado a",
     "Cost report" : "Reporte de costos",
     "Error for client" : "Error para cliente",
-    "Disable 2FA": "Desactivar 2FA"
+    "Disable 2FA": "Desactivar 2FA",
+    "Hello" : "Hola",
+    "Update your account's profile information and email address." : "Actualiza tu información",
+    "The :attribute must be at least :length characters and contain at least one uppercase character, one number, and one special character.": "Debe contener al menos :length caracteres, una mayúscula, un número y un caracter especial.",
+    "When two factor authentication is enabled, you will be prompted for a secure, random token during authentication. You may retrieve this token from your phone's Google Authenticator application." : "Cuando la autenticación de dos factores está habilitada, se te solicitará un token seguro y aleatorio durante la autenticación. Puedes obtener este token desde cualquier aplicación de autenticación, como Google Authenticator o Authy, instalada en tu teléfono.",
+    "For your security, please confirm your password to continue." : "For razones de seguridad, debes confirmar tu contraseña antes de continuar.",
+    "Confirm" : "Confirmar",
+    "This password does not match our records." : "Esta contraseña no se encuentra en nuestros registros",
+    "Two factor authentication is now enabled. Scan the following QR code using your phone's authenticator application." : "La autenticación de dos factores ahora está habilitada. Escanea el siguiente código QR usando la aplicación de autenticación de tu teléfono.",
+    "Store these recovery codes in a secure password manager. They can be used to recover access to your account if your two factor authentication device is lost." : "Guarda estos códigos de recuperación en un gestor de contraseñas seguro. Pueden ser utilizados para recuperar el acceso a tu cuenta si pierdes el dispositivo de autenticación de dos factores.",
+    "Regenerate Recovery Codes" : "Regenerar códigos de recuperación",
+    "Disable" : "Deshabilitar",
+    "Manage account" : "Configurar cuenta",
+    "Show recovery codes" : "Mostrar códigos de recuperación",
+    "You have enabled two factor authentication." : "Has activado la autenticación en 2 fases",
+    "Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one." : "¿Olvidaste tu contraseña? No hay problema. Solo déjanos saber tu dirección de correo electrónico y te enviaremos un enlace para restablecer tu contraseña, que te permitirá elegir una nueva.",
+    "Whoops! Something went wrong." : "Uy! Algo no salió bien."
 }

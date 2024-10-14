@@ -12,6 +12,12 @@
             </div>
         @endif
 
+        @if (session('error-status'))
+            <div class="mb-4 font-medium text-sm text-red-600">
+                {{ session('error-status') }}
+            </div>
+        @endif
+
         <form method="POST" action="{{ route('login') }}">
             @csrf
 

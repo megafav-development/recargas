@@ -2,12 +2,12 @@
 
 namespace App\Http\Middleware;
 
-use App\Models\User;
 use Carbon\Carbon;
 use Closure;
 use DateTime;
 use Illuminate\Http\Request;
 use App\Http\Helpers\ApiErrorResponse;
+use App\Http\Helpers\IPTools;
 use App\Models\Merchant;
 use Illuminate\Support\Facades\Log;
 
@@ -48,11 +48,13 @@ class AuthorizeAPIRoutes
                 return ApiErrorResponse::getResponse(9);
             }
 
-            $request_ips = [request()->ip()];
-            $cloudfare_ip = $request->header('CF-Connecting-IP');
-            if (!empty($cloudfare_ip)) {
-                $request_ips[] = $cloudfare_ip;
+            $request_ip = request()->ip();
+            $request_ips = [$request_ip];
+
+            if (IPTools::is_cloudflare_ip($request_ip) && !empty($request->header('CF-Connecting-IP'))) {
+                $request_ips[] = $request->header('CF-Connecting-IP');
             }
+
             $merchant_ip = $merchant->ip;
             if (!in_array($merchant_ip, $request_ips, true)) {
                 return ApiErrorResponse::getResponse(10, json_encode($request_ips));

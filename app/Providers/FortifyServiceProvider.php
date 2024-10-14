@@ -6,6 +6,8 @@ use App\Actions\Fortify\CreateNewUser;
 use App\Actions\Fortify\ResetUserPassword;
 use App\Actions\Fortify\UpdateUserPassword;
 use App\Actions\Fortify\UpdateUserProfileInformation;
+use App\Http\Helpers\IPTools;
+use App\Jobs\VerifyNewLocation;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -59,11 +61,15 @@ class FortifyServiceProvider extends ServiceProvider
                         $user->failed_login_attempts = 0;
                         $user->save();
                     }
-
+                    $ip = $request->ip();
+                    if (IPTools::is_cloudflare_ip($ip) && !empty($request->header('CF-Connecting-IP'))) {
+                        $ip = $request->header('CF-Connecting-IP');
+                    }
+                    VerifyNewLocation::dispatch($user, $ip)->onQueue('default');
                     return $user;
                 } else {
                     $user->failed_login_attempts += 1;
-                    if ($user->failed_login_attempts >= intval(config('MAX_FAILED_LOGIN_ATTEMPTS', 5))) {
+                    if ($user->failed_login_attempts >= intval(env('MAX_FAILED_LOGIN_ATTEMPTS', 5))) {
                         $user->is_active = false;
                     }
                     $user->save();

@@ -49,15 +49,14 @@ class AuthorizeAPIRoutes
             }
 
             $request_ip = request()->ip();
-            $request_ips = [$request_ip];
 
             if (IPTools::is_cloudflare_ip($request_ip) && !empty($request->header('CF-Connecting-IP'))) {
-                $request_ips[] = $request->header('CF-Connecting-IP');
+                $request_ip = $request->header('CF-Connecting-IP');
             }
 
             $merchant_ip = $merchant->ip;
-            if (!in_array($merchant_ip, $request_ips, true)) {
-                return ApiErrorResponse::getResponse(10, json_encode($request_ips));
+            if ($request_ip != $merchant_ip) {
+                return ApiErrorResponse::getResponse(10, $request_ip);
             }
 
             $valid = false;

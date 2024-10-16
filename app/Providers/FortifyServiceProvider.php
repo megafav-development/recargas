@@ -50,12 +50,11 @@ class FortifyServiceProvider extends ServiceProvider
             $user = User::where('email', $request->email)
                 ->first();
 
-            if (!$user->is_active) {
-                session()->flash('error-status', 'Tu usuario no se encuentra activo, por favor contacta a un administrador.');
-                return null;
-            }
-
             if ($user) {
+                if (!$user->is_active) {
+                    session()->flash('error-status', 'Tu usuario no se encuentra activo, por favor contacta a un administrador.');
+                    return null;
+                }
                 if (Hash::check($request->password, $user->password)) {
                     if ($user->failed_login_attempts > 0) {
                         $user->failed_login_attempts = 0;

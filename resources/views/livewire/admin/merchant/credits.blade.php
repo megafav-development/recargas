@@ -4,7 +4,7 @@
         {{ __('Credits') }}
     </x-button>
 
-    <x-dialog-modal maxWidth="80" wire:model="showModal">
+    <x-dialog-modal maxWidth="80" wire:model.live="showModal">
 
         <x-slot name="title">
             {{ __('Credits') }}

@@ -5,24 +5,24 @@
         <x-slot name="form">
             <div class="col-span-6 sm:col-span-4">
                 <x-label for="name" value="{{ __('Name') }}" />
-                <x-input wire:model.defer="name" id="name" type="text" class="mt-1 block w-full" />
+                <x-input wire:model="name" id="name" type="text" class="mt-1 block w-full" />
                 <x-input-error for="name" class="mt-2" />
             </div>
 
             <div class="col-span-6 sm:col-span-4">
                 <x-label for="code" value="{{ __('Code') }}" />
-                <x-input wire:model.defer="code" id="code" type="text" class="mt-1 block w-full"/>
+                <x-input wire:model="code" id="code" type="text" class="mt-1 block w-full"/>
                 <x-input-error for="code" class="mt-2" />
             </div>
 
             <div class="col-span-6 sm:col-span-4">
                 <x-label for="is_active" value="{{ __('Active') }}" />
-                <x-checkbox wire:model.defer="is_active" name="is_active" id="is_active" />
+                <x-checkbox wire:model="is_active" name="is_active" id="is_active" />
             </div>
 
             <div class="col-span-6 sm:col-span-4">
                 <x-label for="default_cost" value="{{ __('Default cost') }}" />
-                <x-input readonly wire:model.defer="default_cost" id="default_cost" type="text" class="mt-1 block w-full bg-gray-300"/>
+                <x-input readonly wire:model="default_cost" id="default_cost" type="text" class="mt-1 block w-full bg-gray-300"/>
             </div>
 
         </x-slot>

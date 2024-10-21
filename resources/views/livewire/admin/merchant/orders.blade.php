@@ -4,7 +4,7 @@
         {{ __('Orders') }}
     </x-button>
 
-    <x-dialog-modal maxWidth="80" wire:model="showModal">
+    <x-dialog-modal maxWidth="80" wire:model.live="showModal">
 
         <x-slot name="title">
             {{ __('Orders') }}
@@ -14,9 +14,7 @@
             @livewire('admin.tables.merchant-orders-table', ['merchant_id' => $merchant->id])
         </x-slot>
 
-        <x-slot name="footer">
-
-        </x-slot>
+        <x-slot name="footer"></x-slot>
 
     </x-dialog-modal>
 </span>

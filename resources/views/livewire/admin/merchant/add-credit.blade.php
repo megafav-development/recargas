@@ -6,7 +6,7 @@
         {{ __('Add Credit') }}
     </x-button>
 
-    <x-dialog-modal wire:model="showModal">
+    <x-dialog-modal wire:model.live="showModal">
         <x-slot name="title">
             {{ __('Add Credit') }}
         </x-slot>
@@ -17,7 +17,7 @@
                 <x-input type="text" class="mt-1 block w-3/4"
                             placeholder="{{ __('Amount') }}"
                             x-ref="amount"
-                            wire:model.defer="amount"
+                            wire:model="amount"
                             wire:keydown.enter="addCredit" />
 
                 <x-input-error for="amount" class="mt-2" />
@@ -27,7 +27,7 @@
                 <x-input type="text" class="mt-1 block w-3/4"
                             placeholder="{{ __('Link') }}"
                             x-ref="link"
-                            wire:model.defer="link"
+                            wire:model="link"
                             wire:keydown.enter="addCredit" />
 
                 <x-input-error for="link" class="mt-2" />
@@ -37,7 +37,7 @@
                 <x-input type="text" class="mt-1 block w-3/4"
                             placeholder="{{ __('Description') }}"
                             x-ref="description"
-                            wire:model.defer="description"
+                            wire:model="description"
                             wire:keydown.enter="addCredit" />
 
                 <x-input-error for="description" class="mt-2" />
@@ -47,14 +47,14 @@
                 <x-input type="text" class="mt-1 block w-3/4"
                             placeholder="{{ __('Reference code') }}"
                             x-ref="reference_code"
-                            wire:model.defer="reference_code"
+                            wire:model="reference_code"
                             wire:keydown.enter="addCredit" />
 
                 <x-input-error for="reference_code" class="mt-2" />
             </div>
 
             <div class="mt-4">
-                <x-select  wire:model.defer="receipt_type" id="receipt_type" name="receipt_type" class="mt-1 block w-3/4" >
+                <x-select wire:model="receipt_type" id="receipt_type" name="receipt_type" class="mt-1 block w-3/4" >
                     <option></option>
                     @foreach ($receipt_types as $receipt_type)
                         <option value="{{$receipt_type->id}}">{{$receipt_type->label}}</option>

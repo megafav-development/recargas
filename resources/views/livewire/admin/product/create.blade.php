@@ -6,7 +6,7 @@
     </x-button>
 
     <!-- Delete User Confirmation Modal -->
-    <x-dialog-modal wire:model="creatingProduct">
+    <x-dialog-modal wire:model.live="creatingProduct">
         <x-slot name="title">
             {{ __('Create Product') }}
         </x-slot>
@@ -17,7 +17,7 @@
                 <x-input type="text" class="mt-1 block w-3/4"
                             placeholder="{{ __('Name') }}"
                             x-ref="name"
-                            wire:model.defer="name"
+                            wire:model="name"
                             wire:keydown.enter="createProduct" />
 
                 <x-input-error for="name" class="mt-2" />
@@ -27,7 +27,7 @@
                 <x-input type="text" class="mt-1 block w-3/4"
                             placeholder="{{ __('Code') }}"
                             x-ref="code"
-                            wire:model.defer="code"
+                            wire:model="code"
                             wire:keydown.enter="createProduct" />
 
                 <x-input-error for="code" class="mt-2" />

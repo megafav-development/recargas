@@ -8,7 +8,7 @@
     </div>
 
     <!-- Delete User Confirmation Modal -->
-    <x-dialog-modal wire:model="creatingProductGroup">
+    <x-dialog-modal wire:model.live="creatingProductGroup">
         <x-slot name="title">
             {{ __('Create Product Group') }}
         </x-slot>
@@ -19,7 +19,7 @@
                 <x-input type="text" class="mt-1 block w-3/4"
                             placeholder="{{ __('Name') }}"
                             x-ref="name"
-                            wire:model.defer="name"
+                            wire:model="name"
                             wire:keydown.enter="createProductGroup" />
 
                 <x-input-error for="name" class="mt-2" />
@@ -29,7 +29,7 @@
                 <x-input type="text" class="mt-1 block w-3/4"
                             placeholder="{{ __('Description') }}"
                             x-ref="description"
-                            wire:model.defer="description"
+                            wire:model="description"
                             wire:keydown.enter="createProductGroup" />
 
                 <x-input-error for="description" class="mt-2" />

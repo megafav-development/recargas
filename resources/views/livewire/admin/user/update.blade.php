@@ -5,19 +5,19 @@
         <x-slot name="form">
             <div class="col-span-6 sm:col-span-4">
                 <x-label for="name" value="{{ __('Name') }}" />
-                <x-input wire:model.defer="name" id="name" type="text" class="mt-1 block w-full" />
+                <x-input wire:model="name" id="name" type="text" class="mt-1 block w-full" />
                 <x-input-error for="name" class="mt-2" />
             </div>
 
             <div class="col-span-6 sm:col-span-4">
                 <x-label for="email" value="{{ __('Email') }}" />
-                <x-input wire:model.defer="email" id="email" type="email" class="mt-1 block w-full"/>
+                <x-input wire:model="email" id="email" type="email" class="mt-1 block w-full"/>
                 <x-input-error for="email" class="mt-2" />
             </div>
 
             <div class="col-span-6 sm:col-span-4">
                 <x-label for="is_active" value="{{ __('Active') }}" />
-                <x-checkbox wire:model.defer="is_active" name="is_active" id="is_active" />
+                <x-checkbox wire:model="is_active" name="is_active" id="is_active" />
             </div>
 
             <div class="col-span-6 sm:col-span-4">
@@ -26,7 +26,7 @@
                     {{ __('Yes') }}
                     <div>
                         <x-danger-button
-                            wire:click="$emit('confirmDisable2FA')">
+                            wire:click="$dispatch('confirmDisable2FA')">
                             {{ __('Disable 2FA') }}
                         </x-danger-button>
                     </div>
@@ -46,7 +46,7 @@
 
             <div class="mt-4">
                 <x-label for="role" value="{{ __('Role') }}" />
-                <x-select wire:model.defer="role" id="role" name="role" class="mt-1 block w-3/4" >
+                <x-select wire:model="role" id="role" name="role" class="mt-1 block w-3/4" >
                     @foreach ($roles as $key => $role)
                         <option value="{{$key}}"> {{ __($role) }} </option>
                     @endforeach
@@ -56,12 +56,12 @@
 
             <div class="col-span-6 sm:col-span-4">
                 <x-label for="created_at" value="{{ __('Created at') }}" />
-                <x-input readonly wire:model.defer="created_at" id="created_at" type="text" class="mt-1 block w-full bg-slate-200"/>
+                <x-input readonly wire:model="created_at" id="created_at" type="text" class="mt-1 block w-full bg-slate-200"/>
             </div>
 
             <div class="col-span-6 sm:col-span-4">
                 <x-label for="updated_at" value="{{ __('Updated at') }}" />
-                <x-input readonly wire:model.defer="updated_at" id="updated_at" type="text" class="mt-1 block w-full bg-slate-200"/>
+                <x-input readonly wire:model="updated_at" id="updated_at" type="text" class="mt-1 block w-full bg-slate-200"/>
             </div>
 
         </x-slot>

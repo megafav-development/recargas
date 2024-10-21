@@ -2,7 +2,7 @@
 
 namespace App\Actions\Fortify;
 
-use Laravel\Fortify\Rules\Password;
+use Illuminate\Validation\Rules\Password;
 
 trait PasswordValidationRules
 {
@@ -13,11 +13,10 @@ trait PasswordValidationRules
      */
     protected function passwordRules()
     {
-        $passwordRules = (new Password())
-            ->length(10)
-            ->requireNumeric()
-            ->requireSpecialCharacter()
-            ->requireUppercase();
+        $passwordRules = (new Password(10))
+            ->numbers()
+            ->symbols()
+            ->mixedCase();
 
         return ['required', 'string', $passwordRules, 'confirmed'];
     }

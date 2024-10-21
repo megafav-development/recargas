@@ -8,7 +8,7 @@
     </div>
 
     <!-- Delete User Confirmation Modal -->
-    <x-dialog-modal wire:model="creatingUser">
+    <x-dialog-modal wire:model.live="creatingUser">
         <x-slot name="title">
             {{ __('Create User') }}
         </x-slot>
@@ -19,7 +19,7 @@
                 <x-input type="text" class="mt-1 block w-3/4"
                             placeholder="{{ __('Name') }}"
                             x-ref="name"
-                            wire:model.defer="name"
+                            wire:model="name"
                             wire:keydown.enter="createUser" />
 
                 <x-input-error for="name" class="mt-2" />
@@ -29,14 +29,14 @@
                 <x-input type="email" class="mt-1 block w-3/4"
                             placeholder="{{ __('Email') }}"
                             x-ref="email"
-                            wire:model.defer="email"
+                            wire:model="email"
                             wire:keydown.enter="createUser" />
 
                 <x-input-error for="email" class="mt-2" />
             </div>
 
             <div class="mt-4">
-                <x-select wire:model.defer="role" id="role" name="role" class="mt-1 block w-3/4" >
+                <x-select wire:model="role" id="role" name="role" class="mt-1 block w-3/4" >
                     <option></option>
                     @foreach ($roles as $key => $role)
                         <option value="{{$key}}"> {{ __($role) }} </option>

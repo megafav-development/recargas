@@ -75,13 +75,13 @@
             <x-label for="receipt" value="{{ __('Receipt') }}" />
             <x-input type="text" class="mt-1 block w-full"
                         id="receipt" name="receipt"
-                        wire:model.defer="receipt" />
+                        wire:model="receipt" />
             <x-input-error for="receipt" class="mt-2" />
         </div>
 
         <div class="mt-2 col-span-6 sm:col-span-4">
             <x-label for="cost" value="{{ __('Cost') }}" />
-            <x-select wire:model="product_cost" id="product_cost" name="product_cost" class="mt-1 block w-full" >
+            <x-select wire:model.live="product_cost" id="product_cost" name="product_cost" class="mt-1 block w-full" >
                 @if (!$default_currency)
                     <option></option>
                 @endif
@@ -108,14 +108,14 @@
             <x-label for="error_description" value="{{ __('Error description') }}" />
             <x-input type="text" class="mt-1 block w-full"
                         id="error_description" name="error_description"
-                        wire:model.defer="error_description" placeholder="({{ $order->error_description }})" />
+                        wire:model="error_description" placeholder="({{ $order->error_description }})" />
             <x-input-error for="error_description" class="mt-2" />
 
             <div>
                 <x-label class="inline-block" for="error_to_client" value="{{ __('Error for client') }}" />
                 <x-checkbox type="text" class="mt-1"
                             id="error_to_client" name="error_to_client"
-                            wire:model.defer="error_to_client" />
+                            wire:model="error_to_client" />
                 <x-input-error for="error_to_client" class="mt-2" />
             </div>
 

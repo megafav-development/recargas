@@ -8,7 +8,7 @@
     </div>
 
     <!-- Delete User Confirmation Modal -->
-    <x-dialog-modal style="top:auto" wire:model="creatingReceiptType">
+    <x-dialog-modal style="top:auto" wire:model.live="creatingReceiptType">
         <x-slot name="title">
             {{ __('Create Receipt Type') }}
         </x-slot>
@@ -19,7 +19,7 @@
                 <x-input type="text" class="mt-1 block w-3/4"
                             placeholder="{{ __('Label') }}"
                             x-ref="label"
-                            wire:model.defer="label"
+                            wire:model="label"
                             wire:keydown.enter="createReceiptType" />
 
                 <x-input-error for="label" class="mt-2" />

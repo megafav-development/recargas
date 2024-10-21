@@ -8,7 +8,7 @@
     </div>
 
     <!-- Delete User Confirmation Modal -->
-    <x-dialog-modal wire:model="creatingMerchant">
+    <x-dialog-modal wire:model.live="creatingMerchant">
         <x-slot name="title">
             {{ __('Create Merchant') }}
         </x-slot>
@@ -19,7 +19,7 @@
                 <x-input type="text" class="mt-1 block w-3/4"
                             placeholder="{{ __('Name') }}"
                             x-ref="name"
-                            wire:model.defer="name"
+                            wire:model="name"
                             wire:keydown.enter="createMerchant" />
 
                 <x-input-error for="name" class="mt-2" />

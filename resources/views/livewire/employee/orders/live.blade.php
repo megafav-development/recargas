@@ -23,7 +23,7 @@
         </table>
     </div>
 
-    <x-dialog-modal wire:model="showingOrder">
+    <x-dialog-modal wire:model.live="showingOrder">
         <x-slot name="title">
             {{ __('Order') }} {{$order_id}}
         </x-slot>
@@ -62,11 +62,11 @@
                         <x-input type="text" class="mt-1 block w-3/4"
                                     placeholder="{{ __('Receipt') }}"
                                     x-ref="receipt"
-                                    wire:model.defer="receipt" />
+                                    wire:model="receipt" />
 
                         <x-input-error for="receipt" class="mt-2" />
 
-                        <x-select wire:model.defer="product_cost" id="product_cost" name="product_cost" class="mt-1 block w-3/4" >
+                        <x-select wire:model="product_cost" id="product_cost" name="product_cost" class="mt-1 block w-3/4" >
                             @if (!$default_currency)
                                 <option></option>
                             @endif
@@ -90,7 +90,7 @@
                         <x-input type="text" class="mt-1 block w-3/4"
                                     placeholder="{{ __('Error description') }}"
                                     x-ref="error_description"
-                                    wire:model.defer="error_description" />
+                                    wire:model="error_description" />
 
                         <x-input-error for="error_description" class="mt-2" />
 
@@ -98,7 +98,7 @@
                             <x-label class="inline-block" for="error_to_client" value="{{ __('Error for client') }}" />
                             <x-checkbox type="text" class="mt-1"
                                         id="error_to_client" name="error_to_client"
-                                        wire:model.defer="error_to_client" />
+                                        wire:model="error_to_client" />
                             <x-input-error for="error_to_client" class="mt-2" />
                         </div>
 

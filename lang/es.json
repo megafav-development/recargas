@@ -173,5 +173,7 @@
     "Recovery Code" : "Código de recuperación",
     "Use an authentication code" : "Utilizar código de 2 fases",
     "The provided two factor recovery code was invalid." : "El código de recuperación de dos factores proporcionado no es válido.",
-    "The provided two factor authentication code was invalid." : "El código de dos fases proporcionado no es válido."
+    "The provided two factor authentication code was invalid." : "El código de dos fases proporcionado no es válido.",
+    "Create": "Crear",
+    "New": "Nuevo"
 }

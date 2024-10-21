@@ -4,7 +4,7 @@
         {{ __('Edit') }}
     </x-button>
 
-    <x-dialog-modal wire:model="showModal">
+    <x-dialog-modal wire:model.live="showModal">
         <x-slot name="title">
             {{ __('Edit Product Group') }}
         </x-slot>
@@ -15,14 +15,14 @@
                 <x-input type="text" class="mt-1 block w-3/4"
                             placeholder="{{ __('Name') }}"
                             x-ref="name"
-                            wire:model.defer="name"
+                            wire:model="name"
                             wire:keydown.enter="updateProductGroup" />
 
                 <x-input-error for="name" class="mt-2" />
             </div>
 
             <div class="mt-4">
-                <x-select  wire:model.defer="currency_code" id="currency_code" name="currency_code" class="mt-1 block w-3/4" >
+                <x-select  wire:model="currency_code" id="currency_code" name="currency_code" class="mt-1 block w-3/4" >
                     <option></option>
                     @foreach ($currencies as $currency)
                         <option value="{{$currency->code}}">{{$currency->name}}</option>

@@ -89,7 +89,6 @@ class Update extends Component
         }
 
         $this->user->two_factor_secret = null;
-        $this->user->two_factor_confirmed_at = null;
         $this->user->save();
 
         $this->refreshModel();

@@ -93,7 +93,13 @@ return [
     'not_in'               => 'El campo :attribute seleccionado es inválido.',
     'not_regex'            => 'El formato del campo :attribute es inválido.',
     'numeric'              => 'El campo :attribute debe ser un número.',
-    'password'             => 'La contraseña es incorrecta.',
+    'password' => [
+        'letters' => 'La :attribute debe contener al menos una letra.',
+        'mixed' => 'La :attribute debe contener al menos una minúscula y una mayúscula.',
+        'numbers' => 'La :attribute debe contener al menos un númbero.',
+        'symbols' => 'La :attribute debe contener al menos un símbolo.',
+        'uncompromised' => 'La :attribute fue filtrada. Por favor eliga otra :attribute.',
+    ],
     'present'              => 'El campo :attribute debe estar presente.',
     'regex'                => 'El formato del campo :attribute es inválido.',
     'required'             => 'El campo :attribute es obligatorio.',
@@ -149,6 +155,8 @@ return [
     | of "email". This simply helps us make messages a little cleaner.
     |
     */
-
+    'attributes' => [
+        'password' => 'contraseña'
+    ]
 
 ];

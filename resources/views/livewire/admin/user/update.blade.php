@@ -26,7 +26,8 @@
                     {{ __('Yes') }}
                     <div>
                         <x-danger-button
-                            wire:click="$dispatch('confirmDisable2FA')">
+                            wire:click="disable2FA"
+                            wire:confirm="Está seguro que desea desactivar 2FA para este usuario?">
                             {{ __('Disable 2FA') }}
                         </x-danger-button>
                     </div>
@@ -79,10 +80,3 @@
     </x-form-section2>
 
 </div>
-<script>
-    window.addEventListener('confirm-disable-2fa', event => {
-        if (confirm("Está seguro que queire desactivar 2FA para este usuario?")) {
-            @this.disable2FA();
-        }
-    });
-</script>

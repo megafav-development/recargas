@@ -41,8 +41,8 @@ class Update extends Component
         $this->credit = $merchant->credit;
         $this->api_key = $merchant->api_key;
         $this->api_secret = $merchant->api_secret;
-        $this->is_active = $merchant->is_active;
-        $this->is_free = $merchant->is_free;
+        $this->is_active = $merchant->is_active == true;
+        $this->is_free = $merchant->is_free == true;
     }
 
     public function updateMerchant() {

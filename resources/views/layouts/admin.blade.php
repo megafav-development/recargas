@@ -45,11 +45,9 @@
 
         <script>
             window.addEventListener('toastr:info', event => {
-                console.log(event);
                 toastr.info(event.detail[0]?.message);
             });
             window.addEventListener('toastr:success', event => {
-                console.log(event);
                 toastr.success(event.detail[0]?.message);
             });
             window.addEventListener('toastr:error', event => {

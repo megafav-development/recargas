@@ -123,7 +123,7 @@
 
         const interval = setInterval(function() {
             console.log('10 seconds');
-            Livewire.emit('refreshLiveOrders')
+            Livewire.dispatch('refreshLiveOrders')
         }, 10000);
 
         // function chooseCost() {

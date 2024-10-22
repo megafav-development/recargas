@@ -63,7 +63,12 @@
             var merchant= $('#merchant').val();
             var user= $('#user').val();
 
-            Livewire.emit('getData', date1, date2, merchant, user);
+            Livewire.dispatch('getData', {
+                'from': date1,
+                'to': date2,
+                'merchant_id': merchant,
+                'user_id': user
+            });
         }
     </script>
 

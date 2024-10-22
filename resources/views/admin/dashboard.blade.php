@@ -59,9 +59,9 @@
     </div>
 
     <!-- Charting library -->
-    <script src="https://unpkg.com/chart.js@^2.9.3/dist/Chart.min.js"></script>
+    {{-- <script src="https://unpkg.com/chart.js@^2.9.3/dist/Chart.min.js"></script> --}}
     <!-- Chartisan -->
-    <script src="https://unpkg.com/@chartisan/chartjs@^2.1.0/dist/chartisan_chartjs.umd.js"></script>
+    {{-- <script src="https://unpkg.com/@chartisan/chartjs@^2.1.0/dist/chartisan_chartjs.umd.js"></script> --}}
 
     <script>
 
@@ -110,7 +110,12 @@
             //     url: url2
             // });
 
-            Livewire.emit('getData', date1, date2, merchant, user);
+            Livewire.dispatch('getData', {
+                'from': date1,
+                'to': date2,
+                'merchant_id': merchant,
+                'user_id': user
+            });
         }
 
     </script>

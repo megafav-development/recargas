@@ -24,7 +24,7 @@ class EditProductCost extends Component
 
     public function openModal() {
         $this->amount = $this->cost->amount;
-        $this->is_active = $this->cost->is_active;
+        $this->is_active = $this->cost->is_active == true;
         $this->showModal = true;
     }
 

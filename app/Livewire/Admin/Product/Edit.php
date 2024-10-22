@@ -32,7 +32,7 @@ class Edit extends Component
         $this->product = $product;
 
         $this->name = $this->product->name;
-        $this->is_active = $this->product->is_active;
+        $this->is_active = $this->product->is_active == true;
         $this->code = $this->product->code;
         $default_cost = ProductCost::where('product_id', '=', $product->id)
         ->where('is_default', '=', true)

@@ -74,7 +74,10 @@
             //     url: url1
             // });
 
-            Livewire.emit('getData', date1, date2);
+            Livewire.dispatch('getData', {
+                'from': date1,
+                'to': date2,
+            });
         }
 
     </script>

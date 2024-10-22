@@ -30,7 +30,7 @@ class Update extends Component
         ];
     }
 
-    protected $listeners = ['refreshUser' => 'refreshModel', 'confirmDisable2FA' => 'confirmDisable2FA'];
+    protected $listeners = ['refreshUser' => 'refreshModel'];
 
     public function refreshModel() {
         $this->user->refresh();
@@ -42,7 +42,7 @@ class Update extends Component
         $this->user = $user;
         $this->name = $user->name;
         $this->email = $user->email;
-        $this->is_active = $user->is_active;
+        $this->is_active = $user->is_active == true;
         $this->has_2fa = !empty($user->two_factor_secret);
         if (!empty($user->created_at)) {
             $this->created_at = $user->created_at->format('d/m/Y H:i');
@@ -52,11 +52,6 @@ class Update extends Component
         }
         $this->role = $user->role;
         $this->logged_in = $user->logged_in;
-    }
-
-    public function confirmDisable2FA()
-    {
-        $this->dispatch('confirm-disable-2fa');
     }
 
     public function updateUser() {
@@ -94,6 +89,7 @@ class Update extends Component
         }
 
         $this->user->two_factor_secret = null;
+        $this->user->two_factor_confirmed_at = null;
         $this->user->save();
 
         $this->refreshModel();

@@ -13,7 +13,6 @@ use App\Models\Currency;
 
 class Costs extends Component
 {
-
     use AuthorizesRequests;
 
     public $products = [];

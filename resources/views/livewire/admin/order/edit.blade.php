@@ -108,7 +108,7 @@
             <x-label for="error_description" value="{{ __('Error description') }}" />
             <x-input type="text" class="mt-1 block w-full"
                         id="error_description" name="error_description"
-                        wire:model="error_description" placeholder="({{ $order->error_description }})" />
+                        wire:model="error_description" placeholder="{{ $order->error_description }}" />
             <x-input-error for="error_description" class="mt-2" />
 
             <div>

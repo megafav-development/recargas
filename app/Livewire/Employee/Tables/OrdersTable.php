@@ -21,6 +21,7 @@ class OrdersTable extends DataTableComponent
     {
         $this->setPrimaryKey('id');
         $this->setDefaultSort('id', 'desc');
+        $this->setSearchPlaceholder('ID Externo');
         if (Auth::user()->cannot('viewAny', Order::class)) {
             abort(401);
         }
@@ -56,47 +57,47 @@ class OrdersTable extends DataTableComponent
 
     public function filters() : array
     {
+        $products = Product::query()
+            ->orderBy('name', 'desc')
+            ->pluck('name', 'id')
+            ->all();
+        $products = ['' => 'Todos'] + $products;
+
+        $order_status = Order::STATUS_LABELS;
+        $order_status = ['' => 'Todos'] + $order_status;
+
+        $employees = User::query()
+            ->whereIn('role', [User::ROLES['EMPLOYEE'], User::ROLES['MANAGER']])
+            ->orderBy('name', 'desc')
+            ->pluck('name', 'id')
+            ->all();
+        $employees = ['' => 'Todos'] + $employees;
+
+        $merchants = Merchant::query()
+            ->orderBy('name', 'desc')
+            ->pluck('name', 'id')
+            ->all();
+        $merchants = ['' => 'Todos'] + $merchants;
+
         return [
             SelectFilter::make(trans('Product'))
-                ->options(
-                        Product::query()
-                        ->orderBy('name')
-                        ->get()
-                        ->keyBy('id')
-                        ->map(fn($product) => $product->name)
-                        ->toArray()
-                )->filter(function(Builder $builder, string $value) {
-                    if (!empty($value))
-                    $builder->where('products.id', '=', $value);
+                ->options($products)
+                ->filter(function(Builder $builder, string $value) {
+                    $builder->where('product.id', '=', $value);
             }),
             SelectFilter::make(trans('Status'))
-                ->options(
-                    array_merge(['' => 'Todos'],
-                    Order::STATUS_LABELS)
-                )->filter(function(Builder $builder, string $value) {
+                ->options($order_status)
+                ->filter(function(Builder $builder, string $value) {
                     $builder->where('status', '=', $value);
                 }),
             SelectFilter::make(trans('Employee'))
-                ->options(
-                    User::query()
-                        ->whereIn('role', [User::ROLES['EMPLOYEE'], User::ROLES['MANAGER']])
-                        ->orderBy('name')
-                        ->get()
-                        ->keyBy('id')
-                        ->map(fn($user) => $user->name)
-                        ->toArray()
-                )->filter(function(Builder $builder, string $value) {
+                ->options($employees)
+                ->filter(function(Builder $builder, string $value) {
                     $builder->where('employee_id', '=', $value);
                 }),
             SelectFilter::make(trans('Merchant'))
-                ->options(
-                    Merchant::query()
-                        ->orderBy('name')
-                        ->get()
-                        ->keyBy('id')
-                        ->map(fn($merchant) => $merchant->name)
-                        ->toArray()
-                )->filter(function(Builder $builder, string $value) {
+                ->options($merchants)
+                ->filter(function(Builder $builder, string $value) {
                     $builder->where('merchant_id', '=', $value);
                 })
         ];

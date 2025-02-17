@@ -26,15 +26,22 @@ class TelescopeServiceProvider extends TelescopeApplicationServiceProvider
                 return true;
             }
 
-            return $entry->hasMonitoredTag() ||
+            return $entry->isReportableException() ||
+                   $entry->isFailedRequest() ||
+                   $entry->isFailedJob() ||
+                   $entry->isScheduledTask() ||
+                   $entry->hasMonitoredTag() ||
                    $entry->type === EntryType::COMMAND ||
+                   $entry->type === EntryType::NOTIFICATION ||
+                   $entry->type === EntryType::MAIL ||
                    $entry->type === EntryType::JOB ||
                    $entry->type === EntryType::REDIS ||
                    $entry->type === EntryType::LOG ||
                    $entry->type === EntryType::EXCEPTION ||
                    $entry->type === EntryType::SCHEDULED_TASK ||
                    $entry->type === EntryType::REQUEST ||
-                   $entry->type === EntryType::CLIENT_REQUEST;
+                   $entry->type === EntryType::CLIENT_REQUEST ||
+                   $entry->type === EntryType::QUERY;
         });
     }
 

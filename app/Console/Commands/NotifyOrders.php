@@ -30,10 +30,10 @@ class NotifyOrders extends Command
      */
     public function handle()
     {
-        $limit_date = now()->subDays(7);
+        $limit_date = now()->subDays(7)->startOfDay();
 
         $orders = Order::where('notify', '=', true)
-            ->whereDate('created_at', '>', $limit_date)
+            ->where('created_at', '>=', $limit_date)
             ->get();
 
         $this->withProgressBar($orders, function ($order) {

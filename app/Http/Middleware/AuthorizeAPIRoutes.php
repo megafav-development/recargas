@@ -80,7 +80,7 @@ class AuthorizeAPIRoutes
 
             $gen_hmac = hash_hmac('sha256', $hmac_content, $merchant->api_secret);
 
-            if ($gen_hmac !== $hmac) {
+            if (! hash_equals($gen_hmac, $hmac)) {
                 return ApiErrorResponse::getResponse(6);
             }
 

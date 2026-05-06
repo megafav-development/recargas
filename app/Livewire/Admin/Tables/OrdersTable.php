@@ -2,106 +2,87 @@
 
 namespace App\Livewire\Admin\Tables;
 
-use Rappasoft\LaravelLivewireTables\DataTableComponent;
-use Rappasoft\LaravelLivewireTables\Views\Column;
+use App\Models\Merchant;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
-use App\Models\Merchant;
-use Illuminate\Database\Eloquent\Builder;
-use Rappasoft\LaravelLivewireTables\Views\Filters\SelectFilter;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Actions\Concerns\InteractsWithActions;
+use Filament\Actions\Contracts\HasActions;
+use Filament\Forms\Concerns\InteractsWithForms;
+use Filament\Forms\Contracts\HasForms;
+use Filament\Tables\Concerns\InteractsWithTable;
+use Filament\Tables\Contracts\HasTable;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Table;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\View\View;
+use Livewire\Component;
 
-class OrdersTable extends DataTableComponent
+class OrdersTable extends Component implements HasActions, HasForms, HasTable
 {
-    protected $model = Order::class;
+    use InteractsWithActions;
+    use InteractsWithForms;
+    use InteractsWithTable;
 
-
-    public function configure(): void
+    public function table(Table $table): Table
     {
-        $this->setPrimaryKey('id');
-        $this->setDefaultSort('id', 'desc');
-        $this->setSearchPlaceholder('ID Externo');
         if (Auth::user()->cannot('viewAny', Order::class)) {
             abort(401);
         }
+
+        return $table
+            ->query(Order::query())
+            ->defaultSort('id', 'desc')
+            ->columns([
+                TextColumn::make('id')
+                    ->sortable()
+                    ->url(fn(Order $record): string => route('admin.orders.show', $record->id)),
+                TextColumn::make('product.name')
+                    ->sortable(),
+                TextColumn::make('merchant.name')
+                    ->sortable(),
+                TextColumn::make('employee.name')
+                    ->sortable(),
+                TextColumn::make('external_id')
+                    ->sortable()
+                    ->searchable(),
+                TextColumn::make('status')
+                    ->sortable()
+                    ->formatStateUsing(fn($state): string => trans(Order::STATUS_LABELS[$state])),
+                TextColumn::make('created_at')
+                    ->sortable(),
+            ])
+            ->filters([
+                SelectFilter::make('product_id')
+                    ->label(trans('Product'))
+                    ->options(
+                        Product::query()->orderBy('name', 'desc')->pluck('name', 'id')->prepend('Todos', '')
+                    ),
+                SelectFilter::make('status')
+                    ->label(trans('Status'))
+                    ->options(
+                        collect(Order::STATUS_LABELS)->prepend('Todos', '')->all()
+                    ),
+                SelectFilter::make('employee_id')
+                    ->label(trans('Employee'))
+                    ->options(
+                        User::query()
+                            ->whereIn('role', [User::ROLES['EMPLOYEE'], User::ROLES['MANAGER']])
+                            ->orderBy('name', 'desc')
+                            ->pluck('name', 'id')
+                            ->prepend('Todos', '')
+                    ),
+                SelectFilter::make('merchant_id')
+                    ->label(trans('Merchant'))
+                    ->options(
+                        Merchant::query()->orderBy('name', 'desc')->pluck('name', 'id')->prepend('Todos', '')
+                    ),
+            ]);
     }
 
-    public function columns(): array
+    public function render(): View
     {
-        return [
-            Column::make(trans("Id"), "id")
-                ->format(function($value, $row, Column $column) {
-                    return '<a href="' . route('admin.orders.show', $row->id) . '" >'.$row->id . '</a>';
-                })
-                ->html()
-                ->sortable(),
-            Column::make(trans("Product"), "product.name")
-                ->sortable(),
-            Column::make(trans("Merchant"), "merchant.name")
-                ->sortable(),
-            Column::make(trans("Employee"), "employee.name")
-                ->sortable(),
-            Column::make(trans("External Id"), "external_id")
-                ->searchable()
-                ->sortable(),
-            Column::make(trans("Status"), "status")
-                ->sortable()
-                ->format(function($value, $row, Column $column) {
-                    return trans(Order::STATUS_LABELS[$value]);
-                }),
-            Column::make(trans("Created at"), "created_at")
-                ->sortable(),
-        ];
+        return view('livewire.admin.tables.orders-table');
     }
-
-    public function filters() : array
-    {
-        $products = Product::query()
-            ->orderBy('name', 'desc')
-            ->pluck('name', 'id')
-            ->all();
-        $products = ['' => 'Todos'] + $products;
-
-        $order_status = Order::STATUS_LABELS;
-        $order_status = ['' => 'Todos'] + $order_status;
-
-        $employees = User::query()
-            ->whereIn('role', [User::ROLES['EMPLOYEE'], User::ROLES['MANAGER']])
-            ->orderBy('name', 'desc')
-            ->pluck('name', 'id')
-            ->all();
-        $employees = ['' => 'Todos'] + $employees;
-
-        $merchants = Merchant::query()
-            ->orderBy('name', 'desc')
-            ->pluck('name', 'id')
-            ->all();
-        $merchants = ['' => 'Todos'] + $merchants;
-
-        return [
-            SelectFilter::make(trans('Product'))
-                ->options($products)
-                ->filter(function(Builder $builder, string $value) {
-                    $builder->where('product.id', '=', $value);
-            }),
-            SelectFilter::make(trans('Status'))
-                ->options($order_status)
-                ->filter(function(Builder $builder, string $value) {
-                    $builder->where('status', '=', $value);
-                }),
-            SelectFilter::make(trans('Employee'))
-                ->options($employees)
-                ->filter(function(Builder $builder, string $value) {
-                    $builder->where('employee_id', '=', $value);
-                }),
-            SelectFilter::make(trans('Merchant'))
-                ->options($merchants)
-                ->filter(function(Builder $builder, string $value) {
-                    $builder->where('merchant_id', '=', $value);
-                })
-        ];
-
-    }
-
 }

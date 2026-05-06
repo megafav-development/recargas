@@ -2,36 +2,45 @@
 
 namespace App\Livewire\Admin\Tables;
 
-use Illuminate\Database\Eloquent\Builder;
-use Rappasoft\LaravelLivewireTables\DataTableComponent;
-use Rappasoft\LaravelLivewireTables\Views\Column;
 use App\Models\ReceiptType;
-use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Actions\Concerns\InteractsWithActions;
+use Filament\Actions\Contracts\HasActions;
+use Filament\Forms\Concerns\InteractsWithForms;
+use Filament\Forms\Contracts\HasForms;
+use Filament\Tables\Concerns\InteractsWithTable;
+use Filament\Tables\Contracts\HasTable;
+use Filament\Tables\Table;
+use Illuminate\View\View;
+use Livewire\Attributes\On;
+use Livewire\Component;
 
-class ReceiptTypeTable extends DataTableComponent
+class ReceiptTypeTable extends Component implements HasActions, HasForms, HasTable
 {
+    use InteractsWithActions;
+    use InteractsWithForms;
+    use InteractsWithTable;
 
-    use AuthorizesRequests;
+    #[On('newReceiptType')]
+    public function refresh(): void {}
 
-    protected $model = ReceiptType::class;
-
-    public function configure(): void
+    public function table(Table $table): Table
     {
         $this->authorize('viewAny', ReceiptType::class);
-        $this->setPrimaryKey('id');
-        $this->setSearchDisabled();
+
+        return $table
+            ->query(ReceiptType::query())
+            ->searchable(false)
+            ->columns([
+                TextColumn::make('id')
+                    ->sortable(),
+                TextColumn::make('label')
+                    ->sortable(),
+            ]);
     }
 
-    protected $listeners = ['newReceiptType' => '$refresh'];
-
-    public function columns(): array
+    public function render(): View
     {
-        return [
-            Column::make(trans("Id"), "id")
-                ->sortable(),
-            Column::make(trans("Label"), "label")
-                ->sortable(),
-        ];
+        return view('livewire.admin.tables.receipt-type-table');
     }
-
 }

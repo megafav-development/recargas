@@ -15,6 +15,8 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
 
         <!-- Styles -->
+        <link rel="stylesheet" href="{{ asset('css/filament/filament/app.css') }}">
+        @filamentStyles
         @livewireStyles
         @stack('styles')
     </head>
@@ -41,6 +43,7 @@
 
         @stack('modals')
 
+        @filamentScripts
         @livewireScripts
 
         <script>

@@ -2,57 +2,61 @@
 
 namespace App\Livewire\Admin\Tables;
 
-use Rappasoft\LaravelLivewireTables\DataTableComponent;
-use Rappasoft\LaravelLivewireTables\Views\Column;
 use App\Models\Order;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Actions\Concerns\InteractsWithActions;
+use Filament\Actions\Contracts\HasActions;
+use Filament\Forms\Concerns\InteractsWithForms;
+use Filament\Forms\Contracts\HasForms;
+use Filament\Tables\Concerns\InteractsWithTable;
+use Filament\Tables\Contracts\HasTable;
+use Filament\Tables\Table;
+use Illuminate\View\View;
+use Livewire\Component;
 
-class MerchantOrdersTable extends DataTableComponent
+class MerchantOrdersTable extends Component implements HasActions, HasForms, HasTable
 {
-    use AuthorizesRequests;
+    use InteractsWithActions;
+    use InteractsWithForms;
+    use InteractsWithTable;
 
-    protected $model = Order::class;
+    public int $merchant_id;
 
-    public $merchant_id;
-
-    public function configure(): void
+    public function table(Table $table): Table
     {
         $this->authorize('viewAny', Order::class);
-        $this->setPrimaryKey('id');
-        $this->setDefaultSort('id', 'desc');
+
+        return $table
+            ->query(
+                Order::query()->where('orders.merchant_id', '=', $this->merchant_id)
+            )
+            ->defaultSort('id', 'desc')
+            ->columns([
+                TextColumn::make('id')
+                    ->sortable(),
+                TextColumn::make('client_name')
+                    ->sortable()
+                    ->searchable(),
+                TextColumn::make('client_email')
+                    ->sortable()
+                    ->searchable(),
+                TextColumn::make('product.name')
+                    ->sortable()
+                    ->searchable(),
+                TextColumn::make('service_user_id')
+                    ->label(trans('User Id'))
+                    ->sortable()
+                    ->searchable(),
+                TextColumn::make('status')
+                    ->sortable()
+                    ->formatStateUsing(fn($state): string => trans(Order::STATUS_LABELS[$state])),
+                TextColumn::make('created_at')
+                    ->sortable(),
+            ]);
     }
 
-    public function columns(): array
+    public function render(): View
     {
-        return [
-            Column::make(trans("Id"), "id")
-                ->sortable(),
-            Column::make(trans("Client Name"), "client_name")
-                ->searchable()
-                ->sortable(),
-            Column::make(trans("Client Email"), "client_email")
-                ->searchable()
-                ->sortable(),
-            Column::make(trans("Product"), "product.name")
-                ->searchable()
-                ->sortable(),
-            Column::make(trans("User Id"), "service_user_id")
-                ->searchable()
-                ->sortable(),
-            Column::make(trans("Status"), "status")
-                ->sortable()
-                ->format(function($value, $row, Column $column) {
-                    return trans(Order::STATUS_LABELS[$value]);
-                }),
-            Column::make(trans("Created at"), "created_at")
-                ->sortable(),
-        ];
-    }
-
-    public function builder(): Builder
-    {
-        return Order::query()
-            ->where('orders.merchant_id', '=', $this->merchant_id);
+        return view('livewire.admin.tables.merchant-orders-table');
     }
 }

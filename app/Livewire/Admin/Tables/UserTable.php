@@ -2,62 +2,60 @@
 
 namespace App\Livewire\Admin\Tables;
 
-use Illuminate\Database\Eloquent\Builder;
-use Rappasoft\LaravelLivewireTables\DataTableComponent;
-use Rappasoft\LaravelLivewireTables\Views\Column;
 use App\Models\User;
-use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Actions\Concerns\InteractsWithActions;
+use Filament\Actions\Contracts\HasActions;
+use Filament\Forms\Concerns\InteractsWithForms;
+use Filament\Forms\Contracts\HasForms;
+use Filament\Tables\Concerns\InteractsWithTable;
+use Filament\Tables\Contracts\HasTable;
+use Filament\Tables\Table;
+use Illuminate\View\View;
+use Livewire\Attributes\On;
+use Livewire\Component;
 
-class UserTable extends DataTableComponent
+class UserTable extends Component implements HasActions, HasForms, HasTable
 {
+    use InteractsWithActions;
+    use InteractsWithForms;
+    use InteractsWithTable;
 
-    use AuthorizesRequests;
+    #[On('newUser')]
+    public function refresh(): void {}
 
-    protected $model = User::class;
-
-    public function configure(): void
+    public function table(Table $table): Table
     {
         $this->authorize('viewAny', User::class);
-        $this->setPrimaryKey('id');
+
+        return $table
+            ->query(
+                User::query()
+                    ->select('id', 'name', 'created_at', 'updated_at', 'role', 'two_factor_secret')
+                    ->where('id', '!=', auth()->id())
+            )
+            ->defaultSort('id', 'desc')
+            ->columns([
+                TextColumn::make('name')
+                    ->sortable()
+                    ->searchable()
+                    ->url(fn(User $record): string => route('admin.users.show', $record->id)),
+                TextColumn::make('role')
+                    ->sortable()
+                    ->formatStateUsing(fn($state): string => trans(User::ROLE_LABELS[$state])),
+                TextColumn::make('two_factor_secret')
+                    ->label(trans('2FA'))
+                    ->sortable()
+                    ->formatStateUsing(fn($state): string => empty($state) ? trans('Disabled') : trans('Enabled')),
+                TextColumn::make('created_at')
+                    ->sortable(),
+                TextColumn::make('updated_at')
+                    ->sortable(),
+            ]);
     }
 
-    protected $listeners = ['newUser' => '$refresh'];
-
-    public function columns(): array
+    public function render(): View
     {
-        return [
-            Column::make(trans("Name"), "name")
-                ->sortable()
-                ->searchable()
-                ->format(function($value, $row, Column $column) {
-                    return '<a href="' . route('admin.users.show', $row->id) . '" >'.$row->name . '</a>';
-                })
-                ->html(),
-            Column::make(trans("Role"), "role")
-                ->format(
-                    fn($value, $row, Column $column) => trans(User::ROLE_LABELS[$value])
-                )
-                ->sortable(),
-            Column::make(trans("2FA"), "two_factor_secret")
-                ->sortable()
-                ->format(function($value, $row, Column $column) {
-                    if (empty($value)) {
-                        return trans('Disabled');
-                    }
-                    return trans('Enabled');
-                }),
-            Column::make(trans("Created at"), "created_at")
-                ->sortable(),
-            Column::make(trans("Updated at"), "updated_at")
-                ->sortable(),
-        ];
+        return view('livewire.admin.tables.user-table');
     }
-
-    public function builder(): Builder
-    {
-        return User::query()
-            ->select('id', 'name', 'created_at', 'updated_at', 'role')
-            ->where('id', '!=', auth()->user()->id);
-    }
-
 }

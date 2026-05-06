@@ -58,15 +58,15 @@
                     {{-- <div class="font-bold" >{{ __('Status') }}</div>
                     <div>{{$status}}</div> --}}
 
-                    <div class="mt-4" x-data="{}">
-                        <x-input type="text" class="mt-1 block w-3/4"
+                    <div class="mt-4">
+                        <x-input type="text" class="mt-1 block w-full"
                                     placeholder="{{ __('Receipt') }}"
                                     x-ref="receipt"
                                     wire:model="receipt" />
 
                         <x-input-error for="receipt" class="mt-2" />
 
-                        <x-select wire:model="product_cost" id="product_cost" name="product_cost" class="mt-1 block w-3/4" >
+                        <x-select wire:model="product_cost" id="product_cost" name="product_cost" class="mt-1 block w-full" >
                             @if (!$default_currency)
                                 <option></option>
                             @endif
@@ -86,8 +86,10 @@
                         </x-button>
                     </div>
 
+                    <hr class="my-4">
+
                     <div class="mt-4" x-data="{}">
-                        <x-input type="text" class="mt-1 block w-3/4"
+                        <x-input type="text" class="mt-1 block w-full"
                                     placeholder="{{ __('Error description') }}"
                                     x-ref="error_description"
                                     wire:model="error_description" />
@@ -111,10 +113,9 @@
         </x-slot>
 
         <x-slot name="footer">
-            {{-- <x-secondary-button wire:click="$toggle('showingOrder')" wire:loading.attr="disabled">
+            <x-secondary-button wire:click="$toggle('showingOrder')" wire:loading.attr="disabled">
                 {{ __('Cancel') }}
-            </x-secondary-button> --}}
-
+            </x-secondary-button>
         </x-slot>
     </x-dialog-modal>
 

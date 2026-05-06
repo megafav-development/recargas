@@ -2,48 +2,49 @@
 
 namespace App\Livewire\Admin\Tables;
 
-use Illuminate\Database\Eloquent\Builder;
-use Rappasoft\LaravelLivewireTables\DataTableComponent;
-use Rappasoft\LaravelLivewireTables\Views\Column;
 use App\Models\ProductGroup;
-use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Actions\Concerns\InteractsWithActions;
+use Filament\Actions\Contracts\HasActions;
+use Filament\Forms\Concerns\InteractsWithForms;
+use Filament\Forms\Contracts\HasForms;
+use Filament\Tables\Concerns\InteractsWithTable;
+use Filament\Tables\Contracts\HasTable;
+use Filament\Tables\Table;
+use Illuminate\View\View;
+use Livewire\Attributes\On;
+use Livewire\Component;
 
-class ProductGroupTable extends DataTableComponent
+class ProductGroupTable extends Component implements HasActions, HasForms, HasTable
 {
+    use InteractsWithActions;
+    use InteractsWithForms;
+    use InteractsWithTable;
 
-    use AuthorizesRequests;
+    #[On('newProductGroup')]
+    public function refresh(): void {}
 
-    protected $model = ProductGroup::class;
-
-    public function configure(): void
+    public function table(Table $table): Table
     {
         $this->authorize('viewAny', ProductGroup::class);
-        $this->setPrimaryKey('id');
-        $this->setDefaultSort('id', 'desc');
+
+        return $table
+            ->query(
+                ProductGroup::query()->select('name', 'created_at', 'id')
+            )
+            ->defaultSort('id', 'desc')
+            ->columns([
+                TextColumn::make('name')
+                    ->sortable()
+                    ->searchable()
+                    ->url(fn(ProductGroup $record): string => route('admin.product-groups.show', $record->id)),
+                TextColumn::make('created_at')
+                    ->sortable(),
+            ]);
     }
 
-    protected $listeners = ['newProductGroup' => '$refresh'];
-
-    public function columns(): array
+    public function render(): View
     {
-        return [
-            Column::make(trans("Name"), "name")
-                ->sortable()
-                ->searchable()
-                ->format(function($value, $row, Column $column) {
-                    return '<a href="' . route('admin.product-groups.show', $row->id) . '" >'.$row->name . '</a>';
-                })
-                ->html(),
-            Column::make(trans("Created at"), "created_at")
-                ->sortable(),
-        ];
+        return view('livewire.admin.tables.product-group-table');
     }
-
-    public function builder(): Builder
-    {
-        return ProductGroup::query()
-            ->select('name', 'created_at', 'id');
-    }
-
-
 }

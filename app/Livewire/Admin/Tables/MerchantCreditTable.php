@@ -2,54 +2,57 @@
 
 namespace App\Livewire\Admin\Tables;
 
-use Illuminate\Database\Eloquent\Builder;
-use Rappasoft\LaravelLivewireTables\DataTableComponent;
-use Rappasoft\LaravelLivewireTables\Views\Column;
 use App\Models\Credit;
-use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Actions\Concerns\InteractsWithActions;
+use Filament\Actions\Contracts\HasActions;
+use Filament\Forms\Concerns\InteractsWithForms;
+use Filament\Forms\Contracts\HasForms;
+use Filament\Tables\Concerns\InteractsWithTable;
+use Filament\Tables\Contracts\HasTable;
+use Filament\Tables\Table;
+use Illuminate\View\View;
+use Livewire\Component;
 
-class MerchantCreditTable extends DataTableComponent
+class MerchantCreditTable extends Component implements HasActions, HasForms, HasTable
 {
+    use InteractsWithActions;
+    use InteractsWithForms;
+    use InteractsWithTable;
 
-    use AuthorizesRequests;
+    public int $merchant_id;
 
-    protected $model = Credit::class;
-    public $merchant_id;
-
-    public function configure(): void
+    public function table(Table $table): Table
     {
         $this->authorize('viewAny', Credit::class);
-        $this->setPrimaryKey('id');
-        $this->setDefaultSort('id', 'desc');
-        $this->setSearchDisabled();
-        $this->setColumnSelectDisabled();
+
+        return $table
+            ->query(
+                Credit::query()->where('credits.merchant_id', '=', $this->merchant_id)
+            )
+            ->defaultSort('id', 'desc')
+            ->searchable(false)
+            ->columns([
+                TextColumn::make('id')
+                    ->sortable(),
+                TextColumn::make('amount')
+                    ->sortable(),
+                TextColumn::make('reference_code')
+                    ->sortable(),
+                TextColumn::make('link')
+                    ->sortable(),
+                TextColumn::make('description')
+                    ->sortable(),
+                TextColumn::make('receipt_type.label')
+                    ->label(trans('Receipt type'))
+                    ->sortable(),
+                TextColumn::make('created_at')
+                    ->sortable(),
+            ]);
     }
 
-    public function columns(): array
+    public function render(): View
     {
-        return [
-            Column::make(trans("Id"), "id")
-                ->sortable(),
-            Column::make(trans("Amount"), "amount")
-                ->sortable(),
-            Column::make(trans("Reference code"), "reference_code")
-                ->sortable(),
-            Column::make(trans("Link"), "link")
-                ->sortable(),
-            Column::make(trans("Description"), "description")
-                ->sortable(),
-            Column::make(trans("Receipt type"), "receipt_type.label")
-                ->sortable(),
-            Column::make(trans("Created at"), "created_at")
-                ->sortable()
-        ];
+        return view('livewire.admin.tables.merchant-credit-table');
     }
-
-    public function builder(): Builder
-    {
-        return Credit::query()
-            ->where('credits.merchant_id', '=', $this->merchant_id);
-    }
-
-
 }

@@ -2,51 +2,51 @@
 
 namespace App\Livewire\Admin\Tables;
 
-use Illuminate\Database\Eloquent\Builder;
-use Rappasoft\LaravelLivewireTables\DataTableComponent;
-use Rappasoft\LaravelLivewireTables\Views\Column;
 use App\Models\Merchant;
-use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Actions\Concerns\InteractsWithActions;
+use Filament\Actions\Contracts\HasActions;
+use Filament\Forms\Concerns\InteractsWithForms;
+use Filament\Forms\Contracts\HasForms;
+use Filament\Tables\Concerns\InteractsWithTable;
+use Filament\Tables\Contracts\HasTable;
+use Filament\Tables\Table;
+use Illuminate\View\View;
+use Livewire\Attributes\On;
+use Livewire\Component;
 
-class MerchantTable extends DataTableComponent
+class MerchantTable extends Component implements HasActions, HasForms, HasTable
 {
+    use InteractsWithActions;
+    use InteractsWithForms;
+    use InteractsWithTable;
 
-    use AuthorizesRequests;
+    #[On('newMerchant')]
+    public function refresh(): void {}
 
-    protected $model = Merchant::class;
-
-    public function configure(): void
+    public function table(Table $table): Table
     {
         $this->authorize('viewAny', Merchant::class);
-        $this->setPrimaryKey('id');
-        $this->setDefaultSort('id', 'desc');
+
+        return $table
+            ->query(
+                Merchant::query()->select('id', 'name', 'created_at', 'updated_at')
+            )
+            ->defaultSort('id', 'desc')
+            ->columns([
+                TextColumn::make('name')
+                    ->sortable()
+                    ->searchable()
+                    ->url(fn(Merchant $record): string => route('admin.merchants.show', $record->id)),
+                TextColumn::make('created_at')
+                    ->sortable(),
+                TextColumn::make('updated_at')
+                    ->sortable(),
+            ]);
     }
 
-    protected $listeners = ['newMerchant' => '$refresh'];
-
-    public function columns(): array
+    public function render(): View
     {
-        return [
-            Column::make(trans("Name"), "name")
-                ->sortable()
-                ->searchable()
-                ->format(function($value, $row, Column $column) {
-                    return '<a href="' . route('admin.merchants.show', $row->id) . '" >'.$row->name . '</a>';
-                })
-                ->html(),
-            Column::make(trans("Created at"), "created_at")
-                ->sortable(),
-            Column::make(trans("Updated at"), "updated_at")
-                ->sortable(),
-        ];
+        return view('livewire.admin.tables.merchant-table');
     }
-
-    public function builder(): Builder
-    {
-        return Merchant::query()
-            ->select('id', 'name', 'created_at', 'updated_at');
-    }
-
-
-
 }

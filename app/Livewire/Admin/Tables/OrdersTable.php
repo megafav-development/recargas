@@ -57,12 +57,12 @@ class OrdersTable extends Component implements HasActions, HasForms, HasTable
                 SelectFilter::make('product_id')
                     ->label(trans('Product'))
                     ->options(
-                        Product::query()->orderBy('name', 'desc')->pluck('name', 'id')->prepend('Todos', '')
+                        Product::query()->orderBy('name', 'desc')->pluck('name', 'id')
                     ),
                 SelectFilter::make('status')
                     ->label(trans('Status'))
                     ->options(
-                        collect(Order::STATUS_LABELS)->prepend('Todos', '')->all()
+                        collect(Order::STATUS_LABELS)->map(fn($label) => trans($label))->all()
                     ),
                 SelectFilter::make('employee_id')
                     ->label(trans('Employee'))
@@ -71,12 +71,11 @@ class OrdersTable extends Component implements HasActions, HasForms, HasTable
                             ->whereIn('role', [User::ROLES['EMPLOYEE'], User::ROLES['MANAGER']])
                             ->orderBy('name', 'desc')
                             ->pluck('name', 'id')
-                            ->prepend('Todos', '')
                     ),
                 SelectFilter::make('merchant_id')
                     ->label(trans('Merchant'))
                     ->options(
-                        Merchant::query()->orderBy('name', 'desc')->pluck('name', 'id')->prepend('Todos', '')
+                        Merchant::query()->orderBy('name', 'desc')->pluck('name', 'id')
                     ),
             ]);
     }

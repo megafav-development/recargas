@@ -89,7 +89,7 @@ class FortifyServiceProvider extends ServiceProvider
                     if (IPTools::is_cloudflare_ip($ip) && !empty($request->header('CF-Connecting-IP'))) {
                         $ip = $request->header('CF-Connecting-IP');
                     }
-                    VerifyNewLocation::dispatch($user, $ip)->onQueue('default');
+                    // VerifyNewLocation::dispatch($user, $ip)->onQueue('default');
                     return $user;
                 } else {
                     $user->failed_login_attempts += 1;
